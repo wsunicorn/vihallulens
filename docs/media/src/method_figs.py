@@ -243,7 +243,7 @@ def fig_quy_trinh_du_lieu() -> None:
         ("2", "Chuẩn hóa và định danh", BLUE, TINT_BLUE,
          "Chuẩn hóa Unicode NFC; sinh sample_id riêng; context_id là SHA-256 của ngữ cảnh",
          "NFC: cùng một chữ có dấu, tránh hai chuỗi byte khác nhau"),
-        ("3", "Định vị bằng chứng", BLUE, TINT_BLUE,
+        ("3", "Tìm vị trí câu bằng chứng", BLUE, TINT_BLUE,
          "So khớp nguyên văn câu bằng chứng trong ngữ cảnh để lấy evidence_start, "
          "hoặc −1 nếu không tìm thấy",
          "tìm thấy ở 23.783/23.784 mẫu ISE-DSC01 và 20.918/20.919 mẫu ViWikiFC"),
@@ -501,7 +501,8 @@ def fig_thiet_ke_can_thiep() -> None:
 
     cell_w, cg, ch = (w - 9 * 7) / 10, 7, 62
     y = 128
-    for title, gold in (("Bản có bằng chứng", True), ("Bản mất bằng chứng", False)):
+    for title, gold in (("Bản có câu bằng chứng", True),
+                        ("Bản đã thay câu bằng chứng bằng câu cùng chủ đề", False)):
         color = GREEN if gold else RED
         c.raw_text(m, y, title, T_LABEL, fill=color, weight="bold")
         y += 20
@@ -511,15 +512,17 @@ def fig_thiet_ke_can_thiep() -> None:
             fill, stroke = (("#eaf5ef" if gold else TINT_GRAY), color) if hot else \
                            ("#ffffff", "#c8c8d0")
             c.band(x, y, cell_w, ch, fill, radius=6, stroke=stroke)
-            c.raw_text(x + cell_w / 2, y + 21, f"câu {k + 1}", T_SMALL, anchor="middle",
+            mark = ("bằng", "chứng") if gold else ("câu", "thay")
+            top, bottom = mark if hot else (f"câu {k + 1}", "")
+            c.raw_text(x + cell_w / 2, y + 21, top, T_SMALL, anchor="middle",
                        fill=color if hot else INK, weight="bold" if hot else "normal")
             if hot:
-                c.raw_text(x + cell_w / 2, y + 44, "chuẩn" if gold else "thay thế", T_SMALL,
-                           anchor="middle", fill=color, weight="bold")
+                c.raw_text(x + cell_w / 2, y + 44, bottom, T_SMALL, anchor="middle", fill=color,
+                           weight="bold")
         y += ch + 34
     y = text_left(c, m, y - 8, "Giữ nguyên: phát biểu, chín câu còn lại, thứ tự, độ dài và số "
                   "đoạn. Câu bằng chứng được thay bằng câu kế tiếp trong danh sách truy xuất, "
-                  "nên nhãn của bản mất bằng chứng là ảo giác ngoại lai theo cách dựng, không "
+                  "nên nhãn của bản đã thay là ảo giác ngoại lai theo cách dựng, không "
                   "cần người gán nhãn.", w, T_SMALL, fill=SOFT, style="italic", line_h=24)
 
     # both versions go through the same reader
@@ -548,7 +551,7 @@ def fig_thiet_ke_can_thiep() -> None:
         c.raw_text(cx, y + 108, d, T_LABEL, anchor="middle", fill=col, weight="bold")
     y += ph + 20
 
-    note = ("Mỗi cặp cho một hiệu số Δ = bản mất bằng chứng − bản có bằng chứng; kiểm định dấu "
+    note = ("Mỗi cặp cho một hiệu số Δ = bản đã thay − bản có câu bằng chứng; kiểm định dấu "
             "hạng Wilcoxon và cỡ ảnh hưởng rank-biserial trên 1.836 cặp.")
     lines = wrap(note, w - 40, T_BODY)
     c.band(m, y, w, 24 + len(lines) * lh, TINT_ORANGE, radius=10, stroke=ORANGE)

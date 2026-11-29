@@ -115,7 +115,7 @@ def chart_evidence_removed() -> None:
     for ax in axes[:, 0]:
         ax.set_ylabel("Tỷ lệ cặp (%)")
     for ax in axes[1]:
-        ax.set_xlabel("Giá trị khi mất bằng chứng\ntrừ giá trị khi có bằng chứng")
+        ax.set_xlabel("Giá trị khi đã thay câu bằng chứng\ntrừ giá trị khi có câu bằng chứng")
     fig.legend(handles=[Patch(color=BLUE, label="thay đổi đúng hướng dự đoán"),
                         Patch(color=LIGHT, label="thay đổi ngược hướng")],
                frameon=False, loc="lower center", bbox_to_anchor=(0.5, 0.99), ncols=2,
@@ -135,7 +135,7 @@ def chart_attribution() -> None:
     picked = [("Trung bình 756 đầu", "trung bình", ORANGE, "1 lượt đọc"),
               ("Cắt bỏ ngữ cảnh\n(ARC-JSD)", "cắt bỏ", TEAL, "10,9 lượt đọc"),
               ("Đầu chọn trên ISE-DSC01\n(lớp 14, đầu 6)", "đầu E06", BLUE, "1 lượt đọc"),
-              ("Đầu định vị tốt nhất\n(lớp 19, đầu 20)", "đầu mạnh nhất", NAVY, "1 lượt đọc")]
+              ("Đầu chú ý tốt nhất\n(lớp 19, đầu 20)", "đầu mạnh nhất", NAVY, "1 lượt đọc")]
     rows = [("Mức ngẫu nhiên", row("cắt bỏ")["floor@1"], None, None, GRAY, "")]
     rows += [(name, r["hit@1"], r["hit@1_low"], r["hit@1_high"], color, cost)
              for name, start, color, cost in picked for r in (row(start),)]
@@ -151,7 +151,8 @@ def chart_attribution() -> None:
     ax.set_xlim(0, 1.36)
     ax.set_xticks(np.arange(0, 1.01, 0.2))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ",")))
-    ax.set_xlabel("hit@1 với khoảng tin cậy 95 % (300 mẫu ViWikiFC)")
+    ax.set_xlabel("Tỷ lệ chọn đúng đoạn chứa câu bằng chứng (hit@1)\n"
+                  "khoảng tin cậy 95 %, 300 mẫu ViWikiFC")
     ax.grid(axis="y", visible=False)
     ax.set_axisbelow(True)
     save(fig, "bieudo_dinh_vi_va_cat_bo")

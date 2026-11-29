@@ -5219,6 +5219,17 @@ Không thí nghiệm nào ở đây được đổi mẫu prompt ở mục 8 c�
     - Tăng cỡ chữ ở những chỗ còn trống: chữ thân từ 12–14 pt lên 14–16 pt, nhãn biểu đồ và chú thích từ
       10,5–12 pt lên 12–14 pt, chân trang lên 11,5 pt, ba cột trang 17 lên 19 pt. Ô nào không đủ chỗ thì nới
       vị trí hoặc rút gọn câu (bảng dữ liệu trang 7, năm đặc trưng trang 8) để không có chữ rơi xuống dòng lẻ.
+  - **Viết rõ thuật ngữ "bằng chứng" ở mọi tài liệu — 29/11/2026.** Các cụm tắt "định vị bằng chứng",
+    "khi mất bằng chứng", "đoạn chứa bằng chứng", "bằng chứng chuẩn" khó hiểu với người đọc. Giữ chữ
+    "bằng chứng" (cách gọi của các bộ dữ liệu kiểm chứng thông tin tiếng Việt) nhưng luôn nói "câu bằng
+    chứng" và định nghĩa ngay lần đầu: câu trong tài liệu được người gán nhãn chỉ ra là căn cứ để kết luận
+    phát biểu đúng hay sai. "Định vị bằng chứng" thành "chú ý có rơi đúng vào câu bằng chứng không";
+    "mất bằng chứng" thành "thay câu bằng chứng bằng một câu cùng chủ đề"; "thí nghiệm can thiệp" được
+    định nghĩa tại chỗ (thay đúng một yếu tố, giữ nguyên mọi thứ khác). Quyển giải thích thêm vì sao E06
+    dùng ISE-DSC01 (câu bằng chứng chép nguyên văn nên có đáp án để chấm; tài liệu dài nên đoán bừa chỉ
+    trúng khoảng 6 %) và vì sao E08 dùng ViWikiFC (bộ duy nhất có câu bằng chứng cho mọi phát biểu, có kho
+    3.814 câu để lấy câu thay cùng chủ đề). Sửa ở quyển (vẫn 130 trang), sáu hình, slide, trang web,
+    `EXPERIMENTS.md` và ghi chú riêng; `HOI_DAP` thêm hai câu C5, C6 về đúng hai điều này.
   - **Riêng tư, bớt chữ, chỉ bấm khi cần — 15/11/2026.**
     - Bộ slide giữ riêng như quyển: git chỉ còn nguồn dựng (`nguon/`); `slide_hoi_dong.html`, `.pdf` và
       đầu vào `slide_goc_32.html` vào `.gitignore`; `dung_lai.py` chép bản cuối sang

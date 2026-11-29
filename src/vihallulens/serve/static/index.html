@@ -385,7 +385,7 @@
       <p>Khi Qwen2.5 đọc lại câu trả lời cùng ngữ cảnh, phần chú ý nó dành cho <b>từng đoạn</b> ngữ cảnh đủ để nhận ra câu trả lời có ảo giác, mà không cần mô hình giám khảo hay tinh chỉnh mô hình ngôn ngữ.</p>
     </aside>
     <aside class="side right" id="side-r">
-      <div class="stat"><b>87,8 %</b><span>Số mẫu mà câu nhận nhiều chú ý nhất đúng là câu chứa bằng chứng (trung bình 22,6 câu mỗi ngữ cảnh)</span></div>
+      <div class="stat"><b>87,8 %</b><span>Số mẫu mà câu nhận nhiều chú ý nhất đúng là câu bằng chứng do người gán nhãn chỉ ra (trung bình 22,6 câu mỗi ngữ cảnh)</span></div>
       <div class="stat"><b>579</b><span>Tham số của bộ phân loại, huấn luyện trong vài giây trên CPU</span></div>
       <div class="stat"><b>19</b><span>Thí nghiệm trên 4 bộ dữ liệu tiếng Việt và 4 mô hình đọc, chạy trên một GPU Tesla T4</span></div>
     </aside>
@@ -485,9 +485,9 @@
       <div class="reveal" data-delay="2">
         <h3>Kết quả đo được</h3>
         <ul class="muted" style="padding-left:18px">
-          <li>Đầu chú ý tốt nhất xếp đúng câu chứa bằng chứng lên đầu ở <b>87,8 %</b> số mẫu, trong trung bình 22,6 câu mỗi ngữ cảnh, gấp <b>14,29 lần</b> chọn ngẫu nhiên (E06, ISE-DSC01).</li>
-          <li>Trên bộ dữ liệu thứ hai, tỷ lệ trung bình của mọi đầu chú ý chỉ chênh <b>0,003</b> so với bộ thứ nhất: khả năng định vị bằng chứng là đặc tính của mô hình đọc, không phụ thuộc bộ dữ liệu (E08).</li>
-          <li>Khi loại bỏ câu bằng chứng khỏi ngữ cảnh, cả bốn đặc trưng thay đổi theo đúng hướng đã dự đoán trước ở 71–75 % số cặp (E08).</li>
+          <li><b>Câu bằng chứng</b> là câu trong tài liệu được người gán nhãn chỉ ra là căn cứ để kết luận phát biểu đúng hay sai. Ở đầu chú ý tốt nhất, câu nhận nhiều chú ý nhất đúng là câu bằng chứng ở <b>87,8 %</b> số mẫu, trong trung bình 22,6 câu mỗi ngữ cảnh, gấp <b>14,29 lần</b> chọn ngẫu nhiên (E06, ISE-DSC01).</li>
+          <li>Trên bộ dữ liệu thứ hai, tỷ lệ trung bình của mọi đầu chú ý chỉ chênh <b>0,003</b> so với bộ thứ nhất: khả năng dồn chú ý vào câu bằng chứng là đặc tính của mô hình đọc, không phụ thuộc bộ dữ liệu (E08).</li>
+          <li>Thí nghiệm can thiệp (E08): chỉ thay câu bằng chứng bằng một câu cùng chủ đề, giữ nguyên mọi thứ khác; cả bốn đặc trưng thay đổi theo đúng hướng đã dự đoán trước ở 71–75 % số cặp.</li>
           <li>Chia đoạn theo <b>câu</b> cho kết quả cao hơn cả bốn cấu hình chia theo cửa sổ token, kể cả cấu hình đối chứng không chồng lấn, dù chênh lệch chưa có ý nghĩa thống kê (E04, E05).</li>
         </ul>
       </div>
@@ -501,7 +501,7 @@
     <div class="eyebrow reveal">Kết quả</div>
     <h2 class="reveal">19 thí nghiệm, 4 bộ dữ liệu, 4 mô hình đọc</h2>
     <div class="nums reveal" data-delay="1">
-      <div class="num"><div class="v" data-count="87.8" data-suffix=" %">0</div><div class="k">Tỷ lệ xếp đúng câu chứa bằng chứng lên đầu (hit@1)</div></div>
+      <div class="num"><div class="v" data-count="87.8" data-suffix=" %">0</div><div class="k">Tỷ lệ câu nhận nhiều chú ý nhất là câu bằng chứng (hit@1)</div></div>
       <div class="num"><div class="v" data-count="0.757" data-dec="3">0</div><div class="k">Macro-F1 của chunk-aware trên ViHallu (E03)</div></div>
       <div class="num"><div class="v" data-count="700" data-suffix="/700">0</div><div class="k">Dự đoán trùng khớp khi nạp lại tệp mô hình đã lưu</div></div>
       <div class="num"><div class="v" data-count="579">0</div><div class="k">Tham số của bộ phân loại</div></div>
@@ -546,7 +546,7 @@
       <div class="honest reveal" data-delay="2">
         <h3>Nhưng chunk-aware cho biết điều tỷ lệ gộp không cho biết</h3>
         <ul class="muted">
-          <li><b>Chỉ ra đoạn được dựa vào:</b> đoạn nhận nhiều chú ý nhất trùng với câu chứa bằng chứng ở 87,8 % số mẫu, trong khi tỷ lệ gộp chỉ cho một con số.</li>
+          <li><b>Chỉ ra đoạn được dựa vào:</b> đoạn nhận nhiều chú ý nhất trùng với câu bằng chứng ở 87,8 % số mẫu, trong khi tỷ lệ gộp chỉ cho một con số.</li>
           <li><b>Có ảo giác hay không</b> chuyển giao được giữa các bộ dữ liệu (macro-F1 hai lớp 0,63–0,78); <b>loại ảo giác</b> thì không, vì hai bộ dữ liệu định nghĩa ảo giác ngoại lai khác nhau (E16).</li>
           <li>Thu nhỏ mô hình đọc 4,7 lần chỉ giảm 0,022 macro-F1; bản 3B nhanh gấp đôi bản 7B và tốn ít hơn 56 % bộ nhớ (E14).</li>
           <li>Khi mô hình sinh câu trả lời tự đọc lại để kiểm tra (Qwen2.5-3B), thời gian chỉ tăng 3,6 %. Qwen2.5-7B ở kiểu <code>float16</code> tràn số ở lớp 27 nên không dùng để sinh câu trả lời trên T4.</li>
@@ -606,7 +606,7 @@
         <div class="legend"><span>Ít</span><div class="grad"></div><span>Nhiều</span><span style="margin-left:8px">· Di chuột lên một đoạn để xem tỷ trọng</span></div>
         <table class="chunks-table" id="chunks"></table>
         <div class="note">Màu cho biết mô hình <b>dựa vào đoạn nào</b> khi đọc câu trả lời, không cho biết câu trả lời <b>khẳng định gì về đoạn đó</b>.
-          Ở E06, đoạn nhận nhiều chú ý nhất trùng với đoạn chứa bằng chứng ở 87,8 % số mẫu; một câu trả lời phủ định lại ngữ cảnh vẫn được tô đúng đoạn đó.
+          Ở E06, đoạn nhận nhiều chú ý nhất trùng với câu bằng chứng do người gán nhãn chỉ ra ở 87,8 % số mẫu; một câu trả lời phủ định lại ngữ cảnh vẫn được tô đúng đoạn đó.
           Khi ra quyết định, nên dựa vào điểm rủi ro; nhãn ba lớp có sai số lớn hơn.</div>
       </div>
     </div>
@@ -926,7 +926,7 @@ GET  /health       loading | ok | error</code></pre>
   setInterval(() => { idle += 1; if (idle === 25) { layers.forEach((l) => l.host.classList.add("sleep")); say("…zzz"); } }, 1000);
   const wake = () => { if (idle >= 25) { layers.forEach((l) => { l.host.classList.remove("sleep"); l.blink(160); }); say("Tôi vẫn đang theo dõi."); } idle = 0; };
   ["pointermove", "scroll", "keydown", "click", "touchstart"].forEach((ev) => addEventListener(ev, wake, { passive: true }));
-  buddy.addEventListener("click", () => say(["Phần Minh họa ở cuối trang cho phép tự chấm một câu trả lời.", "Đoạn được tô đậm là đoạn mô hình dựa vào nhiều nhất.", "Ở 87,8 % số mẫu, đoạn nhận nhiều chú ý nhất là đoạn chứa bằng chứng.", "Khi ra quyết định, nên dựa vào điểm rủi ro hơn là nhãn ba lớp."][Math.floor(Math.random() * 4)]));
+  buddy.addEventListener("click", () => say(["Phần Minh họa ở cuối trang cho phép tự chấm một câu trả lời.", "Đoạn được tô đậm là đoạn mô hình dựa vào nhiều nhất.", "Ở 87,8 % số mẫu, đoạn nhận nhiều chú ý nhất là câu bằng chứng.", "Khi ra quyết định, nên dựa vào điểm rủi ro hơn là nhãn ba lớp."][Math.floor(Math.random() * 4)]));
   $("buddy-off").onclick = () => { buddy.classList.add("hidden"); $("buddy-off").style.display = "none"; };
   $("prof").addEventListener("click", () => { if (prof) { prof.wave(); say(["Xin chào!", "Cuộn xuống để xem tiếp.", "Nạp lại tệp mô hình đã lưu cho kết quả trùng khớp 700/700 mẫu."][Math.floor(Math.random() * 3)]); } });
   $("face").addEventListener("click", () => { if (face) { face.blink(120); setTimeout(() => face.blink(120), 260); say("Trọng số chú ý cho biết mô hình đang dựa vào phần nào của văn bản."); } });
