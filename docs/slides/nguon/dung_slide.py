@@ -292,17 +292,17 @@ NOTES = {
     4: 'Nhóm xác định ba khoảng trống: chưa tách chú ý theo từng đoạn tài liệu, chưa so ba hướng tiếp cận trên cùng dữ liệu theo cả độ chính xác lẫn chi phí, và chưa có công trình nào cho tiếng Việt. Từ đó có ba câu hỏi nghiên cứu, kiểm chứng bằng năm giả thuyết từ H1 đến H5.',
     5: 'Bảng này so các hướng đã có theo phần phải huấn luyện, chi phí mỗi lần dùng và hạn chế. Khóa luận thuộc hướng dùng trọng số chú ý, cùng nhánh với Lookback Lens và ReDeEP: chỉ cần một lượt đọc và một bộ phân loại tuyến tính, đổi lại phải dùng mô hình mã nguồn mở.',
     6: 'Phương pháp nền là Lookback Lens. Mỗi đầu chú ý phân bổ chú ý cho tài liệu và cho phần câu trả lời đã viết trước. Tỷ lệ lookback so sánh hai phần đó; trong ví dụ là khoảng 62 phần trăm. Mô hình Qwen2.5-7B cho 756 tỷ lệ như vậy, và một hồi quy logistic dùng chúng để phân loại.',
-    7: 'Nhóm dùng bốn bộ dữ liệu tiếng Việt. ViHallu là bộ chính, có câu trả lời do GPT-4o sinh và nhãn ba lớp. ISE-DSC01 có ngữ cảnh dài và đánh dấu sẵn câu bằng chứng. Điểm quan trọng là chia tập theo tài liệu, để tài liệu của tập kiểm tra không xuất hiện lúc huấn luyện.',
+    7: 'Nhóm dùng bốn bộ dữ liệu tiếng Việt. ViHallu là bộ chính, có câu trả lời do GPT-4o sinh và nhãn ba lớp. ISE-DSC01 có ngữ cảnh dài, và người gán nhãn đã chỉ ra câu bằng chứng, tức câu trong tài liệu làm căn cứ để kết luận phát biểu đúng hay sai. ViWikiFC có câu bằng chứng cho mọi phát biểu nên dùng cho thí nghiệm can thiệp. Điểm quan trọng là chia tập theo tài liệu, để tài liệu của tập kiểm tra không xuất hiện lúc huấn luyện.',
     8: 'Đây là đóng góp chính. Hai câu trả lời có thể cùng dành 62 phần trăm chú ý cho tài liệu: câu A tập trung vào câu chứa thông tin, câu B trải đều. Lookback Lens không phân biệt được. Chunk-aware tính tỷ trọng chú ý của từng câu rồi mô tả hình dạng phân bố bằng năm đặc trưng ở bên phải.',
     9: 'Quy trình chỉ cần một lượt đọc: ghép đầu vào, mô hình đọc một lượt, lấy 192 đặc trưng, rồi hồi quy logistic cho nhãn và điểm rủi ro. Giữ ma trận chú ý của cả 28 lớp cần khoảng 26 GB, vượt GPU 16 GB. Forward hook tính đặc trưng ngay tại mỗi lớp rồi bỏ ma trận, nên chỉ cần 8,4 GB.',
     10: 'Hệ thống có bốn tầng, chỉ tầng trích chú ý cần GPU. Bộ phát hiện là một tệp 11,5 KB, nạp lại cho kết quả trùng 700 trên 700 mẫu. Hệ thống dùng được qua thư viện Python, dịch vụ REST hoặc Docker. Trong minh họa, câu trả lời có mệnh đề không có căn cứ được gán ngoại lai, rủi ro 0,997.',
     11: 'Trên 700 mẫu kiểm tra, hướng chú ý đạt 0,745 và 0,757, không khác biệt rõ với PhoBERT 0,749, trong khi chỉ huấn luyện 579 tham số so với 369 triệu. XLM-R cao nhất, 0,776. Gemini làm giám khảo, trên 300 mẫu, đạt 0,753 và cũng không khác biệt rõ với hướng chú ý.',
-    12: 'Ở đây nhóm kiểm tra trực tiếp chú ý. Trên ISE-DSC01, đầu chú ý tốt nhất xếp đúng câu bằng chứng lên đầu ở 87,8 phần trăm số mẫu, gấp 14 lần chọn ngẫu nhiên. So với phương pháp cắt bỏ từng đoạn, một đầu chú ý chính xác hơn mà chỉ cần một lượt đọc thay vì gần 11 lượt.',
-    13: 'Để kiểm tra quan hệ trực tiếp, nhóm đọc cùng một phát biểu trên hai tài liệu chỉ khác câu bằng chứng. Trên 1.836 cặp, cả bốn đặc trưng thay đổi đúng hướng đã dự đoán trước, ở 71 đến 75 phần trăm số cặp. Tuy nhiên mức thay đổi nhỏ.',
+    12: 'Ở đây nhóm kiểm tra trực tiếp chú ý. Trên ISE-DSC01, câu nhận nhiều chú ý nhất được so với câu bằng chứng mà người gán nhãn đã chỉ ra. Ở đầu chú ý tốt nhất, hai câu này trùng nhau ở 87,8 phần trăm số mẫu, gấp 14 lần chọn ngẫu nhiên. So với phương pháp cắt bỏ từng đoạn, một đầu chú ý chính xác hơn mà chỉ cần một lượt đọc thay vì gần 11 lượt.',
+    13: 'Thí nghiệm can thiệp là chủ động thay đúng một yếu tố và giữ nguyên mọi thứ khác, để biết thay đổi ở kết quả là do yếu tố đó gây ra. Mỗi phát biểu được đọc hai lần: một lần tài liệu có câu bằng chứng, một lần câu đó bị thay bằng một câu cùng chủ đề. Trên 1.836 cặp, cả bốn đặc trưng thay đổi đúng hướng đã dự đoán trước, ở 71 đến 75 phần trăm số cặp. Tuy nhiên mức thay đổi nhỏ.',
     14: 'Hướng chú ý chỉ cần huấn luyện vài trăm đến vài nghìn tham số. Mô hình đọc 3B nhanh gấp đôi mà điểm chỉ giảm khoảng 0,01. Khi tự kiểm tra câu trả lời của chính mình, thời gian chỉ tăng 3,6 phần trăm. Trên bộ dữ liệu khác, phân loại ba lớp giảm mạnh, nhưng câu hỏi có ảo giác hay không vẫn dùng được.',
     15: 'Giả thuyết chính H2 không được ủng hộ: trong tám cấu hình, không khoảng tin cậy nào nằm hẳn về một phía của 0. Lý do là 99,9 phần trăm tín hiệu của đặc trưng hình dạng đã có trong tỷ lệ gộp. Chú ý cho biết mô hình dựa vào đoạn nào, nhưng không cho biết câu trả lời nói đúng hay sai về đoạn đó.',
     16: 'Tóm lại, H1 và H3 được ủng hộ, H4 được ủng hộ về hướng, H2 không được ủng hộ, H5 chỉ đúng ở bài toán có ảo giác hay không.',
-    17: 'Kết quả chính là một bộ phát hiện rất nhỏ nhưng tương đương bộ mã hóa, bằng chứng chú ý chỉ đúng đoạn chứa bằng chứng, và một hệ thống vận hành được. Hướng tiếp theo là phát hiện theo từng đoạn của câu trả lời và kết hợp chú ý với bộ mã hóa.',
+    17: 'Kết quả chính là một bộ phát hiện rất nhỏ nhưng tương đương bộ mã hóa, chú ý tập trung đúng vào câu bằng chứng, và một hệ thống vận hành được. Hướng tiếp theo là phát hiện theo từng đoạn của câu trả lời và kết hợp chú ý với bộ mã hóa.',
     18: 'Đây là các công trình chính mà đề tài dựa vào.',
     19: 'Nhóm em xin cảm ơn quý thầy cô đã lắng nghe, và mong nhận được câu hỏi cùng góp ý của Hội đồng.',
 }
@@ -427,8 +427,8 @@ pg = Page(4, 0, "Khoảng trống, câu hỏi và giả thuyết nghiên cứu",
           notes=NOTES[4])
 sh = pg.sh
 cols = [(CTX, "search", "Khoảng trống về phương pháp", "Chưa tách mức chú ý theo từng đoạn ngữ cảnh và "
-         "đối chiếu với vị trí của bằng chứng", "Câu hỏi 1", "Tách chú ý theo từng đoạn có giúp phát hiện "
-         "tốt hơn, và chú ý có tập trung đúng vào đoạn chứa bằng chứng không?", "H2, H3, H4"),
+         "đối chiếu với câu bằng chứng", "Câu hỏi 1", "Tách chú ý theo từng đoạn có giúp phát hiện "
+         "tốt hơn, và chú ý có tập trung đúng vào câu bằng chứng không?", "H2, H3, H4"),
         (RES, "scale", "Khoảng trống về đánh giá", "Ba hướng tiếp cận chưa được so trên cùng dữ liệu, theo "
          "cả độ chính xác lẫn chi phí", "Câu hỏi 2", "So với tinh chỉnh bộ mã hóa và mô hình giám khảo, "
          "hướng này đạt độ chính xác và tốn chi phí bao nhiêu?", "H1 và phép đo chi phí"),
@@ -567,9 +567,9 @@ sh = pg.sh
 rows = [("Bộ dữ liệu", "Vai trò trong khóa luận", "Số mẫu", "Cách chia"),
         ("ViHallu", "Bộ chính: câu trả lời do GPT-4o sinh, nhãn ảo giác ba lớp", "7.000",
          "Tự chia 80/10/10 theo ngữ cảnh"),
-        ("ISE-DSC01", "Ngữ cảnh dài (trung vị 19 câu); định vị bằng chứng", "36.369",
+        ("ISE-DSC01", "Ngữ cảnh dài; có câu bằng chứng để chấm chú ý", "36.369",
          "Tự chia 80/10/10 theo ngữ cảnh"),
-        ("ViWikiFC", "So với kết quả đã công bố; thí nghiệm can thiệp", "20.919",
+        ("ViWikiFC", "So với kết quả công bố; thí nghiệm can thiệp", "20.919",
          "Chia gốc; trùng tài liệu 100 %"),
         ("ViFactCheck", "Thử trên lĩnh vực tin tức", "7.232", "Chia gốc; trùng tài liệu 99,3 %")]
 widths = [1.85, 5.25, 1.25, 3.88]
@@ -578,7 +578,7 @@ tbl = sh.add_table(len(rows), len(widths), Inches(0.55), Inches(1.88), Inches(su
 for j, w in enumerate(widths):
     tbl.columns[j].width = Inches(w)
 for i, row in enumerate(rows):
-    tbl.rows[i].height = Inches(0.48 if i == 0 else 0.55)
+    tbl.rows[i].height = Inches(0.46 if i == 0 else 0.5)
     for j, v in enumerate(row):
         cell = tbl.cell(i, j)
         cell.margin_left = cell.margin_right = Inches(0.1)
@@ -589,6 +589,8 @@ for i, row in enumerate(rows):
         p.alignment = R if j == 2 else L
         _run(p, v, 15.5, WHITE if i == 0 else BAD if "trùng" in v else INK,
              i == 0 or j == 0 or "trùng" in v, False)
+text(sh, 0.55, 4.43, 12.2, 0.28, "**Câu bằng chứng:** câu trong tài liệu được người gán nhãn chỉ ra là căn cứ "
+     "để kết luận phát biểu đúng hay sai.", size=13.5, color=MUTED)
 g = pg.group()
 card(g, 0.55, 4.75, 6.85, 2.07, CTX)
 text(g, 0.8, 4.88, 6.4, 0.34, "Chia theo ngữ cảnh, không chia theo từng câu trả lời", size=16,
@@ -666,7 +668,7 @@ feats = [("MAX", "Tỷ trọng lớn nhất của một đoạn", "Giảm"),
          ("GINI", "Mức chênh lệch giữa các đoạn", "Giảm"),
          ("GAP", "Chênh lệch giữa hai đoạn đầu", "Giảm"),
          ("DRIFT", "Thay đổi giữa hai từ liên tiếp", "Không dự đoán")]
-text(g, 10.6, 2.43, 2.05, 0.3, "Khi mất bằng chứng", size=13.5, bold=True, color=MUTED, align=R)
+text(g, 10.2, 2.43, 2.45, 0.3, "Khi bỏ câu bằng chứng", size=13.5, bold=True, color=MUTED, align=R)
 for i, (f, m, d) in enumerate(feats):
     y = 2.82 + i * 0.6
     line(g, 7.45, y - 0.04, 12.6, y - 0.04, RULE, 0.75)
@@ -806,15 +808,14 @@ text(g, 9.05, 5.85, 3.6, 0.9, "“Không khác biệt rõ”: khoảng tin cậy
 pages.append(pg)
 
 # 12 ------------------------------------------------------------------------ Ch6: localisation
-pg = Page(12, 5, "Chú ý có tập trung vào đúng đoạn chứa bằng chứng không?",
-          "Đầu chú ý tốt nhất xếp đúng đoạn bằng chứng lên đầu ở 87,8 % số mẫu, chính xác hơn cắt bỏ "
-          "ngữ cảnh",
+pg = Page(12, 5, "Chú ý có tập trung vào đúng câu bằng chứng không?",
+          "Ở đầu chú ý tốt nhất, câu nhận nhiều chú ý nhất đúng là câu bằng chứng ở 87,8 % số mẫu",
           "Bảng 6.2, Hình 6.2, 6.9, mục 6.5, 6.8, 6.14.1 · ARC-JSD: Li và cộng sự (2026) · giới hạn của chú "
           "ý khi dùng làm lời giải thích: Jain và Wallace (2019), Wiegreffe và Pinter (2019)",
           notes=NOTES[12])
 sh = pg.sh
 card(sh, 0.55, 1.85, 6.0, 4.95, CTX)
-text(sh, 0.8, 1.98, 5.6, 0.34, "Tỷ lệ xếp đúng câu bằng chứng lên đầu", size=16, bold=True, color=CTX)
+text(sh, 0.8, 1.98, 5.6, 0.34, "Câu nhận nhiều chú ý nhất là câu bằng chứng", size=16, bold=True, color=CTX)
 text(sh, 0.8, 2.38, 5.6, 0.3, "ISE-DSC01 · 2.376 mẫu · trung bình 22,6 câu mỗi tài liệu", size=14.5,
      color=MUTED)
 for i, (lab, v, col) in enumerate([("Đầu chú ý tốt nhất", 0.878, CTX), ("Trung bình 756 đầu", 0.332,
@@ -845,13 +846,13 @@ for i, (lab, v, cost, col) in enumerate([("Đầu chú ý tốt nhất", 0.850, 
     text(g, 11.65, y, 1.15, 0.52, cost, size=13.5, color=MUTED, anchor=MID)
 text(g, 7.05, 5.1, 5.55, 1.65, [
     "Một lượt đọc, chính xác hơn 11,7 điểm phần trăm, có ý nghĩa thống kê.",
-    "Chỉ kết luận về định vị bằng chứng, chưa chứng minh mô hình dùng đoạn đó để trả lời."], size=15.5,
+    "Chỉ kết luận chú ý rơi đúng vào câu bằng chứng, chưa chứng minh mô hình dùng câu đó để trả lời."], size=15.5,
      bullet=True, after=6)
 pages.append(pg)
 
 # 13 ------------------------------------------------------------------------ Ch6: intervention
-pg = Page(13, 5, "Thí nghiệm can thiệp: loại bỏ câu bằng chứng",
-          "Khi chỉ thay câu bằng chứng, cả bốn đặc trưng thay đổi đúng hướng đã dự đoán trước khi chạy",
+pg = Page(13, 5, "Thí nghiệm can thiệp: thay câu bằng chứng",
+          "Thay đúng một yếu tố, giữ nguyên mọi thứ khác: bỏ câu bằng chứng làm cả bốn đặc trưng đổi đúng hướng",
           "Bảng 6.5, Hình 6.3, 6.4 · 1.836 cặp ViWikiFC · kiểm định dấu hạng Wilcoxon, độ lớn hiệu ứng "
           "theo Kerby (2014)",
           notes=NOTES[13])
@@ -868,7 +869,7 @@ for k, (lab, col, gold) in enumerate([("Tài liệu A: có câu bằng chứng",
             (CTX if gold else RES) if hit else PAPER2, (CTX if gold else RES) if hit else RULE, 1, r=0.04)
     text(sh, 0.8 + 4 * 0.5 - 0.4, y + 1.06, 1.22, 0.27, "Bằng chứng" if gold else "Câu thay",
          size=12.5, bold=True, color=col, align=C)
-text(sh, 0.8, 5.5, 5.15, 1.25, ["Cùng một phát biểu, cùng chín câu còn lại, cùng thứ tự.",
+text(sh, 0.8, 5.5, 5.15, 1.25, ["Hai bản chỉ khác câu bằng chứng: cùng phát biểu, chín câu còn lại, thứ tự.",
                                 "Hướng thay đổi được ghi vào mã nguồn từ trước."], size=15.5,
      bullet=True, after=4)
 g = pg.group()
@@ -961,7 +962,7 @@ text(g, 7.6, 5.8, 5.0, 0.95, "Số liệu của Lookback Lens. Hai bộ định 
 pages.append(pg)
 
 # 15 ------------------------------------------------------------------------ Ch7: discussion
-pg = Page(15, 6, "Thảo luận: định vị đúng nhưng không phân loại tốt hơn",
+pg = Page(15, 6, "Thảo luận: chú ý đúng câu bằng chứng, phân loại không tốt hơn",
           "Chunk-aware không tăng điểm phân loại: tín hiệu của nó đã có sẵn trong tỷ lệ chú ý gộp",
           "Mục 7.1–7.3, Hình 7.1, Bảng E.6, 7.2 · so sánh trên cùng mẫu, lấy mẫu lại 10.000 lần, hiệu chỉnh "
           "Holm cho tám phép so sánh · Jain và Wallace (2019), Wiegreffe và Pinter (2019)",
@@ -1014,14 +1015,14 @@ hyp = [("H1", "Tỷ lệ chú ý gộp tốt hơn đặc trưng bề mặt, tư�
         "0,745 so với 0,656; tương đương PhoBERT (0,749)", "Được ủng hộ", OK),
        ("H2", "Chia theo đoạn làm tăng macro-F1, tăng nhiều hơn khi ngữ cảnh dài",
         "Cả tám khoảng tin cậy chứa 0", "Không được ủng hộ", BAD),
-       ("H3", "Chú ý tập trung vào đúng đoạn chứa bằng chứng",
+       ("H3", "Chú ý tập trung vào câu bằng chứng",
         "87,8 %, gấp 14,3 lần ngẫu nhiên", "Được ủng hộ", OK),
-       ("H4", "Mất bằng chứng thì chú ý phân tán hơn",
+       ("H4", "Bỏ câu bằng chứng thì chú ý dàn trải hơn",
         "Đúng hướng 4/4, mức thay đổi nhỏ", "Ủng hộ về hướng", WARN),
        ("H5", "Giữ hiệu năng khi chuyển sang bộ dữ liệu khác",
         "Ba lớp giảm mạnh; nhị phân 0,63–0,78", "Một phần", WARN)]
 text(sh, 1.32, 1.86, 5.0, 0.32, "Giả thuyết", size=14.5, bold=True, color=MUTED)
-text(sh, 6.72, 1.86, 3.6, 0.32, "Bằng chứng chính", size=14.5, bold=True, color=MUTED)
+text(sh, 6.72, 1.86, 3.6, 0.32, "Kết quả làm căn cứ", size=14.5, bold=True, color=MUTED)
 text(sh, 10.5, 1.86, 2.25, 0.32, "Kết luận", size=14.5, bold=True, color=MUTED, align=C)
 for i, (h, s, e, v, col) in enumerate(hyp):
     g = sh if i == 0 else pg.group()
@@ -1036,13 +1037,13 @@ pages.append(pg)
 
 # 17 ------------------------------------------------------------------------ Ch8: results, limits
 pg = Page(17, 7, "Kết quả đạt được, hạn chế và hướng phát triển",
-          "Tín hiệu chú ý đủ để phát hiện ảo giác với rất ít tham số, và chỉ ra được đoạn chứa bằng chứng",
+          "Tín hiệu chú ý đủ để phát hiện ảo giác với rất ít tham số, và tập trung đúng vào câu bằng chứng",
           "Mục 8.1–8.3, mục 7.5",
           notes=NOTES[17])
 sh = pg.sh
 cols3 = [("Kết quả đạt được", "circle-check", OK, [
     "Bộ phát hiện ba lớp đạt 0,757 với 579 tham số, tương đương PhoBERT",
-    "Chú ý định vị đúng bằng chứng 87,8 %, chính xác hơn cắt bỏ ngữ cảnh",
+    "Chú ý rơi đúng vào câu bằng chứng ở 87,8 % mẫu, chính xác hơn cắt bỏ ngữ cảnh",
     "Hệ thống hoàn chỉnh: thư viện, REST, Docker, giao diện; 860 ca kiểm thử"]),
          ("Hạn chế", "triangle-alert", BAD, [
              "Chia theo đoạn không làm tăng điểm phân loại",

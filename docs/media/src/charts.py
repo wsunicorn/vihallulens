@@ -510,8 +510,8 @@ def chart_plan() -> None:
         ("Đóng góp và kiểm chứng cơ chế", RED, [
             ("Hiện thực đặc trưng chunk-aware", 6, 1),
             ("So sánh, chọn cách chia đoạn", 6, 2),
-            ("Định vị bằng chứng trên ISE-DSC01", 7, 1),
-            ("Ngữ cảnh dài, loại câu bằng chứng", 7, 2)]),
+            ("Chú ý và câu bằng chứng (ISE-DSC01)", 7, 1),
+            ("Ngữ cảnh dài, thí nghiệm can thiệp", 7, 2)]),
         ("Thực nghiệm mở rộng", ORANGE, [
             ("Nhóm đặc trưng, các mô hình đọc khác", 10, 2),
             ("Chi phí, kết quả đã công bố", 10, 2),

@@ -15,9 +15,9 @@
 | E03 | Chunk-aware, chia theo câu | CH1 | ViHallu | E02 |
 | E04 | Chunk-aware, chia theo cửa sổ token | CH1 | ViHallu | E02 |
 | E05 | So sánh hai cách chia chunk, chọn cách tốt hơn | CH1 | ViHallu | E03, E04 |
-| E06 | Định vị chú ý so với đoạn bằng chứng chuẩn | CH1 | ISE-DSC01 | E05 |
+| E06 | Chú ý có rơi vào câu bằng chứng do người gán nhãn chỉ ra không | CH1 | ISE-DSC01 | E05 |
 | E07 | Chunk-aware trên ngữ cảnh dài | CH1 | ISE-DSC01 | E05 |
-| E08 | Thí nghiệm lớp ngoại lai (NEI có bằng chứng) | CH1 | ViWikiFC | E05 |
+| E08 | Thí nghiệm can thiệp: thay câu bằng chứng bằng câu cùng chủ đề | CH1 | ViWikiFC | E05 |
 | E09 | Baseline bộ mã hóa (PhoBERT, XLM-R, InfoXLM) | CH2 | ViHallu | — |
 | E10 | Baseline LLM giám khảo (Gemini free, mẫu nhỏ) | CH2 | ViHallu | — |
 | E11 | Bảng đánh đổi độ chính xác và chi phí | CH2 | ViHallu | E05, E09, E10 |
@@ -54,7 +54,7 @@ kèm bảng kết quả:
 | E16 | Chuyển giao ViHallu sang ISE-DSC01 và ngược lại | CH3 | cả hai | E05, E07 |
 | E17 | Chuyển miền sang tin tức (chỉ nếu còn thời gian) | CH3 | ViFactCheck | E15 |
 | E18 | *Đề xuất 26/09:* gộp đặc trưng theo từng câu, gộp max thay vì trung bình | CH1 | ViHallu | E03 |
-| E19 | *Đề xuất 26/09:* so định vị bằng chú ý với định vị bằng cắt bỏ ngữ cảnh | CH1 | ViWikiFC | E08 |
+| E19 | *Đề xuất 26/09:* tìm câu bằng chứng bằng chú ý so với bằng cắt bỏ ngữ cảnh | CH1 | ViWikiFC | E08 |
 | E20 | *Đề xuất 26/09:* đo chi phí biên trên GPU có `bfloat16` gốc | CH2 | ViHallu | E11 |
 
 E18–E20 thêm sau lượt đánh giá tổng kết 26/09/2026 (mục 8); lý do, dự đoán và chi phí ghi ở mục
@@ -154,7 +154,7 @@ Chạy E03 và E04 với cùng mọi thứ khác. Với `token_window` quét `wi
 
 Ghi rõ trong báo cáo rằng nhóm đã thử cả hai họ chiến lược trước khi chốt — đây là một kết quả, không phải bước phụ.
 
-### E06 — Định vị chú ý
+### E06 — Chú ý có rơi vào câu bằng chứng không
 
 Thí nghiệm quan trọng nhất cho CH1. Chỉ chạy trên các mẫu ISE-DSC01 có bằng chứng, tức nhãn SUPPORTED và REFUTED.
 
@@ -1286,7 +1286,6 @@ Ghép với E13 và E14, nơi **đổi mô hình** thì đầu dời chỗ hẳn
 Đây là kết quả dùng được ngay cho T34 / E16: nếu đầu không đổi giữa các bộ thì bộ phân loại huấn
 luyện trên bộ này có cơ sở để chuyển sang bộ kia — và E16 đo chính điều đó.
 
-
 ### Bảng 7 — Đánh giá chéo bộ dữ liệu (E16)
 
 Chạy 11/09/2026 trên máy cá nhân, **0 giây GPU** — đọc lại shard `8c49fc0417f1` (ViHallu) và
@@ -1371,7 +1370,6 @@ Nó không nói tín hiệu chú ý vô dụng ngoài phân phối huấn luyệ
 cùng nghĩa giữa hai bộ. Muốn một bộ phát hiện dùng chung thì hoặc huấn luyện gộp trên nhiều bộ,
 hoặc chấp nhận bài toán nhị phân. Cả hai đều là hướng phát triển cho chương 8, không phải việc
 của đề tài này.
-
 
 ### Bảng 8 — Đánh đổi độ chính xác và chi phí (E11, ViHallu)
 
@@ -1755,8 +1753,8 @@ theo **đoạn chứa bằng chứng chuẩn do người gán**. Hai thứ trùn
 - **Phản hồi không bám bằng chứng.** Với nhãn NEI, câu "bằng chứng" không thật sự đỡ cho phát biểu,
   nên không đoạn nào làm phân phối đổi rõ. Cả hai cách đều yếu nhất ở lớp này (0,63–0,68).
 
-Vì vậy kết luận phải giữ đúng phạm vi: *trên bài toán định vị bằng chứng chuẩn, một đầu chú ý cố
-định chính xác hơn cắt bỏ từng đoạn.* Kết quả này **không** chứng minh chú ý là lời giải thích
+Vì vậy kết luận phải giữ đúng phạm vi: *khi tìm câu bằng chứng do người gán nhãn chỉ ra, một đầu chú ý
+cố định chính xác hơn cắt bỏ từng đoạn.* Kết quả này **không** chứng minh chú ý là lời giải thích
 trung thành theo nghĩa của ContextCite. Đó là câu hỏi về quy trách nhiệm (truy nguồn), cần nhãn khác.
 Nó trả lời câu hội đồng dễ hỏi theo hướng cụ thể: đề tài dùng chú ý để **định vị**, và trên phép đo
 định vị thì chú ý không thua phương pháp can thiệp có chi phí gấp 10,9 lần.

@@ -84,7 +84,7 @@ def build() -> None:
     tiers = [
         ("TẦNG DỮ LIỆU", "CPU", NAVY, TINT_BLUE,
          [["Bốn bộ dữ liệu thô\nViHallu · ISE-DSC01 · ViWikiFC · ViFactCheck",
-           "Chuẩn hóa về lược đồ chung\nvà định vị câu bằng chứng"],
+           "Chuẩn hóa về lược đồ chung\nvà tìm vị trí câu bằng chứng"],
           ["Chia tập theo ngữ cảnh\n80/10/10, seed 42",
            "Chia ngữ cảnh thành đoạn\ntheo câu, min_words = 5",
            "Kiểm tra rò rỉ ngữ cảnh\ngiữa các tập"]],
