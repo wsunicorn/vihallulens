@@ -5230,6 +5230,34 @@ Không thí nghiệm nào ở đây được đổi mẫu prompt ở mục 8 c�
     trúng khoảng 6 %) và vì sao E08 dùng ViWikiFC (bộ duy nhất có câu bằng chứng cho mọi phát biểu, có kho
     3.814 câu để lấy câu thay cùng chủ đề). Sửa ở quyển (vẫn 130 trang), sáu hình, slide, trang web,
     `EXPERIMENTS.md` và ghi chú riêng; `HOI_DAP` thêm hai câu C5, C6 về đúng hai điều này.
+  - **Màu tô trên trang quan sát lấy từ đầu chú ý mà E06 đã đo — 10/12/2026.**
+    - **Vấn đề.** Con số 87,8 % là hit@1 của **một** đầu chú ý, lớp 14, đầu 6 (Bảng 6.2; lượt
+      `e06_localization_isedsc01`, `extra.best_heads`). Trang quan sát lại tô màu theo trung bình
+      tỷ trọng của cả 756 đầu, một đại lượng E06 chưa từng chấm với câu bằng chứng. Số gần nhất E06
+      có là trung bình hit@1 của từng đầu, 33,2 %. Dù vậy chú thích dưới vùng tô màu, docstring của
+      `pipeline.py` và README đều gắn màu với 87,8 %. Phát hiện khi dựng kịch bản video minh họa cho
+      hai giảng viên phản biện.
+    - **Đã sửa.** `attention_per_chunk(features, head=(lớp, đầu))` đọc riêng một đầu, tra lớp theo
+      số hiệu của mô hình trong `layer_indices` (lưới đã bỏ lớp 27 nên vị trí khác số hiệu).
+      `LOCALIZATION_HEADS` ghi đầu E06 cho Qwen2.5-7B; mô hình chưa có đầu đo được thì không có
+      `share_head`. API trả thêm `share_head` cho mỗi đoạn và `attention_head` (`{layer, head}`);
+      `share` (trung bình) giữ nguyên nên client cũ không hỏng. Trang tô màu và xếp hạng theo
+      `share_head`. Bản phát lại ngày 11/09 chỉ có giá trị trung bình, nên trang tự chuyển sang câu
+      chú thích "Màu lấy từ trung bình của mọi đầu chú ý…" và nói rõ 87,8 % không thuộc về giá trị
+      này. Ba chỗ khác trên trang (ô số liệu đầu trang, mục Thảo luận, lời linh vật) thêm "ở đầu chú
+      ý tốt nhất". Sửa README và `docs/SPEC.md` §2.6. Mục điều hướng giữ một dòng khi dịch vụ báo
+      "Sẵn sàng · Qwen2.5-7B-Instruct · … MB" (trước đó chữ trạng thái dài đẩy các mục xuống hai dòng).
+    - **Kiểm.** Sáu ca test mới: đọc đúng đầu theo số hiệu lớp, từ chối đầu ngoài lưới, pipeline
+      báo đầu đã dùng, bỏ đầu không được móc, schema API giữ `share_head`, và hằng số khớp đúng
+      `best_heads` trong `results/runs.jsonl`. `pytest`: 866 ca qua. Chụp trang ở chế độ phát lại
+      (chú thích trung bình) và với `/score` giả có `share_head` (màu, bảng xếp hạng, chú thích theo
+      lớp 14, đầu 6).
+    - **Quyển.** Mục 5.4 thêm hai trường vào ví dụ mã; mục 5.5 nói rõ giao diện tô màu theo
+      `share_head` và vì sao, ví dụ tháp Eiffel ghi rõ bốn tỷ trọng là trung bình mọi đầu (ảnh chụp ở
+      chế độ phát lại), đoạn "Chế độ phát lại" thêm một câu về điều đó. Dựng lại: vẫn 130 trang, so
+      chữ từng trang với bản gửi phản biện ngày 10/12 thì chỉ khác trang 65, 68, 69.
+    - **Chưa làm.** Trang vẫn cuộn ngang ở bề ngang 375 px và 1.280–1.366 px do ảnh mặt cú ở phần
+      đầu tràn ra; lỗi này có từ trước, không thuộc lần sửa này.
   - **Riêng tư, bớt chữ, chỉ bấm khi cần — 15/11/2026.**
     - Bộ slide giữ riêng như quyển: git chỉ còn nguồn dựng (`nguon/`); `slide_hoi_dong.html`, `.pdf` và
       đầu vào `slide_goc_32.html` vào `.gitignore`; `dung_lai.py` chép bản cuối sang

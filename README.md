@@ -135,9 +135,11 @@ và có 579 tham số.
 
 Hai con số cần đọc đúng. `risk_score` là con số một hệ RAG nên hành động theo: Bảng 1 và Bảng 7
 trong `docs/EXPERIMENTS.md` đo được bộ phát hiện tách "trung thực hay không" tốt hơn hẳn tách hai
-loại ảo giác, và chỉ phán đoán nhị phân mới chuyển giao được giữa các bộ dữ liệu. `chunk_attention` là
-tỷ trọng chú ý trung bình trên mọi lớp và đầu — chính đại lượng E06 đã đo hit@1 87,8 % so với đoạn
-bằng chứng chuẩn — không phải thứ bộ phân loại đọc.
+loại ảo giác, và chỉ phán đoán nhị phân mới chuyển giao được giữa các bộ dữ liệu. `chunk_attention` cho
+tỷ trọng chú ý của từng đoạn theo hai cách: `share` là trung bình trên mọi lớp và đầu; `share_head` lấy
+từ một đầu, lớp 14, đầu 6 của Qwen2.5-7B (ghi trong trường `attention_head`), là đầu mà E06 đo được
+hit@1 87,8 % so với câu bằng chứng chuẩn. Con số 87,8 % thuộc về đầu này, không thuộc về giá trị
+trung bình. Cả hai đều không phải thứ bộ phân loại đọc.
 
 ## Chạy dịch vụ REST
 

@@ -204,6 +204,69 @@ def test_attention_per_chunk_sums_to_one():
     assert abs(shares.sum() - 1.0) < 1e-6
 
 
+def test_attention_per_chunk_reads_one_head_by_model_layer_number():
+    """Layer 3 sits at position 2 of the grid [0, 1, 3]; the head must be found by its number,
+    or E06's (14, 6) would silently read layer 15 once layer 27 is gone from the grid."""
+    rng = np.random.default_rng(4)
+    chunks = [Chunk(text=f"c{i}", char_start=i, char_end=i + 1, index=i) for i in range(5)]
+    features = FakeFeatures(rng, chunks)
+    features.lookback_per_chunk[2, 1, :, :] = 0.01
+    features.lookback_per_chunk[2, 1, :, 3] = 5.0   # this head looks almost only at chunk 3
+    shares = attention_per_chunk(features, head=(3, 1))
+    assert abs(shares.sum() - 1.0) < 1e-6
+    assert int(np.argmax(shares)) == 3 and shares[3] > 0.9
+    assert int(np.argmax(attention_per_chunk(features))) == 0   # the average still favours 0
+
+
+def test_attention_per_chunk_rejects_a_head_outside_the_grid():
+    rng = np.random.default_rng(5)
+    chunks = [Chunk(text="c", char_start=0, char_end=1, index=0)]
+    with pytest.raises(ValueError):
+        attention_per_chunk(FakeFeatures(rng, chunks), head=(2, 0))    # layer 2 was not hooked
+    with pytest.raises(ValueError):
+        attention_per_chunk(FakeFeatures(rng, chunks), head=(1, HEADS))
+
+
+def test_pipeline_reports_the_head_it_tinted_by(fitted):
+    bundle, *_ = fitted
+    detector = HallucinationDetector(bundle, FakeExtractor(),
+                                     ChunkingConfig(strategy="sentence", min_words=5),
+                                     attention_head=(3, 2))
+    context = ("Hà Nội là thủ đô của Việt Nam. Thành phố nằm bên sông Hồng. "
+               "Dân số khoảng tám triệu người. Khí hậu có bốn mùa rõ rệt.")
+    out = detector.score(context, "Hà Nội ở đâu?", "Hà Nội nằm bên sông Hồng.").to_dict()
+    assert out["attention_head"] == {"layer": 3, "head": 2}
+    assert all(isinstance(c["share_head"], float) for c in out["chunk_attention"])
+    assert abs(sum(c["share_head"] for c in out["chunk_attention"]) - 1.0) < 1e-6
+
+
+def test_pipeline_drops_a_measured_head_that_was_not_hooked(fitted):
+    """E06's (14, 6) does not exist on the toy grid; fall back to the average, say so."""
+    bundle, *_ = fitted
+    detector = HallucinationDetector(bundle, FakeExtractor(),
+                                     ChunkingConfig(strategy="sentence", min_words=5),
+                                     attention_head=(14, 6))
+    out = detector.score("Một câu ngữ cảnh đủ dài để chia.", "", "Đáp.").to_dict()
+    assert out["attention_head"] is None
+    assert all(c["share_head"] is None for c in out["chunk_attention"])
+
+
+def test_qwen_7b_maps_to_the_e06_head():
+    """The constant must match what E06 logged, or the page quotes 87,8 % for the wrong head."""
+    from vihallulens.pipeline import LOCALIZATION_HEADS
+
+    runs = Path(__file__).resolve().parents[1] / "results" / "runs.jsonl"
+    if not runs.exists():
+        pytest.skip("results/runs.jsonl không có trong bản sao này")
+    import json
+
+    e06 = [json.loads(line) for line in runs.read_text(encoding="utf-8").splitlines()
+           if '"e06_localization_isedsc01"' in line]
+    assert e06, "không tìm thấy lượt E06 trong results/runs.jsonl"
+    model = e06[-1]["config"]["extractor"]["model_name"]
+    assert LOCALIZATION_HEADS[model] == tuple(e06[-1]["extra"]["best_heads"]["hit@1"])
+
+
 def test_from_pretrained_fails_fast_without_cuda(monkeypatch, tmp_path, fitted):
     """Asked for CUDA on a CPU host, refuse before touching the network or the 15 GB weights."""
     import torch

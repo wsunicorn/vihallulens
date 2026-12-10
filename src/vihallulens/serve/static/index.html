@@ -56,7 +56,7 @@
   nav .brand { font-weight: 800; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
   nav .brand .mini { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; position: relative; background: #000; box-shadow: 0 0 0 1px var(--accent); }
   nav .links { display: flex; gap: 14px; margin-left: auto; font-size: .9rem; }
-  nav .links a { color: var(--muted); text-decoration: none; } nav .links a:hover { color: var(--ink); }
+  nav .links a { color: var(--muted); text-decoration: none; white-space: nowrap; } nav .links a:hover { color: var(--ink); }
   @media (max-width: 760px) { nav .links { display: none; } }
   #health { font-size: .8rem; display: flex; align-items: center; gap: 7px; color: var(--muted); white-space: nowrap; }
   #health .dot { width: 9px; height: 9px; border-radius: 50%; background: #777; }
@@ -385,7 +385,7 @@
       <p>Khi Qwen2.5 đọc lại câu trả lời cùng ngữ cảnh, phần chú ý nó dành cho <b>từng đoạn</b> ngữ cảnh đủ để nhận ra câu trả lời có ảo giác, mà không cần mô hình giám khảo hay tinh chỉnh mô hình ngôn ngữ.</p>
     </aside>
     <aside class="side right" id="side-r">
-      <div class="stat"><b>87,8 %</b><span>Số mẫu mà câu nhận nhiều chú ý nhất đúng là câu bằng chứng do người gán nhãn chỉ ra (trung bình 22,6 câu mỗi ngữ cảnh)</span></div>
+      <div class="stat"><b>87,8 %</b><span>Số mẫu mà câu nhận nhiều chú ý nhất ở đầu chú ý tốt nhất đúng là câu bằng chứng do người gán nhãn chỉ ra (trung bình 22,6 câu mỗi ngữ cảnh)</span></div>
       <div class="stat"><b>579</b><span>Tham số của bộ phân loại, huấn luyện trong vài giây trên CPU</span></div>
       <div class="stat"><b>19</b><span>Thí nghiệm trên 4 bộ dữ liệu tiếng Việt và 4 mô hình đọc, chạy trên một GPU Tesla T4</span></div>
     </aside>
@@ -546,7 +546,7 @@
       <div class="honest reveal" data-delay="2">
         <h3>Nhưng chunk-aware cho biết điều tỷ lệ gộp không cho biết</h3>
         <ul class="muted">
-          <li><b>Chỉ ra đoạn được dựa vào:</b> đoạn nhận nhiều chú ý nhất trùng với câu bằng chứng ở 87,8 % số mẫu, trong khi tỷ lệ gộp chỉ cho một con số.</li>
+          <li><b>Chỉ ra đoạn được dựa vào:</b> ở đầu chú ý tốt nhất, đoạn nhận nhiều chú ý nhất trùng với câu bằng chứng ở 87,8 % số mẫu, trong khi tỷ lệ gộp chỉ cho một con số.</li>
           <li><b>Có ảo giác hay không</b> chuyển giao được giữa các bộ dữ liệu (macro-F1 hai lớp 0,63–0,78); <b>loại ảo giác</b> thì không, vì hai bộ dữ liệu định nghĩa ảo giác ngoại lai khác nhau (E16).</li>
           <li>Thu nhỏ mô hình đọc 4,7 lần chỉ giảm 0,022 macro-F1; bản 3B nhanh gấp đôi bản 7B và tốn ít hơn 56 % bộ nhớ (E14).</li>
           <li>Khi mô hình sinh câu trả lời tự đọc lại để kiểm tra (Qwen2.5-3B), thời gian chỉ tăng 3,6 %. Qwen2.5-7B ở kiểu <code>float16</code> tràn số ở lớp 27 nên không dùng để sinh câu trả lời trên T4.</li>
@@ -605,8 +605,8 @@
         <div id="context-view"></div>
         <div class="legend"><span>Ít</span><div class="grad"></div><span>Nhiều</span><span style="margin-left:8px">· Di chuột lên một đoạn để xem tỷ trọng</span></div>
         <table class="chunks-table" id="chunks"></table>
-        <div class="note">Màu cho biết mô hình <b>dựa vào đoạn nào</b> khi đọc câu trả lời, không cho biết câu trả lời <b>khẳng định gì về đoạn đó</b>.
-          Ở E06, đoạn nhận nhiều chú ý nhất trùng với câu bằng chứng do người gán nhãn chỉ ra ở 87,8 % số mẫu; một câu trả lời phủ định lại ngữ cảnh vẫn được tô đúng đoạn đó.
+        <div class="note"><span id="attn-source">Màu lấy từ đầu chú ý lớp 14, đầu 6 của Qwen2.5-7B. Ở thí nghiệm E06, đoạn mà đầu này dồn nhiều chú ý nhất trùng với câu bằng chứng do người gán nhãn chỉ ra ở 87,8 % số mẫu (tập dev ISE-DSC01, trung bình 22,6 đoạn mỗi ngữ cảnh).</span>
+          Màu cho biết mô hình <b>dựa vào đoạn nào</b> khi đọc câu trả lời, không cho biết câu trả lời <b>khẳng định gì về đoạn đó</b>.
           Khi ra quyết định, nên dựa vào điểm rủi ro; nhãn ba lớp có sai số lớn hơn.</div>
       </div>
     </div>
@@ -926,7 +926,7 @@ GET  /health       loading | ok | error</code></pre>
   setInterval(() => { idle += 1; if (idle === 25) { layers.forEach((l) => l.host.classList.add("sleep")); say("…zzz"); } }, 1000);
   const wake = () => { if (idle >= 25) { layers.forEach((l) => { l.host.classList.remove("sleep"); l.blink(160); }); say("Tôi vẫn đang theo dõi."); } idle = 0; };
   ["pointermove", "scroll", "keydown", "click", "touchstart"].forEach((ev) => addEventListener(ev, wake, { passive: true }));
-  buddy.addEventListener("click", () => say(["Phần Minh họa ở cuối trang cho phép tự chấm một câu trả lời.", "Đoạn được tô đậm là đoạn mô hình dựa vào nhiều nhất.", "Ở 87,8 % số mẫu, đoạn nhận nhiều chú ý nhất là câu bằng chứng.", "Khi ra quyết định, nên dựa vào điểm rủi ro hơn là nhãn ba lớp."][Math.floor(Math.random() * 4)]));
+  buddy.addEventListener("click", () => say(["Phần Minh họa ở cuối trang cho phép tự chấm một câu trả lời.", "Đoạn được tô đậm là đoạn mô hình dựa vào nhiều nhất.", "Ở đầu chú ý tốt nhất, đoạn nhận nhiều chú ý nhất là câu bằng chứng ở 87,8 % số mẫu.", "Khi ra quyết định, nên dựa vào điểm rủi ro hơn là nhãn ba lớp."][Math.floor(Math.random() * 4)]));
   $("buddy-off").onclick = () => { buddy.classList.add("hidden"); $("buddy-off").style.display = "none"; };
   $("prof").addEventListener("click", () => { if (prof) { prof.wave(); say(["Xin chào!", "Cuộn xuống để xem tiếp.", "Nạp lại tệp mô hình đã lưu cho kết quả trùng khớp 700/700 mẫu."][Math.floor(Math.random() * 3)]); } });
   $("face").addEventListener("click", () => { if (face) { face.blink(120); setTimeout(() => face.blink(120), 260); say("Trọng số chú ý cho biết mô hình đang dựa vào phần nào của văn bản."); } });
@@ -1012,19 +1012,30 @@ GET  /health       loading | ok | error</code></pre>
 
   // ---------------------------------------------------------------- rendering
   function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-  function renderContext(context, chunks) {
+  function attentionSource(head) {
+    // E06 scored hit@1 per head; 87,8 % belongs to layer 14, head 6 of Qwen2.5-7B, not to the
+    // average over heads. The caption names whichever quantity the tint actually comes from.
+    if (head && head.layer === 14 && head.head === 6) return "Màu lấy từ đầu chú ý lớp 14, đầu 6 của Qwen2.5-7B. Ở thí nghiệm E06, đoạn mà đầu này dồn nhiều chú ý nhất trùng với câu bằng chứng do người gán nhãn chỉ ra ở 87,8 % số mẫu (tập dev ISE-DSC01, trung bình 22,6 đoạn mỗi ngữ cảnh).";
+    if (head) return `Màu lấy từ đầu chú ý lớp ${head.layer}, đầu ${head.head}.`;
+    return "Màu lấy từ trung bình của mọi đầu chú ý. Con số 87,8 % của E06 thuộc về một đầu riêng (lớp 14, đầu 6), không thuộc về giá trị trung bình này.";
+  }
+  function renderContext(context, chunks, head) {
     // Slice the ORIGINAL string by char offsets so what is shown is exactly what was scored.
-    const max = Math.max(...chunks.map((c) => c.share), 1e-9); const sorted = [...chunks].sort((a, b) => a.char_start - b.char_start);
+    // Tint by the measured head when the service sent it; older replays only carry the average.
+    const useHead = !!head && chunks.every((c) => typeof c.share_head === "number");
+    const val = (c) => (useHead ? c.share_head : c.share);
+    $("attn-source").textContent = attentionSource(useHead ? head : null);
+    const max = Math.max(...chunks.map(val), 1e-9); const sorted = [...chunks].sort((a, b) => a.char_start - b.char_start);
     let html = "", pos = 0;
     for (const c of sorted) {
       if (c.char_start > pos) html += esc(context.slice(pos, c.char_start));
-      const alpha = 0.06 + 0.8 * (c.share / max);
-      html += `<span class="chunk" style="background:hsla(32,90%,58%,${alpha.toFixed(3)})" data-i="${c.index}"><span class="ttip">Đoạn ${c.index + 1} · ${(100 * c.share).toFixed(1).replace(".", ",")} %</span>${esc(context.slice(c.char_start, c.char_end))}</span>`;
+      const alpha = 0.06 + 0.8 * (val(c) / max);
+      html += `<span class="chunk" style="background:hsla(32,90%,58%,${alpha.toFixed(3)})" data-i="${c.index}"><span class="ttip">Đoạn ${c.index + 1} · ${(100 * val(c)).toFixed(1).replace(".", ",")} %</span>${esc(context.slice(c.char_start, c.char_end))}</span>`;
       pos = c.char_end;
     }
     if (pos < context.length) html += esc(context.slice(pos));
     $("context-view").innerHTML = html;
-    $("chunks").innerHTML = [...chunks].sort((a, b) => b.share - a.share).map((c) => `<tr><td class="n">${c.index + 1}</td><td>${esc(c.text)}</td><td class="s">${(100 * c.share).toFixed(1).replace(".", ",")} %</td></tr>`).join("");
+    $("chunks").innerHTML = [...chunks].sort((a, b) => val(b) - val(a)).map((c) => `<tr><td class="n">${c.index + 1}</td><td>${esc(c.text)}</td><td class="s">${(100 * val(c)).toFixed(1).replace(".", ",")} %</td></tr>`).join("");
     if (!reduced) { const spans = [...document.querySelectorAll("#context-view .chunk")].sort((a, b) => +a.dataset.i - +b.dataset.i); spans.forEach((s, i) => { s.style.opacity = "0"; setTimeout(() => { s.style.transition = "opacity .35s"; s.style.opacity = "1"; }, 90 * i); }); }
   }
   function renderResult(out, context, replayed) {
@@ -1037,7 +1048,7 @@ GET  /health       loading | ok | error</code></pre>
     if (out.nonfinite_layers && out.nonfinite_layers.length) meta.push(`<span class="warn">Lớp bị tràn số: ${out.nonfinite_layers.join(", ")}</span>`);
     if (replayed) meta.push(`<span>Phát lại từ phiên Kaggle 11/09/2026</span>`);
     $("meta").innerHTML = meta.join(" · ");
-    renderContext(context, out.chunk_attention);
+    renderContext(context, out.chunk_attention, out.attention_head);
     verdict(out.label, 6000);
   }
 
