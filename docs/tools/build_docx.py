@@ -1052,7 +1052,7 @@ def body_pass(doc, num_id: int) -> dict:
 
         if in_refs and re.match(r"^\[\d+\]\. ", text):
             # "những dòng tiếp sau cần phải lùi vào 1 cm so với dòng đầu tiên"
-            spacing(p, before=6, line=1.5, align=WD_ALIGN_PARAGRAPH.LEFT, left=1.0, first=-1.0)
+            spacing(p, before=4, line=1.5, align=WD_ALIGN_PARAGRAPH.LEFT, left=1.0, first=-1.0)
             continue
 
         # a lead-in set in bold on a line of its own ("Khó khăn.") stays on the page of the

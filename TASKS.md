@@ -5280,13 +5280,19 @@ Không thí nghiệm nào ở đây được đổi mẫu prompt ở mục 8 c�
       trang 3 "Vì sao cần phát hiện ảo giác trong RAG nội bộ", bộ slide thành 23 trang. Trang 14 và 18
       đánh dấu ‡ ở số tham số và bộ nhớ, chân trang giải thích; nhãn bộ nhớ bỏ chữ "khi suy luận".
       Trang 22 thêm nhóm "Bối cảnh ứng dụng" với [1]; mọi số tài liệu trên slide dời theo quyển.
-    - **Kiểm.** Quyển dựng lại được 133 trang (bản gửi 10/12 là 130): Hình 1.1 lùi sang trang sau để
-      lại khoảng trống, chương 6 xê dịch nhẹ. Tóm tắt và Abstract mỗi bản vẫn vừa một trang. Số bảng,
-      hình, mục không đổi nên chân trang slide vẫn đúng. Đối chiếu số tài liệu cũ và mới: cả 28 tài
-      liệu tiếng Anh dời đúng một số. Xuất PDF slide qua PowerPoint, xem lại trang 2, 3, 14, 18, 22:
-      không tràn chữ, đánh số 2/23 đến 22/23.
-    - **Chưa làm.** Thẻ H5 trên slide 18 ghi "Ủng hộ một phần", trong khi quyển ghi H5 bị bác ở bài toán
-      ba lớp và được ủng hộ một phần ở bài toán nhị phân; lần này không sửa.
+      Thẻ kết luận H5 ở trang 18 và 20 trước chỉ ghi "Ủng hộ một phần"; nay ghi đủ hai vế như quyển
+      ("Bác bỏ ở ba lớp / Một phần ở nhị phân"), dòng kết luận trang 20 cũng vậy.
+    - **Giữ số trang.** Bản dựng đầu tiên lên 133 trang (bản gửi 10/12 là 130), do ba chỗ: Hình 1.1
+      bị đẩy sang trang sau để lại nửa trang trống, chương 8 tràn ba dòng, danh mục tài liệu tràn một
+      mục. Thu nhỏ Hình 1.1 cho vừa thì phải xuống khoảng 10 cm, chữ trong biểu đồ quá nhỏ, nên Hình
+      1.1 và 1.2 được đặt ngay sau đoạn nhắc tới chúng, phần chữ còn lại chảy tiếp bên dưới. Chương 8
+      rút ba câu có dòng cuối chỉ vài chữ. Mục luật trong danh mục rút còn một dòng, khoảng cách trước
+      mỗi mục tài liệu giảm từ 6 xuống 4 pt. Kết quả 131 trang; trang thêm so với bản cũ là phần chữ
+      mới ở chương 1. Trang 21 còn trống khoảng một phần năm vì Bảng 1.1 phải nằm trọn một trang.
+    - **Kiểm.** Tóm tắt và Abstract mỗi bản vẫn vừa một trang. Số bảng, hình, mục không đổi nên chân
+      trang slide vẫn đúng. Rà từng số tài liệu trên slide và trong ghi chú riêng, đối chiếu với tên
+      tác giả trong danh mục của quyển: không lệch số nào. Xuất PDF slide qua PowerPoint, xem lại
+      trang 2, 3, 14, 18, 20, 22: không tràn chữ, đánh số 2/23 đến 22/23.
   - **Riêng tư, bớt chữ, chỉ bấm khi cần — 15/11/2026.**
     - Bộ slide giữ riêng như quyển: git chỉ còn nguồn dựng (`nguon/`); `slide_hoi_dong.html`, `.pdf` và
       đầu vào `slide_goc_32.html` vào `.gitignore`; `dung_lai.py` chép bản cuối sang

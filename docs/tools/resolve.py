@@ -24,8 +24,7 @@ PAGEBREAK = '<div style="page-break-after: always"></div>'
 # Vietnamese-language sources, listed before the English ones as the Faculty template requires.
 BIB_VI = {
     "quochoi2025": (
-        'Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam (2025), *Luật Bảo vệ dữ liệu cá nhân*, '
-        'Luật số 91/2025/QH15, thông qua ngày 26/6/2025, có hiệu lực từ ngày 01/01/2026.'),
+        'Quốc hội (2025), *Luật Bảo vệ dữ liệu cá nhân*, Luật số 91/2025/QH15.'),
 }
 
 BIB = {
