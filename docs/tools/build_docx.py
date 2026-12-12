@@ -1479,7 +1479,9 @@ def word_finish(docx: Path, pdf: Path, eq_lines: int) -> None:
                 rng.Fields.Update()
                 rng = rng.NextStoryRange
         d.Save()
-        d.ExportAsFixedFormat(str(pdf), 17)
+        # IncludeDocProps carries the title and authors into the PDF; Word leaves them out
+        # by default, so the PDF would show no author
+        d.ExportAsFixedFormat(OutputFileName=str(pdf), ExportFormat=17, IncludeDocProps=True)
         pages = d.ComputeStatistics(2)
         print(f"   Word: {pages} trang, {d.TablesOfContents.Count} mục lục, "
               f"{d.TablesOfFigures.Count} danh mục hình/bảng")
