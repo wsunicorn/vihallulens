@@ -21,6 +21,13 @@ OUT = DOCS / "BaoCao_KLTN.md"
 MEDIA = DOCS / "media"
 PAGEBREAK = '<div style="page-break-after: always"></div>'
 
+# Vietnamese-language sources, listed before the English ones as the Faculty template requires.
+BIB_VI = {
+    "quochoi2025": (
+        'Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam (2025), *Luật Bảo vệ dữ liệu cá nhân*, '
+        'Luật số 91/2025/QH15, thông qua ngày 26/6/2025, có hiệu lực từ ngày 01/01/2026.'),
+}
+
 BIB = {
     "cohenwang2024": (
         'Cohen-Wang, B., Shah, H., Georgiev, K., Madry, A. (2024), "ContextCite: Attributing '
@@ -117,6 +124,8 @@ BIB = {
         'Zheng, L., et al. (2023), "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", '
         '*Advances in Neural Information Processing Systems* 36.'),
 }
+BIB_EN = dict(BIB)
+BIB.update(BIB_VI)
 
 LABEL_RX = re.compile(r"\[\[(fig|tab|eq|sec):([\w-]+)\]\]")
 CAPTION_RX = re.compile(r"^\*\[\[(fig|tab):([\w-]+)\]\] (.+)\*\s*$")
@@ -239,7 +248,8 @@ def main() -> None:
     unused = sorted(set(BIB) - set(cited))
     if unused:
         print("không được trích dẫn (bỏ khỏi danh mục):", ", ".join(unused))
-    order = sorted(cited, key=lambda k: (fold(BIB[k]), k))
+    # Vietnamese group first, each group alphabetical by the first author or issuing body.
+    order = sorted(cited, key=lambda k: (k not in BIB_VI, fold(BIB[k]), k))
     cite_no = {k: i + 1 for i, k in enumerate(order)}
 
     def cite_sub(m: re.Match) -> str:
@@ -266,7 +276,11 @@ def main() -> None:
     lot = [f"Bảng {num} {cap}" for kind, num, cap in captions if kind == "tab"]
     out = out.replace("@@GEN_LOF@@", "\n\n".join(lof))
     out = out.replace("@@GEN_LOT@@", "\n\n".join(lot))
-    refs_md = ["**Tiếng Anh**", ""] + [f"[{cite_no[k]}]. {BIB[k]}\n" for k in order]
+    refs_md = []
+    for title, group in (("Tiếng Việt", BIB_VI), ("Tiếng Anh", BIB_EN)):
+        keys = [k for k in order if k in group]
+        if keys:
+            refs_md += [f"**{title}**", ""] + [f"[{cite_no[k]}]. {BIB[k]}\n" for k in keys]
     out = out.replace("@@GEN_REFS@@", "\n".join(refs_md).rstrip())
 
     leftover = re.findall(r"\[\[[^\]]+\]\]|@@GEN_\w+@@|\[@[\w-]+", out)

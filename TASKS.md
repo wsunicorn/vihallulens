@@ -5258,6 +5258,35 @@ Không thí nghiệm nào ở đây được đổi mẫu prompt ở mục 8 c�
       chữ từng trang với bản gửi phản biện ngày 10/12 thì chỉ khác trang 65, 68, 69.
     - **Chưa làm.** Trang vẫn cuộn ngang ở bề ngang 375 px và 1.280–1.366 px do ảnh mặt cú ở phần
       đầu tràn ra; lỗi này có từ trước, không thuộc lần sửa này.
+  - **RAG nội bộ và cách đọc cột tham số — 12/12/2026.**
+    - **Vấn đề.** Góp ý của giảng viên phản biện có hai điểm. Thứ nhất, quyển và slide chưa nói rõ vì
+      sao hướng phát hiện ảo giác trong RAG có ý nghĩa thực tế khi LLM thương mại ngày càng mạnh: ngân
+      hàng, cơ quan nhà nước không được tùy ý gửi tài liệu nội bộ ra dịch vụ bên ngoài, nên chạy RAG
+      với LLM mở trên hạ tầng của mình, và việc kiểm tra câu trả lời cũng phải chạy nội bộ. Thứ hai,
+      đặt "579 tham số" cạnh "369 triệu tham số" dễ bị hiểu là khập khiễng, vì trước hồi quy logistic
+      còn mô hình đọc 7B. Khi rà điểm thứ hai còn thấy nhãn "bộ nhớ GPU cao nhất khi suy luận" sai với
+      bộ mã hóa: `train_encoder_baseline.py` đặt lại bộ đếm trước khi huấn luyện, nên 11.231 và 9.002 MB
+      là đỉnh lúc tinh chỉnh.
+    - **Đã sửa ở quyển.** Mục 1.1 thêm một đoạn về RAG nội bộ, dẫn Luật Bảo vệ dữ liệu cá nhân số
+      91/2025/QH15. Danh mục tài liệu tách nhóm "Tiếng Việt" đứng trước "Tiếng Anh" theo mẫu của Khoa
+      (`BIB_VI` trong `docs/tools/resolve.py`); luật thành [1], 28 tài liệu tiếng Anh dời đều lên một
+      số. Mục tiêu tổng quát và YC2 thêm "không gửi dữ liệu ra ngoài". Tóm tắt và Abstract thêm một câu
+      về RAG nội bộ và ghi "tham số phải huấn luyện, mô hình đọc giữ nguyên". Ngay trên Bảng 6.9 thêm
+      đoạn "Cách đọc cột tham số và cột bộ nhớ": cùng cách chia tập, cùng tập test, cột tham số chỉ
+      đếm phần phải huấn luyện, chi phí chạy mô hình đọc đã nằm trong cột thời gian và bộ nhớ, bộ nhớ
+      của bộ mã hóa đo lúc tinh chỉnh. Chương 1, 7, 8 ghi rõ "tham số phải huấn luyện". `EXPERIMENTS.md`
+      thêm ghi chú tương tự dưới Bảng 8; README thêm đoạn về RAG nội bộ.
+    - **Đã sửa ở slide** (bản trong `UniversityRequirements/Reports`, không nằm trong kho mã). Thêm
+      trang 3 "Vì sao cần phát hiện ảo giác trong RAG nội bộ", bộ slide thành 23 trang. Trang 14 và 18
+      đánh dấu ‡ ở số tham số và bộ nhớ, chân trang giải thích; nhãn bộ nhớ bỏ chữ "khi suy luận".
+      Trang 22 thêm nhóm "Bối cảnh ứng dụng" với [1]; mọi số tài liệu trên slide dời theo quyển.
+    - **Kiểm.** Quyển dựng lại được 133 trang (bản gửi 10/12 là 130): Hình 1.1 lùi sang trang sau để
+      lại khoảng trống, chương 6 xê dịch nhẹ. Tóm tắt và Abstract mỗi bản vẫn vừa một trang. Số bảng,
+      hình, mục không đổi nên chân trang slide vẫn đúng. Đối chiếu số tài liệu cũ và mới: cả 28 tài
+      liệu tiếng Anh dời đúng một số. Xuất PDF slide qua PowerPoint, xem lại trang 2, 3, 14, 18, 22:
+      không tràn chữ, đánh số 2/23 đến 22/23.
+    - **Chưa làm.** Thẻ H5 trên slide 18 ghi "Ủng hộ một phần", trong khi quyển ghi H5 bị bác ở bài toán
+      ba lớp và được ủng hộ một phần ở bài toán nhị phân; lần này không sửa.
   - **Riêng tư, bớt chữ, chỉ bấm khi cần — 15/11/2026.**
     - Bộ slide giữ riêng như quyển: git chỉ còn nguồn dựng (`nguon/`); `slide_hoi_dong.html`, `.pdf` và
       đầu vào `slide_goc_32.html` vào `.gitignore`; `dung_lai.py` chép bản cuối sang
