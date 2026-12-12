@@ -826,6 +826,10 @@ def sign_table(doc, marker) -> None:
     name. format_tables() has already run, so this table keeps the plain look."""
     tbl = doc.add_table(rows=1, cols=2)
     tblpr = tbl._tbl.tblPr
+    # the document's table style draws a rule under the last row (it showed under the two
+    # names), so drop the style and switch every border off, as for equation tables
+    for old in tblpr.findall(qn("w:tblStyle")):
+        tblpr.remove(old)
     no_borders(tblpr, "w:tblBorders")
     put(tblpr, el("w:tblW", **{"w:w": twips(TEXT_W_CM), "w:type": "dxa"}))
     put(tblpr, el("w:tblLayout", **{"w:type": "fixed"}))
@@ -833,6 +837,7 @@ def sign_table(doc, marker) -> None:
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     for col, cell, name in zip(tbl.columns, tbl.rows[0].cells, SIGNERS, strict=True):
         col.width = cell.width = Cm(TEXT_W_CM / 2)
+        no_borders(cell._tc.get_or_add_tcPr(), "w:tcBorders")
         lines = [("Sinh viên thực hiện", "b"), ("(Ký và ghi rõ họ tên)", "i"),
                  ("", ""), ("", ""), ("", ""), (name, "b")]
         for k, (txt, fmt) in enumerate(lines):
