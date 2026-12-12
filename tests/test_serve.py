@@ -68,6 +68,24 @@ def test_score_returns_the_spec_schema(client):
     assert detector.calls == [("Một. Hai.", "Hỏi?", "Đáp.")]
 
 
+def test_score_passes_the_measured_head_through(client):
+    """``share_head`` and ``attention_head`` survive the response model, not just ``share``."""
+    client, detector = client
+    original = detector.score
+
+    def with_head(context, question, response):
+        result = original(context, question, response)
+        result.chunk_attention[0].share_head, result.chunk_attention[1].share_head = 0.9, 0.1
+        result.attention_head = (14, 6)
+        return result
+
+    detector.score = with_head
+    out = client.post("/score", json={"context": "Một. Hai.", "response": "Đáp."}).json()
+    assert out["attention_head"] == {"layer": 14, "head": 6}
+    assert [c["share_head"] for c in out["chunk_attention"]] == [0.9, 0.1]
+    assert [c["share"] for c in out["chunk_attention"]] == [0.7, 0.3]
+
+
 def test_question_is_optional(client):
     client, detector = client
     r = client.post("/score", json={"context": "Ngữ cảnh.", "response": "Đáp."})
@@ -209,7 +227,8 @@ def test_index_serves_the_observation_page(client):
     assert r.headers["content-type"].startswith("text/html")
     page = r.text
     # It must use the API's own field names, or a schema change would break it silently.
-    for marker in ("/score", "/health", "chunk_attention", "risk_score", "char_start", "char_end"):
+    for marker in ("/score", "/health", "chunk_attention", "risk_score", "char_start", "char_end",
+                   "share_head", "attention_head"):
         assert marker in page, marker
     assert "<script src=" not in page   # HTML + JS thuần, không framework, đúng SPEC §2.6
 

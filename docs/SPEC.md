@@ -188,7 +188,10 @@ endpoint của hệ RAG minh họa (T40) và trang quan sát (T39):
 Quy ước: `status` là `loading` cho tới khi mô hình nạp xong, `ok` sau đó, `error` kèm lý do khi
 nạp hỏng; hai route tính điểm trả **503** trong lúc chờ. `chunk_strategy` phải trùng cách chia
 đoạn bộ phát hiện được khớp cùng, khác thì **400**. `chunk_attention` mỗi phần tử là
-`{index, text, char_start, char_end, share}` với `context[char_start:char_end] == text`.
+`{index, text, char_start, char_end, share, share_head}` với `context[char_start:char_end] == text`.
+`share` là trung bình trên mọi lớp và đầu; `share_head` lấy từ đầu ghi trong trường
+`attention_head` (`{layer, head}`, với Qwen2.5-7B là lớp 14, đầu 6, đầu có hit@1 cao nhất ở E06),
+`null` khi mô hình đọc chưa có đầu nào được đo.
 
 Giao diện quan sát: một trang HTML tĩnh, hiển thị ngữ cảnh với các chunk được tô màu theo tỷ trọng chú ý, kèm điểm rủi ro. Không dùng framework frontend nặng — HTML + JS thuần là đủ.
 

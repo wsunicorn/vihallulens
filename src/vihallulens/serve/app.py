@@ -56,6 +56,12 @@ class ChunkAttentionOut(BaseModel):
     char_start: int
     char_end: int
     share: float
+    share_head: float | None = None
+
+
+class AttentionHeadOut(BaseModel):
+    layer: int
+    head: int
 
 
 class ScoreResponse(BaseModel):
@@ -63,6 +69,7 @@ class ScoreResponse(BaseModel):
     proba: dict[str, float]
     risk_score: float
     chunk_attention: list[ChunkAttentionOut]
+    attention_head: AttentionHeadOut | None = None
     elapsed_ms: float
     n_chunks: int
     truncated: bool
@@ -243,8 +250,9 @@ def create_app(detector=None, bundle_path: Path | str = DEFAULT_BUNDLE,
         """The observation page (T39): plain HTML and JS, no framework, per SPEC §2.6.
 
         It talks to the same two endpoints a programmatic client would, so what it shows is
-        exactly what ``/score`` returns — the chunk tint is ``chunk_attention[i].share`` sliced
-        over the original context by ``char_start``/``char_end``.
+        exactly what ``/score`` returns — the chunk tint is ``chunk_attention[i].share_head``
+        (``share`` when no head was measured) sliced over the original context by
+        ``char_start``/``char_end``.
         """
         return FileResponse(STATIC_DIR / "index.html", media_type="text/html; charset=utf-8")
 

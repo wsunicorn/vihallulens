@@ -13,10 +13,13 @@ The output follows ``docs/SPEC.md`` §2.6::
 Two of those need a word.
 
 ``chunk_attention`` is the share of the response's attention that lands on each context chunk,
-averaged over every layer and head the extractor hooked. E06 measured this average against
-gold evidence — hit@1 of 87,8 % among 22,6 chunks — so it is the quantity the observation page
-(T39) colours the context with. It is *not* what the classifier consumes; the classifier reads
-the pooled feature vector, which is a different summary of the same matrices.
+given two ways. ``share`` is averaged over every layer and head the extractor hooked; no head is
+chosen, but E06 never scored this average against gold evidence. ``share_head`` is read off one
+head, the one E06 found best at hit@1 (layer 14, head 6 of Qwen2.5-7B: 87,8 % among 22,6 chunks
+on ISE-DSC01 dev, against 33,2 % for the mean head). The observation page colours by
+``share_head`` when it is present, so the number it quotes is the number that was measured.
+Neither is what the classifier consumes; the classifier reads the pooled feature vector, which
+is a different summary of the same matrices.
 
 ``risk_score`` is ``1 - P(no)``: the probability that the response is hallucinated in either
 way. Bảng 1 and Bảng 7 both found the detector separates "faithful or not" far better than it
@@ -41,6 +44,16 @@ from vihallulens.features.records import to_record
 
 DEFAULT_BUNDLE = Path("models/e03_chunk_aware.pkl")
 
+# The head whose top chunk matched the gold evidence sentence most often in E06, per reading
+# model: run ``e06_localization_isedsc01`` in results/runs.jsonl, ``extra.best_heads["hit@1"]``,
+# layer as numbered in the model (not as a position in the hooked grid), head 0-based. It was
+# picked on the same ISE-DSC01 dev samples it was scored on, so 87,8 % is an upper bound; E19
+# found a head picked on ISE-DSC01 still beat context ablation on ViWikiFC. A model with no
+# measured head gets ``share_head = None`` and the page falls back to the average.
+LOCALIZATION_HEADS: dict[str, tuple[int, int]] = {
+    "Qwen/Qwen2.5-7B-Instruct": (14, 6),
+}
+
 
 @dataclass
 class ChunkAttention:
@@ -51,6 +64,7 @@ class ChunkAttention:
     char_start: int
     char_end: int
     share: float
+    share_head: float | None = None
 
 
 @dataclass
@@ -65,17 +79,21 @@ class ScoreResult:
     n_chunks: int
     truncated: bool
     nonfinite_layers: list[int] = field(default_factory=list)
+    # (layer, head) that ``share_head`` was read from; None when no head was measured.
+    attention_head: tuple[int, int] | None = None
 
     def to_dict(self) -> dict:
+        head = self.attention_head
         return {
             "label": self.label,
             "proba": dict(self.proba),
             "risk_score": self.risk_score,
             "chunk_attention": [
                 {"index": c.index, "text": c.text, "char_start": c.char_start,
-                 "char_end": c.char_end, "share": c.share}
+                 "char_end": c.char_end, "share": c.share, "share_head": c.share_head}
                 for c in self.chunk_attention
             ],
+            "attention_head": None if head is None else {"layer": head[0], "head": head[1]},
             "elapsed_ms": self.elapsed_ms,
             "n_chunks": self.n_chunks,
             "truncated": self.truncated,
@@ -83,14 +101,24 @@ class ScoreResult:
         }
 
 
-def attention_per_chunk(features) -> np.ndarray:
-    """Share of response attention on each surviving chunk, averaged over layers and heads.
+def attention_per_chunk(features, head: tuple[int, int] | None = None) -> np.ndarray:
+    """Share of response attention on each surviving chunk.
 
-    Sums to one over chunks. Uses the same normalisation as E06's localisation metric, so the
-    number the page shows is the number the thesis evaluated.
+    Sums to one over chunks, with the per-token normalisation E06's localisation metric uses.
+    With ``head=None`` it is averaged over every hooked layer and head. With ``head=(layer,
+    h)`` it is that one head's distribution, the quantity E06 ranked to score hit@1; ``layer``
+    is the model's own layer number, looked up in ``features.layer_indices`` because the hooked
+    grid has gaps (layer 27 is dropped).
     """
     shares = mean_shares(features.lookback_per_chunk)  # (layers, heads, chunks)
-    return shares.reshape(-1, shares.shape[-1]).mean(axis=0)
+    if head is None:
+        return shares.reshape(-1, shares.shape[-1]).mean(axis=0)
+    layer, h = head
+    layers = list(features.layer_indices)
+    if layer not in layers or not 0 <= h < shares.shape[1]:
+        raise ValueError(f"đầu (lớp {layer}, đầu {h}) không có trong lưới đã móc: lớp {layers}, "
+                         f"{shares.shape[1]} đầu mỗi lớp")
+    return shares[layers.index(layer), h]
 
 
 class HallucinationDetector:
@@ -109,13 +137,22 @@ class HallucinationDetector:
         result.chunk_attention[0].share
     """
 
-    def __init__(self, bundle: DetectorBundle, extractor, chunking: ChunkingConfig | None = None):
+    def __init__(self, bundle: DetectorBundle, extractor, chunking: ChunkingConfig | None = None,
+                 attention_head: tuple[int, int] | None = None):
         self.bundle = bundle
         self.extractor = extractor
         self.chunking = chunking or ChunkingConfig(**bundle.config.get("chunking", {}))
         tokenizer = getattr(extractor, "tokenizer", None)
         self._chunk_kwargs = chunking_arguments(self.chunking, tokenizer)
         self._requests = 0
+        # Default: the head E06 measured for this bundle's reading model, if it was hooked.
+        if attention_head is None:
+            model = bundle.config.get("extractor", {}).get("model_name")
+            attention_head = LOCALIZATION_HEADS.get(model)
+        hooked = list(getattr(extractor, "layer_indices", []) or [])
+        if attention_head is not None and hooked and attention_head[0] not in hooked:
+            attention_head = None
+        self.attention_head = attention_head
 
     # -- construction ------------------------------------------------------------------------
 
@@ -172,10 +209,13 @@ class HallucinationDetector:
         record = to_record(f"request_{self._requests}", None, features, features.elapsed_ms)
         label, proba = self.bundle.predict_record(record)
         shares = attention_per_chunk(features)
+        head_shares = (attention_per_chunk(features, self.attention_head)
+                       if self.attention_head is not None else [None] * len(shares))
         attention = [
             ChunkAttention(index=chunk.index, text=chunk.text, char_start=chunk.char_start,
-                           char_end=chunk.char_end, share=float(share))
-            for chunk, share in zip(features.chunks, shares, strict=True)
+                           char_end=chunk.char_end, share=float(share),
+                           share_head=None if share_head is None else float(share_head))
+            for chunk, share, share_head in zip(features.chunks, shares, head_shares, strict=True)
         ]
         return ScoreResult(
             label=label,
@@ -186,6 +226,7 @@ class HallucinationDetector:
             n_chunks=int(features.n_chunks),
             truncated=bool(features.truncated),
             nonfinite_layers=list(features.nonfinite_layers),
+            attention_head=self.attention_head,
         )
 
     def score_batch(self, items) -> list[ScoreResult]:
