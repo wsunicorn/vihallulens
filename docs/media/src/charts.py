@@ -29,13 +29,17 @@ plt.rcParams.update({
     "font.size": 11,
     "axes.titlesize": 12.5,
     "axes.labelsize": 11.5,
-    "axes.edgecolor": "#3f3f46",
+    "axes.edgecolor": "#000000",
     "axes.linewidth": 0.9,
     "axes.grid": True,
     "grid.color": "#dcdce2",
     "grid.linewidth": 0.7,
-    "figure.dpi": 200,
-    "savefig.dpi": 200,
+    "figure.dpi": 300,
+    "savefig.dpi": 300,         # print resolution: the book is printed, not only read on screen
+    "text.color": "#000000",
+    "axes.labelcolor": "#000000",
+    "xtick.color": "#000000",
+    "ytick.color": "#000000",
     "savefig.bbox": "tight",
     "savefig.facecolor": "white",
     "mathtext.fontset": "stix",
@@ -114,9 +118,9 @@ def chart_main() -> None:
     fig, ax = plt.subplots(figsize=(8.0, 4.6))
     ys = np.arange(len(rows))[::-1]
     for y, (_name, m, lo, hi, color) in zip(ys, rows, strict=False):
-        ax.barh(y, m, height=0.58, color=color, edgecolor="#2b2b31", linewidth=0.7)
+        ax.barh(y, m, height=0.58, color=color, edgecolor="#000000", linewidth=0.7)
         ax.errorbar(m, y, xerr=[[m - lo], [hi - m]], fmt="none",
-                    ecolor="#2b2b31", elinewidth=1.1, capsize=4)
+                    ecolor="#000000", elinewidth=1.1, capsize=4)
         # three decimals, as Bảng 6.1 next to it prints them
         ax.text(hi + 0.006, y, vnum(m, 3), va="center", ha="left", fontsize=10.5,
                 bbox=dict(facecolor="white", edgecolor="none", pad=0.5))  # masks the 0,818 line
@@ -125,7 +129,7 @@ def chart_main() -> None:
     ax.set_xlabel("macro-F1 (ba lớp) với khoảng tin cậy 95 % của tập test")
     # the dagger on the Gemini row is explained inside the figure, where the reader meets it
     ax.text(1.0, -0.285, "† đánh giá trên 300/700 mẫu test", transform=ax.transAxes,
-            ha="right", va="top", fontsize=9.5, color="#3f3f46")
+            ha="right", va="top", fontsize=9.5, color="#000000")
     vn_axis(ax.xaxis)
     ax.axvline(0.8184, color=NAVY, linestyle="--", linewidth=1.0, alpha=0.8)
     ax.text(0.866, 2.6, "ngưỡng vượt XLM-R: 0,818",
@@ -147,9 +151,9 @@ def chart_per_class() -> None:
 
     fig, ax = plt.subplots(figsize=(7.4, 4.0))
     b1 = ax.bar(x - w / 2, e02, w, label="Lookback gộp (E02)",
-                color=ORANGE, edgecolor="#2b2b31", linewidth=0.7)
+                color=ORANGE, edgecolor="#000000", linewidth=0.7)
     b2 = ax.bar(x + w / 2, e03, w, label="Chunk-aware theo câu (E03)",
-                color=RED, edgecolor="#2b2b31", linewidth=0.7)
+                color=RED, edgecolor="#000000", linewidth=0.7)
     for bars in (b1, b2):
         for b in bars:
             ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.008,
@@ -182,11 +186,11 @@ def chart_localization() -> None:
 
     fig, ax = plt.subplots(figsize=(7.4, 4.0))
     ax.bar(x - w, floor, w, label="Mức ngẫu nhiên", color=LIGHT,
-           edgecolor="#2b2b31", linewidth=0.7)
+           edgecolor="#000000", linewidth=0.7)
     ax.bar(x, mean, w, label="Trung bình 756 đầu chú ý", color=BLUE,
-           edgecolor="#2b2b31", linewidth=0.7)
+           edgecolor="#000000", linewidth=0.7)
     ax.bar(x + w, best, w, label="Đầu định vị tốt nhất", color=RED,
-           edgecolor="#2b2b31", linewidth=0.7)
+           edgecolor="#000000", linewidth=0.7)
     for xi, (f, m, b) in enumerate(zip(floor, mean, best, strict=False)):
         for dx, v in ((-w, f), (0, m), (w, b)):
             ax.text(xi + dx, v + 0.012, vnum(v), ha="center", fontsize=9.8)
@@ -226,7 +230,7 @@ def chart_tradeoff() -> None:
     ]
     fig, ax = plt.subplots(figsize=(8.0, 4.6))
     for name, ms, f1, color, off, ha, va in pts:
-        ax.scatter(ms, f1, s=96, color=color, edgecolor="#2b2b31",
+        ax.scatter(ms, f1, s=96, color=color, edgecolor="#000000",
                    linewidth=0.8, zorder=3)
         ax.annotate(name, (ms, f1), textcoords="offset points", xytext=off,
                     fontsize=10, ha=ha, va=va)
@@ -256,9 +260,9 @@ def chart_ablation() -> None:
 
     fig, ax = plt.subplots(figsize=(7.6, 4.2))
     ax.bar(x - w / 2, sep, w, label="Dev chọn cách gộp đầu riêng từng mức",
-           color=BLUE, edgecolor="#2b2b31", linewidth=0.7)
+           color=BLUE, edgecolor="#000000", linewidth=0.7)
     ax.bar(x + w / 2, joint, w, label="Gộp chung topk k = 32",
-           color=TEAL, edgecolor="#2b2b31", linewidth=0.7)
+           color=TEAL, edgecolor="#000000", linewidth=0.7)
     for xi in x:
         ax.text(xi - w / 2, sep[xi] + 0.008, vnum(sep[xi]), ha="center", fontsize=9.8)
         ax.text(xi + w / 2, joint[xi] + 0.008, vnum(joint[xi]), ha="center", fontsize=9.8)
@@ -291,9 +295,9 @@ def chart_ladder() -> None:
 
     fig, ax = plt.subplots(figsize=(7.8, 4.2))
     ax.bar(x - w / 2, look, w, label="Lookback gộp", color=ORANGE,
-           edgecolor="#2b2b31", linewidth=0.7)
+           edgecolor="#000000", linewidth=0.7)
     ax.bar(x + w / 2, chunk, w, label="Chunk-aware", color=RED,
-           edgecolor="#2b2b31", linewidth=0.7)
+           edgecolor="#000000", linewidth=0.7)
     for xi in x:
         d = chunk[xi] - look[xi]
         ax.text(xi - w / 2, look[xi] + 0.004, vnum(look[xi]), ha="center", fontsize=9.6)
@@ -322,16 +326,16 @@ def chart_cross() -> None:
     x = np.arange(4)
 
     fig, ax = plt.subplots(figsize=(8.0, 4.4))
-    ax.bar(x, own, 0.56, color=LIGHT, edgecolor="#2b2b31", linewidth=0.7,
+    ax.bar(x, own, 0.56, color=LIGHT, edgecolor="#000000", linewidth=0.7,
            label="Huấn luyện trên chính bộ đích")
-    ax.bar(x, cross, 0.56, color=RED, edgecolor="#2b2b31", linewidth=0.7,
+    ax.bar(x, cross, 0.56, color=RED, edgecolor="#000000", linewidth=0.7,
            label="Chéo bộ (huấn luyện trên bộ nguồn)")
     for xi in x:
         ax.text(xi, cross[xi] - 0.045, vnum(cross[xi]), ha="center",
                 fontsize=10, color="white", weight="bold")
         ax.text(xi, own[xi] + 0.008, vnum(own[xi]), ha="center", fontsize=10)
         ax.annotate(f"giảm {vnum(own[xi] - cross[xi])}", xy=(xi, (own[xi] + cross[xi]) / 2),
-                    ha="center", fontsize=10, color="#2b2b31")
+                    ha="center", fontsize=10, color="#000000")
     # the chance line is named in the legend: a label on the line itself would sit on a bar
     ax.axhline(0.3333, color=GRAY, linestyle="--", linewidth=1.1,
                label="Mức ngẫu nhiên 0,33")
@@ -358,9 +362,9 @@ def chart_memory() -> None:
 
     fig, ax = plt.subplots(figsize=(7.4, 4.2))
     ax.bar(x - w / 2, naive, w, label="output_attentions — giữ cả 28 lớp",
-           color=RED, edgecolor="#2b2b31", linewidth=0.7)
+           color=RED, edgecolor="#000000", linewidth=0.7)
     ax.bar(x + w / 2, hooked, w, label="Forward hook — giữ một lớp",
-           color=TEAL, edgecolor="#2b2b31", linewidth=0.7)
+           color=TEAL, edgecolor="#000000", linewidth=0.7)
     for xi in x:
         ax.text(xi - w / 2, naive[xi] * 1.08, f"{naive[xi]:g}".replace(".", ",") + " GB",
                 ha="center", fontsize=10)
@@ -400,7 +404,7 @@ def chart_datasets() -> None:
         (sents, "Số câu mỗi ngữ\ncảnh (trung vị)", str),
     ]
     for ax, (vals, title, fmt) in zip(axes, panels, strict=False):
-        ax.barh(ys, vals, height=0.62, color=colors, edgecolor="#2b2b31", linewidth=0.7)
+        ax.barh(ys, vals, height=0.62, color=colors, edgecolor="#000000", linewidth=0.7)
         for y, v in zip(ys, vals, strict=False):
             ax.text(v + max(vals) * 0.04, y, fmt(v), va="center", fontsize=9.8)
         ax.set_title(title, fontsize=11)
@@ -426,7 +430,7 @@ def chart_ece() -> None:
     ]
     fig, ax = plt.subplots(figsize=(7.6, 4.3))
     for name, f1, ece, color, off in pts:
-        ax.scatter(f1, ece, s=110, color=color, edgecolor="#2b2b31", linewidth=0.8, zorder=3)
+        ax.scatter(f1, ece, s=110, color=color, edgecolor="#000000", linewidth=0.8, zorder=3)
         ax.annotate(name, (f1, ece), textcoords="offset points", xytext=off, fontsize=10.2)
     ax.set_xlabel("macro-F1 ba lớp (càng phải càng tốt)")
     ax.set_ylabel("ECE (càng thấp càng tốt)")
@@ -471,7 +475,7 @@ def chart_label_distribution() -> None:
                     fontsize=9.5, color="white", weight="bold")
             left += w
         ax.text(1.012, y, f"n = {total:,}".replace(",", "."), va="center", fontsize=9.5,
-                color="#3f3f46")
+                color="#000000")
     for sep in (2.5, 5.5, 8.5):
         ax.axhline(sep, color="#9ca3af", linewidth=0.8)
     ax.set_yticks(ys, [r[0] for r in rows], fontsize=9.8)
@@ -565,9 +569,9 @@ def chart_plan() -> None:
     # one drops two rows, into the empty top right of the chart
     for week, label, drop in ((2.5, "Kiểm tra\nkhả thi", 0), (15.5, "Báo cáo\ncuối kỳ", 0),
                               (16.5, "Phản\nbiện", 2.6), (17.5, "Bảo\nvệ", 0)):
-        ax.axvline(week, color="#2b2b31", linestyle=(0, (3, 3)), linewidth=0.9, zorder=1)
+        ax.axvline(week, color="#000000", linestyle=(0, (3, 3)), linewidth=0.9, zorder=1)
         ax.text(week, len(rows) - 0.3 - drop, label, ha="center", va="bottom", fontsize=9.5,
-                color="#2b2b31", bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
+                color="#000000", bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     ax.set_xlabel("Tuần thực hiện (ngày bắt đầu tuần, năm 2026)")
     handles = [Patch(color=color, label=ph) for ph, color, _ in phases]
     ax.legend(handles=handles, frameon=False, loc="upper center", ncols=3, fontsize=9.5,
@@ -591,7 +595,7 @@ def chart_intervention() -> None:
     fig, ax = plt.subplots(figsize=(7.6, 3.6))
     ys = np.arange(len(rows))[::-1]
     for y, (_name, pct, r, color) in zip(ys, rows, strict=False):
-        ax.barh(y, pct, height=0.58, color=color, edgecolor="#2b2b31", linewidth=0.6)
+        ax.barh(y, pct, height=0.58, color=color, edgecolor="#000000", linewidth=0.6)
         ax.text(pct + 0.8, y,
                 f"{pct:.1f} %".replace(".", ",")
                 + f"   ($r_{{rb}}$ = {r:+.2f})".replace(".", ",").replace("-", "−"),
@@ -618,15 +622,15 @@ def chart_localization_replication() -> None:
     x = np.arange(3)
     w = 0.34
     fig, ax = plt.subplots(figsize=(7.4, 4.0))
-    ax.bar(x - w / 2, ise, w, color=BLUE, edgecolor="#2b2b31", linewidth=0.7,
+    ax.bar(x - w / 2, ise, w, color=BLUE, edgecolor="#000000", linewidth=0.7,
            label="ISE-DSC01 · 22,6 đoạn")
-    ax.bar(x + w / 2, wiki, w, color="#c9d6e8", edgecolor="#2b2b31", linewidth=0.7, hatch="///",
+    ax.bar(x + w / 2, wiki, w, color="#c9d6e8", edgecolor="#000000", linewidth=0.7, hatch="///",
            label="ViWikiFC · 9,8 đoạn")
     for xi in x:
         ax.text(xi - w / 2, ise[xi] + 0.015, vnum(ise[xi]), ha="center", fontsize=9.8)
         ax.text(xi + w / 2, wiki[xi] + 0.015, vnum(wiki[xi]), ha="center", fontsize=9.8)
     ax.annotate("chênh lệch 0,003", xy=(1, 0.36), xytext=(1.32, 0.56), fontsize=10,
-                arrowprops=dict(arrowstyle="->", color="#2b2b31", linewidth=0.9))
+                arrowprops=dict(arrowstyle="->", color="#000000", linewidth=0.9))
     ax.set_xticks(x, groups)
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("hit@1 — tỷ lệ xếp đúng\nđoạn bằng chứng lên đầu")
@@ -684,16 +688,16 @@ def chart_ece_params() -> None:
     ys = np.arange(len(rows))[::-1]
     for y, (_name, (lp, le), (cp, ce)) in zip(ys, rows, strict=False):
         ax.plot([le, ce], [y, y], color="#9ca3af", linewidth=2.0, zorder=1)
-        ax.scatter(le, y, s=90, marker="o", color=ORANGE, edgecolor="#2b2b31", linewidth=0.7,
+        ax.scatter(le, y, s=90, marker="o", color=ORANGE, edgecolor="#000000", linewidth=0.7,
                    zorder=3)
-        ax.scatter(ce, y, s=90, marker="s", color=RED, edgecolor="#2b2b31", linewidth=0.7, zorder=3)
+        ax.scatter(ce, y, s=90, marker="s", color=RED, edgecolor="#000000", linewidth=0.7, zorder=3)
         (x1, n1), (x2, n2) = sorted(((le, lp), (ce, cp)))
         ax.annotate(fmt(n1), (x1, y), textcoords="offset points", xytext=(-3, 8.5),
-                    ha="right", fontsize=9.5, color="#2b2b31")
+                    ha="right", fontsize=9.5, color="#000000")
         ax.annotate(fmt(n2), (x2, y), textcoords="offset points", xytext=(3, 8.5),
-                    ha="left", fontsize=9.5, color="#2b2b31")
-    ax.scatter([], [], s=90, marker="o", color=ORANGE, edgecolor="#2b2b31", label="Lookback gộp")
-    ax.scatter([], [], s=90, marker="s", color=RED, edgecolor="#2b2b31", label="Chunk-aware")
+                    ha="left", fontsize=9.5, color="#000000")
+    ax.scatter([], [], s=90, marker="o", color=ORANGE, edgecolor="#000000", label="Lookback gộp")
+    ax.scatter([], [], s=90, marker="s", color=RED, edgecolor="#000000", label="Chunk-aware")
     ax.set_yticks(ys, [r[0] for r in rows], fontsize=10)
     ax.set_ylim(-0.7, len(rows) - 0.1)
     ax.set_xlim(0.0, 0.17)

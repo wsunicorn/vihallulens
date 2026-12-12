@@ -5258,6 +5258,60 @@ Không thí nghiệm nào ở đây được đổi mẫu prompt ở mục 8 c�
       chữ từng trang với bản gửi phản biện ngày 10/12 thì chỉ khác trang 65, 68, 69.
     - **Chưa làm.** Trang vẫn cuộn ngang ở bề ngang 375 px và 1.280–1.366 px do ảnh mặt cú ở phần
       đầu tràn ra; lỗi này có từ trước, không thuộc lần sửa này.
+  - **RAG nội bộ và cách đọc cột tham số — 12/12/2026.**
+    - **Vấn đề.** Góp ý của giảng viên phản biện có hai điểm. Thứ nhất, quyển và slide chưa nói rõ vì
+      sao hướng phát hiện ảo giác trong RAG có ý nghĩa thực tế khi LLM thương mại ngày càng mạnh: ngân
+      hàng, cơ quan nhà nước không được tùy ý gửi tài liệu nội bộ ra dịch vụ bên ngoài, nên chạy RAG
+      với LLM mở trên hạ tầng của mình, và việc kiểm tra câu trả lời cũng phải chạy nội bộ. Thứ hai,
+      đặt "579 tham số" cạnh "369 triệu tham số" dễ bị hiểu là khập khiễng, vì trước hồi quy logistic
+      còn mô hình đọc 7B. Khi rà điểm thứ hai còn thấy nhãn "bộ nhớ GPU cao nhất khi suy luận" sai với
+      bộ mã hóa: `train_encoder_baseline.py` đặt lại bộ đếm trước khi huấn luyện, nên 11.231 và 9.002 MB
+      là đỉnh lúc tinh chỉnh.
+    - **Đã sửa ở quyển.** Mục 1.1 thêm một đoạn về RAG nội bộ, dẫn Luật Bảo vệ dữ liệu cá nhân số
+      91/2025/QH15. Danh mục tài liệu tách nhóm "Tiếng Việt" đứng trước "Tiếng Anh" theo mẫu của Khoa
+      (`BIB_VI` trong `docs/tools/resolve.py`); luật thành [1], 28 tài liệu tiếng Anh dời đều lên một
+      số. Mục tiêu tổng quát và YC2 thêm "không gửi dữ liệu ra ngoài". Tóm tắt và Abstract thêm một câu
+      về RAG nội bộ và ghi "tham số phải huấn luyện, mô hình đọc giữ nguyên". Ngay trên Bảng 6.9 thêm
+      đoạn "Cách đọc cột tham số và cột bộ nhớ": cùng cách chia tập, cùng tập test, cột tham số chỉ
+      đếm phần phải huấn luyện, chi phí chạy mô hình đọc đã nằm trong cột thời gian và bộ nhớ, bộ nhớ
+      của bộ mã hóa đo lúc tinh chỉnh. Chương 1, 7, 8 ghi rõ "tham số phải huấn luyện". `EXPERIMENTS.md`
+      thêm ghi chú tương tự dưới Bảng 8; README thêm đoạn về RAG nội bộ.
+    - **Đã sửa ở slide** (bản trong `UniversityRequirements/Reports`, không nằm trong kho mã). Thêm
+      trang 3 "Vì sao cần phát hiện ảo giác trong RAG nội bộ", bộ slide thành 23 trang. Trang 14 và 18
+      đánh dấu ‡ ở số tham số và bộ nhớ, chân trang giải thích; nhãn bộ nhớ bỏ chữ "khi suy luận".
+      Trang 22 thêm nhóm "Bối cảnh ứng dụng" với [1]; mọi số tài liệu trên slide dời theo quyển.
+    - **Giữ số trang.** Bản dựng đầu tiên lên 133 trang (bản gửi 10/12 là 130), do ba chỗ: Hình 1.1
+      bị đẩy sang trang sau để lại nửa trang trống, chương 8 tràn ba dòng, danh mục tài liệu tràn một
+      mục. Thu nhỏ Hình 1.1 cho vừa thì phải xuống khoảng 10 cm, chữ trong biểu đồ quá nhỏ, nên Hình
+      1.1 và 1.2 được đặt ngay sau đoạn nhắc tới chúng, phần chữ còn lại chảy tiếp bên dưới. Chương 8
+      rút ba câu có dòng cuối chỉ vài chữ. Mục luật trong danh mục rút còn một dòng, khoảng cách trước
+      mỗi mục tài liệu giảm từ 6 xuống 4 pt. Kết quả 131 trang; trang thêm so với bản cũ là phần chữ
+      mới ở chương 1. Trang 21 còn trống khoảng một phần năm vì Bảng 1.1 phải nằm trọn một trang.
+    - **Kiểm.** Tóm tắt và Abstract mỗi bản vẫn vừa một trang. Số bảng, hình, mục không đổi nên chân
+      trang slide vẫn đúng. Rà từng số tài liệu trên slide và trong ghi chú riêng, đối chiếu với tên
+      tác giả trong danh mục của quyển: không lệch số nào. Xuất PDF slide qua PowerPoint, xem lại
+      trang 2, 3, 14, 18, 22: không tràn chữ, đánh số 2/23 đến 22/23.
+  - **Hình vẽ đậm, rõ khi in — 13/12/2026.**
+    - **Vấn đề.** Tám hình sơ đồ dựng bằng SVG (1.2, 2.1, 3.1, 3.2, 4.1, 4.2, 4.3, 6.3) dùng phông
+      Arial, chữ khoảng 9 pt, có chỗ chỉ 7–8 pt vì hình bị thu nhỏ; ghi chú in nghiêng màu xám nhạt,
+      nét viền mảnh, nên khi in trông mờ và không cùng phông với phần chữ của quyển. Biểu đồ
+      matplotlib đã dùng Times New Roman nhưng xuất ở 200 dpi, chữ chú thích và viền cột màu xám đậm.
+    - **Đã sửa.** Tám hình giữ nguyên bố cục và nội dung chữ, chỉ đổi cách trình bày: phông Times New
+      Roman (`svgkit.py`), chữ thân khoảng 11 pt và không dưới 10 pt khi in đủ bề ngang, mọi chữ đen
+      tuyền hoặc màu đậm, bỏ chữ nghiêng, nét viền 2–2,6 px, xanh dương, xanh lục và cam sẫm hơn một
+      bậc, ảnh xuất gấp ba độ phân giải màn hình. Mười một biểu đồ quyển dùng xuất lại ở 300 dpi, chữ,
+      viền cột và vạch sai số chuyển sang đen; số liệu và bố cục không đổi. Hình 5.1, các ảnh chụp màn
+      hình (5.2–5.4, B.1) và Hình A.1 giữ nguyên.
+    - **Giữ số trang.** Chữ to hơn nên Hình 1.2 và 2.1 cao hơn. Hình 2.1 in ở 14,5 cm thì bị đẩy sang
+      trang sau, để lại trang 31 trống 78 %; đặt 12,7 cm thì vừa chỗ cũ (dưới hình cũ chỉ dư khoảng
+      0,6 cm), chữ thân trong hình vẫn khoảng 9 pt so với 7,7 pt trước đây. Hình 1.2 in ở 13 cm thay
+      cho 12,4 cm. Quyển vẫn 131 trang; các trang còn trống trên một phần tư đều có từ bản trước, trang
+      27 còn đỡ hơn (56 % xuống 39 %).
+    - **Kiểm.** Không tệp SVG nào còn Arial; chữ trong tám hình chỉ còn màu đen, màu trắng trên nền
+      đậm và các màu đậm của bảng màu, không còn xám. Mười một biểu đồ giữ tỷ lệ khung như bản cũ
+      (lệch dưới 1,5 %); đặt Hình 6.1 mới cạnh bản cũ thì cùng số liệu, chỉ khác màu chữ. Xem lại tám trang có hình trong PDF: không
+      tràn chữ, hình vẫn đứng ngay sau đoạn nhắc tới nó. Bộ slide và trang web không dùng các ảnh này
+      nên không phải dựng lại.
   - **Riêng tư, bớt chữ, chỉ bấm khi cần — 15/11/2026.**
     - Bộ slide giữ riêng như quyển: git chỉ còn nguồn dựng (`nguon/`); `slide_hoi_dong.html`, `.pdf` và
       đầu vào `slide_goc_32.html` vào `.gitignore`; `dung_lai.py` chép bản cuối sang

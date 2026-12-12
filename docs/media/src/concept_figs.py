@@ -1,8 +1,9 @@
 """Conceptual figures for the theory and method chapters of the report.
 
 Every figure is drawn on a 900 px canvas: printed across the 15,5 cm text column of the
-report, one px of text is 0,49 pt on paper. Text uses the sizes named in method_figs.py
-(T_BODY 19,5 px ≈ 9,5 pt, nothing under T_SMALL 18 px ≈ 8,8 pt). Laying the same content
+report, one px of text is 0,49 pt on paper. Text, colours and stroke weights come from
+method_figs.py (Times New Roman, T_BODY 22,5 px ≈ 11 pt, nothing under T_SMALL 20,5 px ≈ 10 pt,
+text in solid black) so these figures print as firmly as the others. Laying the same content
 out on a 1.500 px canvas would shrink it to half that.
 
 Run:  python docs/media/src/concept_figs.py
@@ -13,29 +14,33 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from method_figs import CHROME, T_BODY, T_LABEL, T_SMALL
+from method_figs import (
+    BLUE,
+    CHROME,
+    GRAY,
+    GREEN,
+    LH,
+    LH_S,
+    NAVY,
+    ORANGE,
+    RED,
+    SOFT,
+    T_BODY,
+    T_LABEL,
+    T_SMALL,
+    TINT_BLUE,
+    TINT_GRAY,
+    TINT_GREEN,
+    TINT_ORANGE,
+    TINT_RED,
+)
+from method_figs import INK as INK_DARK
 from svgkit import Canvas, wrap
 
 OUT = Path(__file__).resolve().parent.parent
 MONO = "Consolas, 'DejaVu Sans Mono', monospace"
-
-GREEN = "#2a8c82"
-RED = "#b5452f"
-ORANGE = "#d98032"
-BLUE = "#3b6ea5"
-NAVY = "#1f3a5f"
-GRAY = "#8a8f98"
-MUTED = "#b9c0c9"
-INK_DARK = "#2b2b31"
-
-TINT_GREEN = "#e4f2e9"
-TINT_RED = "#fbe7e1"
-TINT_ORANGE = "#fdf0dd"
-TINT_BLUE = "#e3edf6"
-TINT_GRAY = "#f2f2f4"
-
-LH = 26                              # line pitch of T_BODY text
-LH_S = 24                            # line pitch of T_SMALL text
+MUTED = "#9aa3ae"          # bars that are not the point: grey, but still visible on paper
+ORANGE_TEXT = "#5a3410"
 
 # The four sentences of the running example; one sentence is one chunk.
 SENTENCES = [
@@ -49,7 +54,7 @@ SENT_W = [286, 262, 470, 470]        # relative lengths, used to draw the contex
 PAGE_W = 900
 
 
-def render(name: str, w: int, h: int, scale: int = 2) -> None:
+def render(name: str, w: int, h: int, scale: int = 3) -> None:
     """Rasterise one generated SVG with headless Chrome."""
     subprocess.run(
         [CHROME, "--headless", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
@@ -93,12 +98,12 @@ def fig_ba_loai_ao_giac() -> None:
     c = Canvas(width=PAGE_W, height=1300)
 
     # shared context, one row per sentence: these four sentences are the four chunks
-    c.raw_text(m, 22, "NGỮ CẢNH TRUY XUẤT — BỐN CÂU, TỨC BỐN ĐOẠN", T_SMALL, fill=GRAY,
+    c.raw_text(m, 22, "NGỮ CẢNH TRUY XUẤT — BỐN CÂU, TỨC BỐN ĐOẠN", T_SMALL, fill=SOFT,
                weight="bold")
     y = 40
     for i, s in enumerate(SENTENCES):
-        c.band(m, y, w, 36, TINT_GRAY, radius=5, stroke="#c8c8d0")
-        c.raw_text(m + 14, y + 19, f"đoạn {i + 1}", T_SMALL, fill=GRAY, weight="bold")
+        c.band(m, y, w, 36, TINT_GRAY, radius=5, stroke=GRAY)
+        c.raw_text(m + 14, y + 19, f"đoạn {i + 1}", T_SMALL, fill=SOFT, weight="bold")
         c.raw_text(m + 100, y + 19, s, T_BODY, fill=INK_DARK)
         y += 40
     y += 10
@@ -130,19 +135,19 @@ def fig_ba_loai_ao_giac() -> None:
         right_h = 176 + 50 + len(slines) * LH_S
         ch = max(left_h, right_h)
         c.add(f'<rect x="{m}" y="{y}" width="{w}" height="{ch}" rx="10" fill="#ffffff" '
-              f'stroke="{color}" stroke-width="1.8"/>')
+              f'stroke="{color}" stroke-width="2.4"/>')
         head(c, m, y, w, tint)
         c.raw_text(m + 16, y + 21, name, T_LABEL, fill=color, weight="bold", family=MONO)
         c.raw_text(m + w - 16, y + 21, vi, T_LABEL, anchor="end", fill=color)
 
-        c.raw_text(m + 16, y + 58, "PHẢN HỒI CẦN KIỂM TRA", T_SMALL, fill=GRAY, weight="bold")
+        c.raw_text(m + 16, y + 58, "PHẢN HỒI CẦN KIỂM TRA", T_SMALL, fill=SOFT, weight="bold")
         yy = text_left(c, m + 16, y + 88, resp, txt_w - 20, T_BODY, line_h=LH)
         text_left(c, m + 16, yy + 8, note, txt_w - 20, T_BODY, fill=color, weight="bold",
                   line_h=LH)
 
         # the attention signature the thesis bets on
         cx = m + txt_w + 24
-        c.raw_text(cx, y + 58, "TỶ TRỌNG CHÚ Ý THEO ĐOẠN", T_SMALL, fill=GRAY, weight="bold")
+        c.raw_text(cx, y + 58, "TỶ TRỌNG CHÚ Ý THEO ĐOẠN", T_SMALL, fill=SOFT, weight="bold")
         bgap = 14
         bw, base = (chart_w - 3 * bgap - 16) / 4, y + 176
         for j, sh in enumerate(shares):
@@ -150,20 +155,20 @@ def fig_ba_loai_ao_giac() -> None:
             bxx = cx + 8 + j * (bw + bgap)
             c.band(bxx, base - h, bw, h, color if j == hot else MUTED, radius=3)
             c.raw_text(bxx + bw / 2, base + 18, f"đoạn {j + 1}", T_SMALL, anchor="middle",
-                       fill="#55555c")
+                       fill=SOFT)
             c.raw_text(bxx + bw / 2, base - h - 13, f"{sh * 100:.0f} %", T_SMALL,
                        anchor="middle", weight="bold" if j == hot else "normal",
-                       fill="#2b2b31")
+                       fill=INK_DARK)
         c.add(f'<line x1="{cx}" y1="{base}" x2="{m + w - 16}" y2="{base}" '
-              f'stroke="#55555c" stroke-width="1.2"/>')
-        text_left(c, cx, base + 50, sig, chart_w - 8, T_SMALL, style="italic", fill="#3f3f46",
+              f'stroke="{SOFT}" stroke-width="2.4"/>')
+        text_left(c, cx, base + 50, sig, chart_w - 8, T_SMALL, style="normal", fill=SOFT,
                   line_h=LH_S, balance=True)
         y += ch + 14
 
     y += 10
     y = text_left(c, m, y, "Giả thuyết của đề tài: ba hình dạng phân bố này khác nhau đủ để "
                   "tách ba nhãn, trong khi phần văn bản đọc được thì gần như giống nhau.", w,
-                  T_BODY, style="italic", line_h=LH)
+                  T_BODY, style="normal", line_h=LH)
     c.height = y + 8
     c.save(OUT / "hinh_ba_loai_ao_giac.svg")
     render("hinh_ba_loai_ao_giac", PAGE_W, int(c.height))
@@ -181,7 +186,7 @@ def fig_mau_prompt() -> None:
     lh = 34
     box_h = 12 * lh + 34
     c.add(f'<rect x="{x}" y="{y}" width="{w}" height="{box_h}" rx="8" fill="#fbfbfc" '
-          f'stroke="#c8c8d0" stroke-width="1.4"/>')
+          f'stroke=GRAY stroke-width="2.4"/>')
 
     lines = [
         ("<|im_start|>system", GRAY, None),
@@ -226,12 +231,12 @@ def fig_mau_prompt() -> None:
     for k, (color, tint, title, body) in enumerate(spots):
         cx = m + k * (cw + 14)
         c.add(f'<rect x="{cx}" y="{y}" width="{cw}" height="{ch}" rx="8" fill="{tint}" '
-              f'stroke="{color}" stroke-width="1.5"/>')
+              f'stroke="{color}" stroke-width="2.4"/>')
         yy = text_left(c, cx + 14, y + 12 + LH / 2, title, tw, T_BODY, fill=color,
                        weight="bold", line_h=LH)
         # the body follows its own title, however many lines the other titles took
         text_left(c, cx + 14, yy - LH / 2 + 8 + LH_S / 2, body, tw, T_SMALL,
-                  fill="#2b2b31", line_h=LH_S)
+                  fill=INK_DARK, line_h=LH_S)
     y += ch + 16
 
     rules = [
@@ -241,7 +246,7 @@ def fig_mau_prompt() -> None:
         "mọi mảng đặc trưng vì thế có độ dài T − 1.",
     ]
     n_lines = sum(len(wrap(r, inner_w - 44, T_BODY)) for r in rules)
-    c.band(m, y, inner_w, 50 + n_lines * LH + 10, TINT_GRAY, radius=8, stroke="#c8c8d0")
+    c.band(m, y, inner_w, 50 + n_lines * LH + 10, TINT_GRAY, radius=8, stroke=GRAY)
     c.raw_text(m + 22, y + 26, "Hai quy tắc quyết định mọi con số phía sau", T_LABEL,
                weight="bold", fill=INK_DARK)
     yy = y + 52 + LH / 2 - 2
@@ -281,11 +286,11 @@ def fig_co_che_chunk_aware() -> None:
               f'x2="{gx + e * cell - 1}" y2="{gy + n_resp * cell + 6}" '
               f'stroke="{NAVY}" stroke-width="2.2"/>')
     c.add(f'<text x="{gx - 22}" y="{gy + n_resp * cell / 2}" font-size="{T_SMALL}" '
-          f'fill="#55555c" text-anchor="middle" dominant-baseline="middle" '
+          f'fill="{SOFT}" text-anchor="middle" dominant-baseline="middle" '
           f'transform="rotate(-90 {gx - 22} {gy + n_resp * cell / 2})">'
           f'token phản hồi</text>')
     c.raw_text(gx + n_ctx * cell / 2, gy + n_resp * cell + 26,
-               "token ngữ cảnh, chia thành bốn đoạn", T_SMALL, anchor="middle", fill="#55555c")
+               "token ngữ cảnh, chia thành bốn đoạn", T_SMALL, anchor="middle", fill=SOFT)
 
     # --- 2. per-chunk share --------------------------------------------
     bx = gx + n_ctx * cell + 62
@@ -298,9 +303,9 @@ def fig_co_che_chunk_aware() -> None:
         c.raw_text(xx + bar_w / 2, base_y - h - 14, f"{wgt:.2f}".replace(".", ","),
                    T_SMALL, anchor="middle", weight="bold")
         c.raw_text(xx + bar_w / 2, base_y + 22, f"đoạn {i + 1}", T_SMALL, anchor="middle",
-                   fill="#55555c")
+                   fill=SOFT)
     c.add(f'<line x1="{bx - 8}" y1="{base_y}" x2="{bx + 4 * bar_w + 3 * bar_gap + 6}" '
-          f'y2="{base_y}" stroke="#55555c" stroke-width="1.3"/>')
+          f'y2="{base_y}" stroke="{SOFT}" stroke-width="2.4"/>')
     c.arrow((gx + n_ctx * cell + 10, gy + n_resp * cell / 2), (bx - 20, gy + n_resp * cell / 2))
 
     # --- 3. the five features ------------------------------------------
@@ -314,14 +319,14 @@ def fig_co_che_chunk_aware() -> None:
     ]
     fh = 40 + 12 + len(rows) * 34 + 8
     c.add(f'<rect x="{m}" y="{fy}" width="{w}" height="{fh}" rx="10" fill="#ffffff" '
-          f'stroke="{NAVY}" stroke-width="1.7"/>')
+          f'stroke="{NAVY}" stroke-width="2.4"/>')
     head(c, m, fy, w, TINT_BLUE)
     c.raw_text(m + 16, fy + 21, "③ Năm đặc trưng hình dạng của véc-tơ tỷ trọng", T_LABEL,
                weight="bold", fill=NAVY)
     for i, (name, desc) in enumerate(rows):
         yy = fy + 40 + 12 + 17 + i * 34
         c.raw_text(m + 20, yy, name, T_BODY, family=MONO, fill=RED, weight="bold")
-        c.raw_text(m + 130, yy, desc, T_BODY, fill="#55555c")
+        c.raw_text(m + 130, yy, desc, T_BODY, fill=SOFT)
     c.arrow((PAGE_W / 2, fy - 30), (PAGE_W / 2, fy - 6))
 
     # --- the contrast this figure exists to make ------------------------
@@ -331,7 +336,7 @@ def fig_co_che_chunk_aware() -> None:
     panels = (
         (m, TINT_ORANGE, ORANGE, "Lookback Lens gốc — lookback gộp",
          "Gộp cả ngữ cảnh làm một, chỉ đo tổng chú ý vào ngữ cảnh:",
-         "cả ngữ cảnh → 1 giá trị / đầu", "#8a5a1f"),
+         "cả ngữ cảnh → 1 giá trị / đầu", ORANGE_TEXT),
         (m + pw + 20, TINT_RED, RED, "Đề xuất của khóa luận — chunk-aware",
          "Giữ véc-tơ tỷ trọng theo đoạn rồi mô tả hình dạng của nó:",
          "[0,09 0,62 0,17 0,12]\n→ 5 giá trị / đầu", RED),
@@ -341,7 +346,7 @@ def fig_co_che_chunk_aware() -> None:
     ph = 18 + LH + 10 + n_body * LH + 8 + n_form * LH + 14
     for px, tint, stroke, title, body, formula, col in panels:
         c.band(px, y, pw, ph, tint, radius=10, stroke=stroke)
-        c.raw_text(px + 16, y + 18 + LH / 2, title, T_LABEL, weight="bold", fill=col)
+        c.raw_text(px + 16, y + 18 + LH / 2, title, T_BODY, weight="bold", fill=col)
         yy = text_left(c, px + 16, y + 18 + LH + 10 + LH / 2, body, tw, T_BODY, line_h=LH)
         yy = y + 18 + LH + 10 + n_body * LH + 8 + LH / 2
         for k, part in enumerate(formula.split("\n")):
@@ -360,28 +365,28 @@ def fig_hai_cach_chia_chunk() -> None:
     inner_w = PAGE_W - 2 * m
     c = Canvas(width=PAGE_W, height=1000)
     widths = [w * inner_w / sum(SENT_W) for w in SENT_W]      # the four sentences fill the row
-    rh = 30                                             # height of a ruler or chunk row
+    rh = 34                                             # height of a ruler or chunk row
 
     # the running example, written out once
-    c.raw_text(m, 22, "NGỮ CẢNH VÍ DỤ", T_SMALL, fill=GRAY, weight="bold")
+    c.raw_text(m, 22, "NGỮ CẢNH VÍ DỤ", T_SMALL, fill=SOFT, weight="bold")
     y = 50
     for i, s in enumerate(SENTENCES):
-        c.raw_text(m, y, f"câu {i + 1}", T_SMALL, fill=GRAY, weight="bold")
+        c.raw_text(m, y, f"câu {i + 1}", T_SMALL, fill=SOFT, weight="bold")
         c.raw_text(m + 70, y, s, T_BODY, fill=INK_DARK)
-        y += 28
+        y += LH
     y += 16
 
     def ruler(yy: float) -> None:
         """The same context drawn as four sentence-long segments."""
         xx = m
         for i, w in enumerate(widths):
-            c.band(xx, yy, w - 4, rh, "#f4f4f6", radius=4, stroke="#d8d8de")
+            c.band(xx, yy, w - 4, rh, TINT_GRAY, radius=4, stroke=GRAY)
             c.raw_text(xx + (w - 4) / 2, yy + rh / 2, f"câu {i + 1}", T_SMALL, anchor="middle",
-                       fill="#6b7280")
+                       fill=SOFT)
             xx += w
 
     def note_after(yy: float, text: str) -> float:
-        return text_left(c, m, yy, text, inner_w, T_SMALL, fill="#3f3f46", line_h=LH_S) + 20
+        return text_left(c, m, yy, text, inner_w, T_SMALL, fill=SOFT, line_h=LH_S) + 20
 
     # --- (a) sentence chunking -----------------------------------------
     c.raw_text(m, y, "(a) Chia theo câu — gộp câu ngắn hơn 5 từ vào câu trước", T_LABEL,
@@ -423,14 +428,14 @@ def fig_hai_cach_chia_chunk() -> None:
         c.band(m + i * tile + 2, y + 20 + rh + 6, tile - 6, rh, TINT_ORANGE, radius=4,
                stroke=ORANGE)
         c.raw_text(m + i * tile + tile / 2, y + 20 + rh + 6 + rh / 2, f"đoạn {i + 1}", T_SMALL,
-                   anchor="middle", fill="#8a5a1f")
+                   anchor="middle", fill=ORANGE_TEXT)
     y = note_after(y + 20 + 2 * rh + 6 + 26, "Ranh giới cắt ngang câu · không chồng lấn · "
                    "trung bình 5,56 đoạn — gần bằng cách chia theo câu") - 4
 
     note = ("Cấu hình (c) giống (a) về chồng lấn và độ dài đoạn, chỉ khác một yếu tố: ranh "
             "giới đoạn có trùng ranh giới câu hay không.")
     n = len(wrap(note, inner_w - 40, T_BODY, bold=True))
-    c.band(m, y, inner_w, 24 + n * LH, TINT_GRAY, radius=8, stroke="#c8c8d0")
+    c.band(m, y, inner_w, 24 + n * LH, TINT_GRAY, radius=8, stroke=GRAY)
     text_left(c, m + 20, y + 12 + LH / 2, note, inner_w - 40, T_BODY, weight="bold", fill=INK_DARK,
               line_h=LH)
     c.height = y + 24 + n * LH + 20

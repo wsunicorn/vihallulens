@@ -1391,6 +1391,13 @@ và `results/feasibility.jsonl` cho chi phí lượt đọc. Bản máy đọc �
 | Lookback gộp, Sailor2-8B (E13) | 0,7377 [0,7051–0,7695] | *chưa đo* | *chưa đo* | 195 | GPU, lượt đọc |
 | Chunk-aware, Sailor2-8B (E13) | 0,7120 [0,6780–0,7452] | *chưa đo* | *chưa đo* | 1.155 | GPU, lượt đọc |
 
+Cách đọc hai cột chi phí, ghi thêm ngày 12/12/2026 sau góp ý của giảng viên phản biện: cột tham số chỉ
+đếm phần **phải huấn luyện**. Ở các dòng lượt đọc, mô hình đọc Qwen2.5 giữ nguyên, chỉ hồi quy logistic được
+huấn luyện; chi phí chạy mô hình đọc đã nằm trong cột `ms/mẫu` và `VRAM đỉnh`. VRAM đỉnh của hai bộ mã hóa
+(9.002 MB, 11.231 MB ở Bảng 1 và bảng trên) là mức cao nhất **trong lúc tinh chỉnh**:
+`scripts/train_encoder_baseline.py` đặt lại bộ đếm trước vòng huấn luyện và đọc sau lượt suy luận. VRAM của
+các dòng lượt đọc là mức cao nhất khi trích đặc trưng.
+
 Cột `ms/mẫu` của các dòng lượt đọc quy về **phân bố độ dài thật của ViHallu**, không phải trung
 bình mọi bộ — ViHallu ngắn, 6.461 trên 7.000 mẫu nằm ở mức dưới 512 token, nên con số gộp mọi bộ
 sẽ thổi bảng này lên khoảng 70 %.

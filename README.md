@@ -8,6 +8,8 @@ Khóa luận tốt nghiệp ngành Khoa học dữ liệu — Trường Đại h
 
 Khi một mô hình ngôn ngữ đọc lại một câu trả lời cùng với ngữ cảnh đã truy xuất, phân bố trọng số chú ý của nó lên từng đoạn ngữ cảnh mang thông tin về việc câu trả lời có dựa trên bằng chứng hay không. Đề tài khai thác tín hiệu này để phân loại ba lớp: không ảo giác, ảo giác nội tại, ảo giác ngoại lai — chỉ cần một lượt đọc của mô hình mở và một bộ phân loại tuyến tính vài trăm tham số, không tinh chỉnh mô hình nào và không gọi dịch vụ trả phí nào.
 
+Bối cảnh ứng dụng là **hệ RAG nội bộ** của các tổ chức không được tùy ý gửi tài liệu nội bộ ra dịch vụ bên ngoài, như ngân hàng hay cơ quan nhà nước (Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15). Ở đó việc kiểm tra câu trả lời cũng phải chạy trong nội bộ: bộ phát hiện chạy trên máy của tổ chức và không gửi dữ liệu ra ngoài.
+
 Đóng góp chính là **chunk-aware lookback ratio**: tách tỷ lệ chú ý theo từng đoạn ngữ cảnh thay vì gộp toàn bộ thành một khối như phương pháp Lookback Lens gốc.
 
 ## Chuẩn bị trước khi bắt đầu

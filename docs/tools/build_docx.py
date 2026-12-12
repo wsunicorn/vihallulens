@@ -120,9 +120,9 @@ NARROW_IMAGES = ("bieudo_",)
 # pushed each to the next page and left 40–77 % of the page above blank. At 14 cm (90 % of the
 # text width or a little less) each fits where it is first referred to; nothing in them becomes
 # too small to read.
-FIT_IMAGES = {"bieudo_ke_hoach": 13.2, "hinh_tong_quat_he_thong": 12.4,
+FIT_IMAGES = {"bieudo_ke_hoach": 13.2, "hinh_tong_quat_he_thong": 13.0,
               "hinh_co_che_chunk_aware": 14.0,
-              "anh_demo_rag": 14.0, "hinh_ba_loai_ao_giac": 12.6,
+              "anh_demo_rag": 14.0, "hinh_ba_loai_ao_giac": 12.7,
               "hinh_chia_theo_nhom": 13.0}  # its caption runs to two lines
 # dense diagrams go on a landscape page — "hình vẽ trình bày theo chiều ngang khổ giấy
 # thì đầu bảng là lề trái của trang"
@@ -826,6 +826,10 @@ def sign_table(doc, marker) -> None:
     name. format_tables() has already run, so this table keeps the plain look."""
     tbl = doc.add_table(rows=1, cols=2)
     tblpr = tbl._tbl.tblPr
+    # the document's table style draws a rule under the last row (it showed under the two
+    # names), so drop the style and switch every border off, as for equation tables
+    for old in tblpr.findall(qn("w:tblStyle")):
+        tblpr.remove(old)
     no_borders(tblpr, "w:tblBorders")
     put(tblpr, el("w:tblW", **{"w:w": twips(TEXT_W_CM), "w:type": "dxa"}))
     put(tblpr, el("w:tblLayout", **{"w:type": "fixed"}))
@@ -833,6 +837,7 @@ def sign_table(doc, marker) -> None:
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     for col, cell, name in zip(tbl.columns, tbl.rows[0].cells, SIGNERS, strict=True):
         col.width = cell.width = Cm(TEXT_W_CM / 2)
+        no_borders(cell._tc.get_or_add_tcPr(), "w:tcBorders")
         lines = [("Sinh viên thực hiện", "b"), ("(Ký và ghi rõ họ tên)", "i"),
                  ("", ""), ("", ""), ("", ""), (name, "b")]
         for k, (txt, fmt) in enumerate(lines):
@@ -1052,7 +1057,7 @@ def body_pass(doc, num_id: int) -> dict:
 
         if in_refs and re.match(r"^\[\d+\]\. ", text):
             # "những dòng tiếp sau cần phải lùi vào 1 cm so với dòng đầu tiên"
-            spacing(p, before=6, line=1.5, align=WD_ALIGN_PARAGRAPH.LEFT, left=1.0, first=-1.0)
+            spacing(p, before=4, line=1.5, align=WD_ALIGN_PARAGRAPH.LEFT, left=1.0, first=-1.0)
             continue
 
         # a lead-in set in bold on a line of its own ("Khó khăn.") stays on the page of the
@@ -1474,7 +1479,9 @@ def word_finish(docx: Path, pdf: Path, eq_lines: int) -> None:
                 rng.Fields.Update()
                 rng = rng.NextStoryRange
         d.Save()
-        d.ExportAsFixedFormat(str(pdf), 17)
+        # IncludeDocProps carries the title and authors into the PDF; Word leaves them out
+        # by default, so the PDF would show no author
+        d.ExportAsFixedFormat(OutputFileName=str(pdf), ExportFormat=17, IncludeDocProps=True)
         pages = d.ComputeStatistics(2)
         print(f"   Word: {pages} trang, {d.TablesOfContents.Count} mục lục, "
               f"{d.TablesOfFigures.Count} danh mục hình/bảng")
