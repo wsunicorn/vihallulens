@@ -9,9 +9,12 @@ Figures are drawn on a narrow canvas (PAGE_W) on purpose. A figure printed acros
 one px of text is 0,49 pt on paper, while a 1.600 px canvas would leave a 15 px label at
 4 pt — unreadable. Everything here is therefore laid out top-down rather than left-right.
 
-Text sizes are the named ones below (T_BODY 19,5 px ≈ 9,5 pt; nothing under T_SMALL,
-18 px ≈ 8,8 pt). A figure also has to fit one page with its caption: at most ~1.250 px
-tall on this canvas.
+Text is set in Times New Roman, the face of the report, at the named sizes below
+(T_BODY 22,5 px ≈ 11 pt; nothing under T_SMALL, 20,5 px ≈ 10 pt). All text is solid black
+or a deep colour, notes are upright and set apart by size, strokes are 2–2,6 px: light
+italic grey and hairlines read as blurred on paper. A figure also has to fit one page with
+its caption: about 1.300 px tall at full width; a taller one is printed narrower through
+FIT_IMAGES in docs/tools/build_docx.py.
 
 Run:  python docs/media/src/method_figs.py
 """
@@ -30,34 +33,36 @@ OUT = Path(__file__).resolve().parent.parent
 CHROME = os.environ.get("CHROME_PATH", r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 MONO = "Consolas, 'DejaVu Sans Mono', monospace"
 
-GREEN = "#2a8c82"
+GREEN = "#1f7168"      # deep enough to hold up on a laser printer
 RED = "#b5452f"
-ORANGE = "#d98032"
-BLUE = "#3b6ea5"
+ORANGE = "#c46a1c"     # darker than the chart orange so orange text still reads in print
+BLUE = "#2b5687"
 NAVY = "#1f3a5f"
 GRAY = "#8a8f98"
 MUTED = "#b9c0c9"
-INK = "#2b2b31"
-SOFT = "#55555c"
+INK = "#000000"        # pure black: text must print solid, not as a grey screen
+SOFT = "#000000"       # secondary text is set apart by size, not by a lighter grey
 
 TINT_GREEN = "#e4f2e9"
 TINT_RED = "#fbe7e1"
 TINT_ORANGE = "#fdf0dd"
 TINT_BLUE = "#e3edf6"
-TINT_GRAY = "#f2f2f4"
+TINT_GRAY = "#e9ecf0"
 TINT_PURPLE = "#efeaf6"
 PURPLE = "#7a6a9c"
 
 PAGE_W = 900          # canvas width of every portrait figure, see the module docstring
 PT_PER_PX = 439.4 / PAGE_W      # 15,5 cm in points, per canvas pixel — 0,49 pt
 # text sizes in canvas px, and what they print at
-T_SMALL = 18          # notes, captions inside the figure   ≈ 8,8 pt
-T_BODY = 19.5         # running text in boxes               ≈ 9,5 pt
-T_LABEL = 20.5        # bold names, short labels            ≈ 10 pt
-T_TITLE = 23          # panel titles                        ≈ 11,2 pt
+T_SMALL = 20.5        # notes, captions inside the figure   ≈ 10 pt
+T_BODY = 22.5         # running text in boxes               ≈ 11 pt
+T_LABEL = 23.5        # bold names, short labels            ≈ 11,5 pt
+T_TITLE = 25.5        # panel titles                        ≈ 12,5 pt
+LH = round(T_BODY * 1.3)        # line pitch of T_BODY text
+LH_S = round(T_SMALL * 1.3)     # line pitch of T_SMALL text
 
 
-def render(name: str, w: int, h: int, ext: str = "svg", scale: int = 2,
+def render(name: str, w: int, h: int, ext: str = "svg", scale: int = 3,
            trim: bool = False) -> None:
     """Screenshot docs/media/<name>.<ext> into <name>.png. With trim, the window may be
     given room to spare: the white rows under the drawing are cut off afterwards."""
@@ -96,7 +101,7 @@ def header_band(c: Canvas, x, y, w, title, color, tint, hdr=40, radius=9) -> Non
 def card(c: Canvas, x, y, w, h, title, body, color, tint, hdr=40):
     """Rounded card with a coloured header strip and wrapped body text."""
     c.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="#ffffff" '
-          f'stroke="{color}" stroke-width="1.8"/>')
+          f'stroke="{color}" stroke-width="2.4"/>')
     header_band(c, x, y, w, title, color, tint, hdr)
     if body:
         c.add(text_block(x + w / 2, y + hdr + (h - hdr) / 2, body, w - 26, font_size=T_BODY,
@@ -219,21 +224,21 @@ def fig_khung_nghien_cuu() -> None:
 def fig_quy_trinh_du_lieu() -> None:
     m = 30
     w = PAGE_W - 2 * m
-    c = Canvas(width=PAGE_W, height=1300)
-    lh = 26
+    c = Canvas(width=PAGE_W, height=1400)
 
     # inputs: the four raw files, read only
-    c.raw_text(m, 22, "TỆP GỐC (CHỈ ĐỌC)", T_SMALL, fill=SOFT, weight="bold")
+    c.raw_text(m, 22, "TỆP GỐC (CHỈ ĐỌC)", T_SMALL, fill=NAVY, weight="bold")
     raw = [("ViHallu", "CSV"), ("ISE-DSC01", "JSON"), ("ViWikiFC", "CSV"),
            ("ViFactCheck", "Parquet")]
     bw = (w - 3 * 12) / 4
     for k, (name, fmt) in enumerate(raw):
         x = m + k * (bw + 12)
-        c.band(x, 40, bw, 60, TINT_GRAY, radius=7, stroke="#c8c8d0")
-        c.raw_text(x + bw / 2, 60, name, T_LABEL, anchor="middle", weight="bold", fill=NAVY)
-        c.raw_text(x + bw / 2, 84, fmt, T_SMALL, anchor="middle", fill=SOFT)
-    y = 100
-    c.arrow((PAGE_W / 2, y + 4), (PAGE_W / 2, y + 26), stroke=INK)
+        c.add(f'<rect x="{x:.1f}" y="42" width="{bw:.1f}" height="68" rx="7" fill="#e6e9ee" '
+              f'stroke="{NAVY}" stroke-width="1.8"/>')
+        c.raw_text(x + bw / 2, 64, name, T_LABEL, anchor="middle", weight="bold", fill=NAVY)
+        c.raw_text(x + bw / 2, 92, fmt, T_SMALL, anchor="middle", fill=INK)
+    y = 110
+    c.arrow((PAGE_W / 2, y + 4), (PAGE_W / 2, y + 26), stroke=INK, stroke_width=2.4)
     y += 32
 
     steps = [
@@ -260,41 +265,44 @@ def fig_quy_trinh_du_lieu() -> None:
     ]
     # The six steps run top-down as numbered cards; a line through the numbers carries
     # the flow instead of an arrow between every pair, which the page had no height for.
-    tx = m + 66                   # text column, right of the numbered circle
-    tw = w - 66 - 18
+    tx = m + 70                   # text column, right of the numbered circle
+    tw = w - 70 - 18
     gap = 12
     cards = []
-    for _num, _title, _color, _tint, body, _note in steps:
+    for _num, _title, _color, _tint, body, note in steps:
         n_body = len(wrap(body, tw, T_BODY))
-        h = 80 + n_body * lh          # title, body lines, note, padding
+        n_note = len(wrap(note, tw, T_SMALL))
+        h = 59 + n_body * LH + n_note * LH_S          # title, body, note, padding
         cards.append((y, h))
         y += h + gap
-    first_cy, last_cy = cards[0][0] + 28, cards[-1][0] + 28
-    c.add(f'<line x1="{m + 32}" y1="{first_cy}" x2="{m + 32}" y2="{last_cy}" '
-          f'stroke="{GRAY}" stroke-width="3"/>')
+    first_cy, last_cy = cards[0][0] + 30, cards[-1][0] + 30
+    c.add(f'<line x1="{m + 34}" y1="{first_cy}" x2="{m + 34}" y2="{last_cy}" '
+          f'stroke="#6b717b" stroke-width="4"/>')
     for (num, title, color, _tint, body, note), (cy, h) in zip(steps, cards, strict=False):
         c.add(f'<rect x="{m}" y="{cy}" width="{w}" height="{h}" rx="9" fill="#ffffff" '
-              f'stroke="{color}" stroke-width="1.6"/>')
-        c.add(f'<circle cx="{m + 32}" cy="{cy + 28}" r="18" fill="{color}"/>')
-        c.raw_text(m + 32, cy + 29, num, T_LABEL, anchor="middle", fill="#ffffff", weight="bold")
-        c.raw_text(tx, cy + 28, title, T_LABEL, fill=color, weight="bold")
-        after = text_left(c, tx, cy + 58, body, tw, T_BODY, fill=INK, line_h=lh)
-        c.raw_text(tx, after + 2, note, T_SMALL, fill=SOFT, style="italic")
+              f'stroke="{color}" stroke-width="2.6"/>')
+        c.add(f'<circle cx="{m + 34}" cy="{cy + 30}" r="20" fill="{color}"/>')
+        c.raw_text(m + 34, cy + 31, num, T_LABEL, anchor="middle", fill="#ffffff", weight="bold")
+        c.raw_text(tx, cy + 30, title, T_LABEL, fill=color, weight="bold")
+        after = text_left(c, tx, cy + 62, body, tw, T_BODY, fill=INK, line_h=LH)
+        text_left(c, tx, after + 2, note, tw, T_SMALL, fill=SOFT, line_h=LH_S)
     y -= gap
 
     # output store
     y += 30
-    c.arrow((PAGE_W / 2, y - 26), (PAGE_W / 2, y - 3), stroke=INK)
-    c.cylinder(m + w / 2 - 230, y, 460, 84, "data/interim/ — các tập đã chia (.parquet)",
-               font_size=T_BODY)
-    y += 104
+    c.arrow((PAGE_W / 2, y - 26), (PAGE_W / 2, y - 3), stroke=INK, stroke_width=2.4)
+    c.cylinder(m + w / 2 - 250, y, 500, 90, "data/interim/ — các tập đã chia (.parquet)",
+               font_size=T_BODY, fill="#e6e9ee", stroke=NAVY)
+    y += 110
     note = ("Phát hiện khi chuẩn hóa: ISE-DSC01 thiếu 1.598 mẫu so với số công bố · hai bằng "
             "chứng chỉ là dòng trống · một dòng ViWikiFC lỗi ở nguồn · pairID và annotation_id "
             "có giá trị lặp")
     lines = wrap(note, w - 40, T_SMALL)
-    c.band(m, y, w, 22 + len(lines) * 24, TINT_ORANGE, radius=8, stroke=ORANGE)
-    text_left(c, m + 20, y + 11 + 12, note, w - 40, T_SMALL, fill="#8a5a1f", line_h=24)
-    c.height = y + 22 + len(lines) * 24 + 22
+    box_h = 24 + len(lines) * LH_S
+    c.add(f'<rect x="{m}" y="{y}" width="{w}" height="{box_h}" rx="8" fill="{TINT_ORANGE}" '
+          f'stroke="{ORANGE}" stroke-width="2.4"/>')
+    text_left(c, m + 20, y + 12 + LH_S / 2, note, w - 40, T_SMALL, fill="#5a3410", line_h=LH_S)
+    c.height = y + box_h + 20
     c.save(OUT / "hinh_quy_trinh_du_lieu.svg")
     render("hinh_quy_trinh_du_lieu", PAGE_W, int(c.height))
 
@@ -343,17 +351,17 @@ def fig_chia_theo_nhom() -> None:
         for bx, bw, label, cells, per_row in ((m, tw, "Tập huấn luyện", train, 4),
                                               (m + w - sw, sw, "Tập kiểm tra", test, 2)):
             c.add(f'<rect x="{bx}" y="{y}" width="{bw}" height="{box_h}" rx="10" '
-                  f'fill="{TINT_GRAY}" stroke="#c8c8d0" stroke-width="1.4"/>')
+                  f'fill="{TINT_GRAY}" stroke="{GRAY}" stroke-width="2.4"/>')
             c.raw_text(bx + 18, y + 24, label, T_LABEL, weight="bold", fill=INK)
             for k, ctx in enumerate(cells):
                 sample(bx + 18 + (k % per_row) * (cw + gap), y + 44 + (k // per_row) * (ch + gap),
                        ctx, leak=ctx in leaks)
         y += box_h + 26
-        y = text_left(c, m, y, note, w, T_BODY, fill=INK, line_h=27) + 22
+        y = text_left(c, m, y, note, w, T_BODY, fill=INK, line_h=LH) + 22
     c.raw_text(PAGE_W / 2, y + 6, "Mỗi ô là một mẫu; các ô cùng màu dùng chung một ngữ cảnh.",
-               T_BODY, anchor="middle", fill=SOFT, style="italic")
+               T_BODY, anchor="middle", fill=SOFT, style="normal")
     c.raw_text(PAGE_W / 2, y + 34, "Viền đậm: ngữ cảnh có mẫu ở cả hai tập.", T_BODY,
-               anchor="middle", fill=SOFT, style="italic")
+               anchor="middle", fill=SOFT, style="normal")
     c.height = y + 58
     c.save(OUT / "hinh_chia_theo_nhom.svg")
     render("hinh_chia_theo_nhom", PAGE_W, int(c.height))
@@ -366,10 +374,10 @@ def fig_forward_hook() -> None:
     m = 30
     w = PAGE_W - 2 * m
     c = Canvas(width=PAGE_W, height=1300)
-    line_h = 26                       # line pitch of T_BODY text
+    line_h = LH
 
     # the prompt entering the reading model
-    c.band(m, 24, w, 54, TINT_GRAY, radius=8, stroke="#c8c8d0")
+    c.band(m, 24, w, 54, TINT_GRAY, radius=8, stroke=GRAY)
     c.raw_text(PAGE_W / 2, 51, "Prompt đã ghép: ngữ cảnh, câu hỏi và phản hồi — n token, "
                "một lượt truyền xuôi", T_BODY, anchor="middle", fill=INK)
     top = 100                     # both columns start here
@@ -379,7 +387,7 @@ def fig_forward_hook() -> None:
     bx = m + sw + 30
     bw = PAGE_W - m - bx
     ix, iw = bx + 18, bw - 36
-    att_body = "Tạo ma trận chú ý A(l) kích thước H × n × n — khoảng 0,94 GB ở n = 4.096 token"
+    att_body = "Tạo ma trận chú ý A(l) kích thước H × n × n\nkhoảng 0,94 GB ở n = 4.096 token"
     ch = 40 + len(wrap(att_body, iw - 26, T_BODY)) * line_h + 22
     hook_steps = [
         "① Lấy các hàng của token phản hồi t = 2, …, T",
@@ -397,12 +405,12 @@ def fig_forward_hook() -> None:
     box_h = out_y + 46 + 20 - top
 
     c.add(f'<rect x="{bx}" y="{top}" width="{bw}" height="{box_h}" rx="14" fill="#ffffff" '
-          f'stroke="{RED}" stroke-width="1.8" stroke-dasharray="7 5"/>')
+          f'stroke="{RED}" stroke-width="2.4" stroke-dasharray="7 5"/>')
     c.raw_text(bx + 18, top + 26, "Bên trong lớp l", T_TITLE, fill=RED, weight="bold")
     card(c, ix, card_y, iw, ch, "Khối tự chú ý (cài đặt eager)", att_body, NAVY, TINT_BLUE)
     c.arrow((bx + bw / 2, card_y + ch + 2), (bx + bw / 2, hook_y - 3), stroke=INK)
     c.add(f'<rect x="{ix}" y="{hook_y}" width="{iw}" height="{hh}" rx="9" fill="#ffffff" '
-          f'stroke="{RED}" stroke-width="1.6"/>')
+          f'stroke="{RED}" stroke-width="2.4"/>')
     header_band(c, ix, hook_y, iw, "Forward hook của lớp l", RED, TINT_RED)
     yy = hook_y + 40 + 12 + line_h / 2
     for k, lines in enumerate(step_lines):
@@ -412,7 +420,7 @@ def fig_forward_hook() -> None:
             yy += line_h
         yy += 6
     c.arrow((bx + bw / 2, hook_y + hh + 2), (bx + bw / 2, out_y - 3), stroke=INK)
-    c.band(ix + 40, out_y, iw - 80, 46, TINT_GRAY, radius=8, stroke="#c8c8d0")
+    c.band(ix + 40, out_y, iw - 80, 46, TINT_GRAY, radius=8, stroke=GRAY)
     c.raw_text(bx + bw / 2, out_y + 23, "Đầu ra của lớp → lớp l + 1", T_BODY, anchor="middle",
                fill=INK)
 
@@ -427,27 +435,27 @@ def fig_forward_hook() -> None:
             c.raw_text(m + sw / 2, y + 14, "⋮", 26, anchor="middle", fill=SOFT)
         else:
             fill = TINT_RED if hot else ("#f6f6f8" if hot is None else TINT_BLUE)
-            stroke = RED if hot else ("#c8c8d0" if hot is None else BLUE)
+            stroke = RED if hot else (GRAY if hot is None else BLUE)
             c.band(m, y, sw, h, fill, radius=8, stroke=stroke)
             c.add(text_block(m + sw / 2, y + h / 2, name, sw - 16, font_size=T_LABEL,
                              fill=RED if hot else (SOFT if hot is None else NAVY),
                              weight="bold" if hot else "normal",
-                             style="italic" if hot is None else "normal"))
+                             style="normal" if hot is None else "normal"))
         ys.append((y, h))
         y += h + 14
     for (y1, h1), (y2, _) in zip(ys[:-1], ys[1:], strict=False):
-        c.arrow((m + sw / 2, y1 + h1), (m + sw / 2, y2 - 2), stroke=GRAY, stroke_width=1.3)
+        c.arrow((m + sw / 2, y1 + h1), (m + sw / 2, y2 - 2), stroke=GRAY, stroke_width=2)
     c.raw_text(m + sw / 2, y + 2, "tràn số ở float16", T_SMALL, anchor="middle", fill=SOFT,
-               style="italic")
+               style="normal")
     ly, lh = ys[3]
-    c.arrow((m + sw + 3, ly + lh / 2), (bx - 4, ly + lh / 2), stroke=RED, stroke_width=1.6)
+    c.arrow((m + sw + 3, ly + lh / 2), (bx - 4, ly + lh / 2), stroke=RED, stroke_width=2.4)
 
     # two result panels
     y = max(top + box_h, y + 20) + 40
     pw = (w - 24) / 2
     ph = 40 + 3 * 60 + 14
     c.add(f'<rect x="{m}" y="{y}" width="{pw}" height="{ph}" rx="12" fill="#ffffff" '
-          f'stroke="{GREEN}" stroke-width="1.6"/>')
+          f'stroke="{GREEN}" stroke-width="2.4"/>')
     header_band(c, m, y, pw, "Mảng kết quả giữ lại (CPU)", GREEN, TINT_GREEN, radius=12)
     kept = [("Tỷ lệ lookback, hai biến thể", "L × H × (T − 1)"),
             ("Mật độ chú ý theo đoạn", "L × H × (T − 1) × K"),
@@ -459,8 +467,8 @@ def fig_forward_hook() -> None:
 
     px = m + pw + 24
     c.add(f'<rect x="{px}" y="{y}" width="{pw}" height="{ph}" rx="12" fill="{TINT_ORANGE}" '
-          f'stroke="{ORANGE}" stroke-width="1.6"/>')
-    c.raw_text(px + 16, y + 24, "Bộ nhớ ma trận chú ý, n = 4.096", T_LABEL, fill="#8a5a1f",
+          f'stroke="{ORANGE}" stroke-width="2.4"/>')
+    c.raw_text(px + 16, y + 24, "Bộ nhớ ma trận chú ý, n = 4.096", T_LABEL, fill="#5a3410",
                weight="bold")
     for k, (a, b, col) in enumerate((("Giữ cả 28 lớp cùng lúc", "26 GB", RED),
                                      ("Một lớp tại một thời điểm", "0,94 GB", GREEN))):
@@ -468,16 +476,16 @@ def fig_forward_hook() -> None:
         c.raw_text(px + 18, yy, a, T_BODY, fill=INK)
         c.raw_text(px + pw - 18, yy, b, T_LABEL, anchor="end", fill=col, weight="bold")
     text_left(c, px + 18, y + 64 + 2 * 36 + 8, "VRAM đỉnh đo được ở ngưỡng 4.096 token: "
-              "8.428 MB — dưới giới hạn 16 GB của Tesla T4", pw - 36, T_SMALL, fill="#8a5a1f",
-              line_h=24)
+              "8.428 MB — dưới giới hạn 16 GB của Tesla T4", pw - 36, T_SMALL, fill="#5a3410",
+              line_h=LH_S)
     c.arrow((bx + bw / 2, out_y + 46), (m + pw / 2, y - 4),
-            via=[(bx + bw / 2, y - 22), (m + pw / 2, y - 22)], stroke=GREEN, stroke_width=1.6)
+            via=[(bx + bw / 2, y - 22), (m + pw / 2, y - 22)], stroke=GREEN, stroke_width=2.4)
 
     y += ph + 20
     note = ("Năm đặc trưng hình dạng được tính sau lượt truyền xuôi, trên CPU, từ mảng mật độ "
             "đã lưu — có thể bổ sung đặc trưng mới mà không phải chạy lại GPU.")
     lines = wrap(note, w - 40, T_BODY)
-    c.band(m, y, w, 24 + len(lines) * line_h, TINT_GRAY, radius=8, stroke="#c8c8d0")
+    c.band(m, y, w, 24 + len(lines) * line_h, TINT_GRAY, radius=8, stroke=GRAY)
     text_left(c, m + 20, y + 12 + line_h / 2, note, w - 40, T_BODY, fill=INK, line_h=line_h)
     c.height = y + 24 + len(lines) * line_h + 20
     c.save(OUT / "hinh_forward_hook.svg")
@@ -491,7 +499,7 @@ def fig_thiet_ke_can_thiep() -> None:
     m = 30
     w = PAGE_W - 2 * m
     c = Canvas(width=PAGE_W, height=1200)
-    lh = 26
+    lh = LH
 
     # the claim that both readings share
     c.band(m, 24, w, 72, TINT_BLUE, radius=10, stroke=BLUE)
@@ -510,11 +518,11 @@ def fig_thiet_ke_can_thiep() -> None:
             x = m + k * (cell_w + cg)
             hot = k == 3
             fill, stroke = (("#eaf5ef" if gold else TINT_GRAY), color) if hot else \
-                           ("#ffffff", "#c8c8d0")
+                           ("#ffffff", GRAY)
             c.band(x, y, cell_w, ch, fill, radius=6, stroke=stroke)
             mark = ("bằng", "chứng") if gold else ("câu", "thay")
             top, bottom = mark if hot else (f"câu {k + 1}", "")
-            c.raw_text(x + cell_w / 2, y + 21, top, T_SMALL, anchor="middle",
+            c.raw_text(x + cell_w / 2, y + (21 if hot else ch / 2), top, T_SMALL, anchor="middle",
                        fill=color if hot else INK, weight="bold" if hot else "normal")
             if hot:
                 c.raw_text(x + cell_w / 2, y + 44, bottom, T_SMALL, anchor="middle", fill=color,
@@ -523,13 +531,13 @@ def fig_thiet_ke_can_thiep() -> None:
     y = text_left(c, m, y - 8, "Giữ nguyên: phát biểu, chín câu còn lại, thứ tự, độ dài và số "
                   "đoạn. Câu bằng chứng được thay bằng câu kế tiếp trong danh sách truy xuất, "
                   "nên nhãn của bản đã thay là ảo giác ngoại lai theo cách dựng, không "
-                  "cần người gán nhãn.", w, T_SMALL, fill=SOFT, style="italic", line_h=24)
+                  "cần người gán nhãn.", w, T_SMALL, fill=SOFT, style="normal", line_h=LH_S)
 
     # both versions go through the same reader
     y += 8
     c.arrow((PAGE_W / 2, y), (PAGE_W / 2, y + 24), stroke=INK)
     y += 28
-    c.band(m + w / 2 - 250, y, 500, 52, TINT_GRAY, radius=10, stroke="#c8c8d0")
+    c.band(m + w / 2 - 250, y, 500, 52, TINT_GRAY, radius=10, stroke=GRAY)
     c.raw_text(PAGE_W / 2, y + 26, "Mô hình đọc Qwen2.5-7B — trích đặc trưng", T_LABEL,
                anchor="middle", fill=INK, weight="bold")
     y += 52
@@ -539,11 +547,11 @@ def fig_thiet_ke_can_thiep() -> None:
     # directions written down before the run
     ph = 138
     c.add(f'<rect x="{m}" y="{y}" width="{w}" height="{ph}" rx="12" fill="#ffffff" '
-          f'stroke="{NAVY}" stroke-width="1.6"/>')
+          f'stroke="{NAVY}" stroke-width="2.4"/>')
     header_band(c, m, y, w, "Hướng thay đổi dự đoán, ghi cố định trước khi chạy", NAVY,
                 TINT_BLUE, radius=12)
     preds = [("ENT", "tăng ↑", GREEN), ("GINI", "giảm ↓", RED), ("MAX", "giảm ↓", RED),
-             ("GAP", "giảm ↓", RED), ("DRIFT", "không dự đoán", GRAY)]
+             ("GAP", "giảm ↓", RED), ("DRIFT", "không dự đoán", SOFT)]
     cw = (w - 40) / 5
     for k, (name, d, col) in enumerate(preds):
         cx = m + 20 + cw * (k + 0.5)
@@ -555,7 +563,7 @@ def fig_thiet_ke_can_thiep() -> None:
             "hạng Wilcoxon và cỡ ảnh hưởng rank-biserial trên 1.836 cặp.")
     lines = wrap(note, w - 40, T_BODY)
     c.band(m, y, w, 24 + len(lines) * lh, TINT_ORANGE, radius=10, stroke=ORANGE)
-    text_left(c, m + 20, y + 12 + lh / 2, note, w - 40, T_BODY, fill="#8a5a1f", line_h=lh)
+    text_left(c, m + 20, y + 12 + lh / 2, note, w - 40, T_BODY, fill="#5a3410", line_h=lh)
     c.height = y + 24 + len(lines) * lh + 20
     c.save(OUT / "hinh_thiet_ke_can_thiep.svg")
     render("hinh_thiet_ke_can_thiep", PAGE_W, int(c.height))

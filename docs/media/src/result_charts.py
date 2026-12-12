@@ -30,8 +30,8 @@ from matplotlib.patches import Patch, Rectangle
 from matplotlib.ticker import FuncFormatter, MultipleLocator
 
 RESULTS = Path(__file__).resolve().parents[3] / "results"
-INK = "#2b2b31"
-MUTED = "#3f3f46"
+INK = "#000000"
+MUTED = "#000000"
 
 
 def load(name: str):

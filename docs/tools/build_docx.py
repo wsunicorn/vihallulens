@@ -120,9 +120,9 @@ NARROW_IMAGES = ("bieudo_",)
 # pushed each to the next page and left 40–77 % of the page above blank. At 14 cm (90 % of the
 # text width or a little less) each fits where it is first referred to; nothing in them becomes
 # too small to read.
-FIT_IMAGES = {"bieudo_ke_hoach": 13.2, "hinh_tong_quat_he_thong": 12.4,
+FIT_IMAGES = {"bieudo_ke_hoach": 13.2, "hinh_tong_quat_he_thong": 13.0,
               "hinh_co_che_chunk_aware": 14.0,
-              "anh_demo_rag": 14.0, "hinh_ba_loai_ao_giac": 12.6,
+              "anh_demo_rag": 14.0, "hinh_ba_loai_ao_giac": 12.7,
               "hinh_chia_theo_nhom": 13.0}  # its caption runs to two lines
 # dense diagrams go on a landscape page — "hình vẽ trình bày theo chiều ngang khổ giấy
 # thì đầu bảng là lề trái của trang"

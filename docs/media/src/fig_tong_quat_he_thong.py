@@ -14,6 +14,7 @@ from method_figs import (
     GRAY,
     GREEN,
     INK,
+    LH_S,
     NAVY,
     OUT,
     PAGE_W,
@@ -29,11 +30,11 @@ from method_figs import (
     render,
     text_left,
 )
-from svgkit import Canvas, text_block, wrap
+from svgkit import Canvas, text_block, text_width, wrap
 
 M = 30
 W = PAGE_W - 2 * M
-LH = 22                           # line pitch of T_SMALL text
+LH = LH_S                         # line pitch of T_SMALL text
 MONO = "Consolas, 'DejaVu Sans Mono', monospace"
 
 
@@ -47,29 +48,29 @@ def tier(c: Canvas, y: float, title: str, subtitle: str, color: str, tint: str,
         bw = (W - 2 * pad - (len(row) - 1) * gap) / len(row)
         n = max(len(wrap(label, bw - 10, T_SMALL)) for label in row)
         layout.append((row, bw, n * LH + 14))
-    tag_w = 290 if store else 0
+    tag_w = 345 if store else 0
     note_w = W - 2 * pad - (tag_w + 16 if store else 0)
     n_note = len(wrap(note, note_w, T_SMALL))
     note_h = max(n_note * LH, 36 if store else 0)
     h = hdr + 10 + sum(rh + 8 for _, _, rh in layout) + note_h + 12
 
     c.add(f'<rect x="{M}" y="{y}" width="{W}" height="{h}" rx="12" fill="#ffffff" '
-          f'stroke="{color}" stroke-width="1.7"/>')
+          f'stroke="{color}" stroke-width="2.4"/>')
     header_band(c, M, y, W, title, color, tint, hdr=hdr, radius=12)
     c.raw_text(M + W - 16, y + hdr / 2 + 1, subtitle, T_SMALL, anchor="end", fill=SOFT)
     yy = y + hdr + 10
     for row, bw, rh in layout:
         for k, label in enumerate(row):
             bx = M + pad + k * (bw + gap)
-            c.band(bx, yy, bw, rh, TINT_GRAY, radius=7, stroke="#c8c8d0")
+            c.band(bx, yy, bw, rh, TINT_GRAY, radius=7, stroke=GRAY)
             c.add(text_block(bx + bw / 2, yy + rh / 2, label, bw - 10, font_size=T_SMALL,
                              fill=INK))
             if k:
                 c.arrow((bx - gap + 3, yy + rh / 2), (bx - 3, yy + rh / 2), stroke=SOFT,
-                        stroke_width=1.3)
+                        stroke_width=2)
         yy += rh + 8
     text_left(c, M + pad, yy + (note_h - n_note * LH) / 2 + LH / 2, note, note_w, T_SMALL,
-              fill=SOFT, style="italic", line_h=LH, balance=True)
+              fill=SOFT, style="normal", line_h=LH, balance=True)
     if store:
         tx = M + W - pad - tag_w
         c.band(tx, yy + (note_h - 36) / 2, tag_w, 36, tint, radius=7, stroke=color)
@@ -127,16 +128,22 @@ def build() -> None:
     # the environment every tier is pinned to
     y += 22
     # explicit breaks: a chip is too narrow for a separator to end a line cleanly
-    items = ["Python 3.11\nuv.lock", "configs/*.yaml", "seed 42",
-             "results/*.jsonl", "KTC bootstrap\n2.000 lần", "pytest\n860 ca"]
-    bw = (W - 5 * 8) / 6
-    c.raw_text(M, y, "MÔI TRƯỜNG VÀ BẰNG CHỨNG TÁI LẬP", T_SMALL, fill=GRAY, weight="bold")
+    items = ["Python 3.11\nuv.lock", "configs/*.yaml", "seed 42", "results/*.jsonl",
+             "KTC bootstrap\n2.000 lần", "pytest\n860 ca"]
+    # each chip as wide as its longest line, the slack shared out, so no label rewraps
+    need = [max(text_width(ln, T_SMALL) for ln in it.split("\n")) + 28 for it in items]
+    slack = (W - 8 * (len(items) - 1) - sum(need)) / len(items)
+    assert slack >= 0, "chip labels no longer fit on one row"
+    chip_h = 2 * LH + 10
+    c.raw_text(M, y, "MÔI TRƯỜNG VÀ BẰNG CHỨNG TÁI LẬP", T_SMALL, fill=NAVY, weight="bold")
     y += 16
-    for k, it in enumerate(items):
-        bx = M + k * (bw + 8)
-        c.band(bx, y, bw, 56, "#ffffff", radius=7, stroke="#c8c8d0")
-        c.add(text_block(bx + bw / 2, y + 28, it, bw - 10, font_size=T_SMALL, fill=SOFT))
-    c.height = y + 56 + 20
+    bx = M
+    for it, nd in zip(items, need, strict=True):
+        bw = nd + slack
+        c.band(bx, y, bw, chip_h, "#ffffff", radius=7, stroke=GRAY)
+        c.add(text_block(bx + bw / 2, y + chip_h / 2, it, bw - 10, font_size=T_SMALL, fill=INK))
+        bx += bw + 8
+    c.height = y + chip_h + 20
     c.save(OUT / "hinh_tong_quat_he_thong.svg")
     render("hinh_tong_quat_he_thong", PAGE_W, int(c.height))
 

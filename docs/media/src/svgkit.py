@@ -14,10 +14,9 @@ from xml.sax.saxutils import escape
 
 LOGO_DIR = Path(__file__).resolve().parent.parent / "logos"
 
-# Character width factors relative to font size, good enough for Arial-like
-# faces; used only to break labels into lines. Measured on the rendered figures,
-# Vietnamese text in Arial runs ~0,44 em a character; 0,47 leaves room for bold.
-_AVG_CHAR_W = 0.47
+# Fallback width factor relative to font size, used only when the Times New Roman files
+# cannot be opened; Vietnamese text in that face runs ~0,41 em a character.
+_AVG_CHAR_W = 0.43
 
 
 def esc(text: str) -> str:
@@ -74,14 +73,14 @@ def logo(name: str) -> Logo:
 try:
     # measure with the face headless Chrome draws these figures in on this machine
     from PIL import ImageFont
-    _FACES = {False: ImageFont.truetype("arial.ttf", 200),
-              True: ImageFont.truetype("arialbd.ttf", 200)}
-except (ImportError, OSError):          # no PIL or no Arial: fall back to the estimate
+    _FACES = {False: ImageFont.truetype("times.ttf", 200),
+              True: ImageFont.truetype("timesbd.ttf", 200)}
+except (ImportError, OSError):          # no PIL or no Times New Roman: fall back to the estimate
     _FACES = None
 
 
 def text_width(text: str, font_size: float, bold: bool = False) -> float:
-    """Rendered width of one line of Arial, in px."""
+    """Rendered width of one line of Times New Roman, in px."""
     if _FACES:
         return _FACES[bold].getlength(text) * font_size / 200
     return len(text) * font_size * _AVG_CHAR_W
@@ -135,7 +134,7 @@ def text_block(
     width_px: float,
     font_size: float = 15.0,
     weight: str = "normal",
-    fill: str = "#111111",
+    fill: str = "#000000",
     style: str = "normal",
     family: str | None = None,
 ) -> str:
@@ -201,7 +200,8 @@ class Canvas:
     width: float
     height: float
     background: str = "#ffffff"
-    font_family: str = "Arial, 'Helvetica Neue', Helvetica, sans-serif"
+    # Times New Roman, the face of the report text, so the figures read as part of the page
+    font_family: str = "'Times New Roman', Times, serif"
     parts: list[str] = field(default_factory=list)
 
     # -- primitives --------------------------------------------------------
@@ -256,7 +256,7 @@ class Canvas:
         stroke: str = "#111111",
         stroke_width: float = 1.5,
         radius: float = 3,
-        text_fill: str = "#111111",
+        text_fill: str = "#000000",
         style: str = "normal",
     ) -> Node:
         self.add(
@@ -314,11 +314,11 @@ class Canvas:
         self.add(
             f'<path d="M {x:.1f} {body_top:.1f} v {body_h:.1f} '
             f'a {w / 2:.1f} {ry:.1f} 0 0 0 {w:.1f} 0 v {-body_h:.1f}" '
-            f'fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+            f'fill="{fill}" stroke="{stroke}" stroke-width="2.2"/>'
         )
         self.add(
             f'<ellipse cx="{x + w / 2:.1f}" cy="{body_top:.1f}" rx="{w / 2:.1f}" '
-            f'ry="{ry:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+            f'ry="{ry:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="2.2"/>'
         )
         self.add(text_block(x + w / 2, y + h / 2 + ry * 0.35, label, w - 16, font_size=font_size))
         return Node(x, y, w, h)
@@ -331,7 +331,7 @@ class Canvas:
         end: tuple[float, float],
         via: list[tuple[float, float]] | None = None,
         stroke: str = "#111111",
-        stroke_width: float = 1.5,
+        stroke_width: float = 2.2,
         dash: str | None = None,
         marker: str = "arrow",
     ) -> None:
@@ -366,7 +366,7 @@ class Canvas:
         text: str,
         font_size: float = 12.5,
         weight: str = "normal",
-        fill: str = "#111111",
+        fill: str = "#000000",
         style: str = "normal",
         width: float = 400,
     ) -> None:
@@ -401,10 +401,10 @@ class Canvas:
         defs = (
             '<defs>'
             '<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" '
-            'markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+            'markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">'
             '<path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/></marker>'
             '<marker id="arrowlight" viewBox="0 0 10 10" refX="9" refY="5" '
-            'markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+            'markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">'
             '<path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker>'
             '<marker id="none" viewBox="0 0 1 1" refX="0" refY="0" '
             'markerWidth="0.01" markerHeight="0.01"><path d="M0 0"/></marker>'
@@ -436,7 +436,7 @@ class Canvas:
         content: str,
         font_size: float = 15,
         anchor: str = "start",
-        fill: str = "#111111",
+        fill: str = "#000000",
         weight: str = "normal",
         style: str = "normal",
         family: str | None = None,
@@ -461,11 +461,12 @@ class Canvas:
         radius: float = 4,
         opacity: float = 1.0,
         stroke: str = "none",
+        stroke_width: float = 2.0,
     ) -> None:
         self.add(
             f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" '
             f'rx="{radius}" ry="{radius}" fill="{fill}" opacity="{opacity:g}" '
-            f'stroke="{stroke}"/>'
+            f'stroke="{stroke}" stroke-width="{stroke_width:g}"/>'
         )
 
     def brace(self, x: float, y1: float, y2: float, depth: float = 12,

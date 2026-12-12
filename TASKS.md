@@ -5291,6 +5291,27 @@ Không thí nghiệm nào ở đây được đổi mẫu prompt ở mục 8 c�
       trang slide vẫn đúng. Rà từng số tài liệu trên slide và trong ghi chú riêng, đối chiếu với tên
       tác giả trong danh mục của quyển: không lệch số nào. Xuất PDF slide qua PowerPoint, xem lại
       trang 2, 3, 14, 18, 22: không tràn chữ, đánh số 2/23 đến 22/23.
+  - **Hình vẽ đậm, rõ khi in — 13/12/2026.**
+    - **Vấn đề.** Tám hình sơ đồ dựng bằng SVG (1.2, 2.1, 3.1, 3.2, 4.1, 4.2, 4.3, 6.3) dùng phông
+      Arial, chữ khoảng 9 pt, có chỗ chỉ 7–8 pt vì hình bị thu nhỏ; ghi chú in nghiêng màu xám nhạt,
+      nét viền mảnh, nên khi in trông mờ và không cùng phông với phần chữ của quyển. Biểu đồ
+      matplotlib đã dùng Times New Roman nhưng xuất ở 200 dpi, chữ chú thích và viền cột màu xám đậm.
+    - **Đã sửa.** Tám hình giữ nguyên bố cục và nội dung chữ, chỉ đổi cách trình bày: phông Times New
+      Roman (`svgkit.py`), chữ thân khoảng 11 pt và không dưới 10 pt khi in đủ bề ngang, mọi chữ đen
+      tuyền hoặc màu đậm, bỏ chữ nghiêng, nét viền 2–2,6 px, xanh dương, xanh lục và cam sẫm hơn một
+      bậc, ảnh xuất gấp ba độ phân giải màn hình. Mười một biểu đồ quyển dùng xuất lại ở 300 dpi, chữ,
+      viền cột và vạch sai số chuyển sang đen; số liệu và bố cục không đổi. Hình 5.1, các ảnh chụp màn
+      hình (5.2–5.4, B.1) và Hình A.1 giữ nguyên.
+    - **Giữ số trang.** Chữ to hơn nên Hình 1.2 và 2.1 cao hơn. Hình 2.1 in ở 14,5 cm thì bị đẩy sang
+      trang sau, để lại trang 31 trống 78 %; đặt 12,7 cm thì vừa chỗ cũ (dưới hình cũ chỉ dư khoảng
+      0,6 cm), chữ thân trong hình vẫn khoảng 9 pt so với 7,7 pt trước đây. Hình 1.2 in ở 13 cm thay
+      cho 12,4 cm. Quyển vẫn 131 trang; các trang còn trống trên một phần tư đều có từ bản trước, trang
+      27 còn đỡ hơn (56 % xuống 39 %).
+    - **Kiểm.** Không tệp SVG nào còn Arial; chữ trong tám hình chỉ còn màu đen, màu trắng trên nền
+      đậm và các màu đậm của bảng màu, không còn xám. Mười một biểu đồ giữ tỷ lệ khung như bản cũ
+      (lệch dưới 1,5 %); đặt Hình 6.1 mới cạnh bản cũ thì cùng số liệu, chỉ khác màu chữ. Xem lại tám trang có hình trong PDF: không
+      tràn chữ, hình vẫn đứng ngay sau đoạn nhắc tới nó. Bộ slide và trang web không dùng các ảnh này
+      nên không phải dựng lại.
   - **Riêng tư, bớt chữ, chỉ bấm khi cần — 15/11/2026.**
     - Bộ slide giữ riêng như quyển: git chỉ còn nguồn dựng (`nguon/`); `slide_hoi_dong.html`, `.pdf` và
       đầu vào `slide_goc_32.html` vào `.gitignore`; `dung_lai.py` chép bản cuối sang
