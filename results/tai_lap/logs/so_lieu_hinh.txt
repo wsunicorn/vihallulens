@@ -1,0 +1,16 @@
+$ python scripts/build_figure_data.py --out-dir results\tai_lap/figures
+
+  khớp E06 hit@1 đầu tốt nhất: 0.8779
+  khớp E06 hit@1 trung bình: 0.3320
+  khớp E08 hit@1 đầu tốt nhất: 0.8529
+  tương quan hạng giữa hai lưới: 0.9749
+  khớp E08 chunk_entropy: 0.0156
+  khớp E08 chunk_max_share: -0.0139
+  khớp E08 chunk_gini: -0.0158
+  khớp E08 top1_top2_gap: -0.0129
+  khớp E08 chunk_drift: 0.0024
+  khớp ECE lookback_full: 0.1090
+  khớp ECE chunk_small: 0.0441
+đã ghi results\tai_lap\figures\head_hit1.json
+đã ghi results\tai_lap\figures\e08_changes.json
+đã ghi results\tai_lap\figures\reliability.json

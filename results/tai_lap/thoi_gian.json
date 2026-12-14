@@ -1,0 +1,182 @@
+{
+ "e01_be_mat": [
+  0,
+  24.0
+ ],
+ "e02_lookback_lens": [
+  0,
+  61.0
+ ],
+ "e02_lookback_topk": [
+  2,
+  26.0
+ ],
+ "e03_chunk_aware": [
+  0,
+  111.0
+ ],
+ "e03_hinh_dang_khong_luong": [
+  2,
+  331.0
+ ],
+ "e03_chunk_aware_sentence_vihallu_dev": [
+  0,
+  66.0
+ ],
+ "e04_chunk_aware_window64_vihallu_dev": [
+  0,
+  45.0
+ ],
+ "e04_chunk_aware_window128_vihallu_dev": [
+  0,
+  55.0
+ ],
+ "e04_chunk_aware_window256_vihallu_dev": [
+  0,
+  88.0
+ ],
+ "e05_control_window48_tiling_vihallu_dev": [
+  0,
+  42.0
+ ],
+ "e06_dinh_vi": [
+  0,
+  4.0
+ ],
+ "e07_lookback": [
+  2,
+  83.0
+ ],
+ "e07_chunk": [
+  0,
+  7449.6
+ ],
+ "e07_lookback_5600": [
+  2,
+  62.2
+ ],
+ "e07_chunk_5600": [
+  2,
+  95.0
+ ],
+ "e08_can_thiep": [
+  0,
+  4.7
+ ],
+ "e10_gemini_v1": [
+  0,
+  11.7
+ ],
+ "e10_gemini_full": [
+  0,
+  12.2
+ ],
+ "e10_gemini_v1_chay_lai_thang11": [
+  0,
+  11.5
+ ],
+ "e12_vihallu": [
+  0,
+  244.3
+ ],
+ "e12_vihallu_gopchung": [
+  0,
+  77.6
+ ],
+ "e12_isedsc01": [
+  0,
+  2418.7
+ ],
+ "e12_isedsc01_gopchung": [
+  0,
+  522.8
+ ],
+ "e13_baseline_lookback_sailor2": [
+  2,
+  24.0
+ ],
+ "e13_sailor2_vihallu": [
+  2,
+  78.8
+ ],
+ "e14_baseline_lookback_qwen3b": [
+  2,
+  19.2
+ ],
+ "e14_qwen3b_vihallu": [
+  2,
+  70.4
+ ],
+ "e14_baseline_lookback_qwen15b": [
+  2,
+  17.3
+ ],
+ "e14_qwen15b_vihallu": [
+  0,
+  61.0
+ ],
+ "e15_baseline_lookback_viwikifc": [
+  2,
+  51.8
+ ],
+ "e15_chunk_viwikifc": [
+  2,
+  492.1
+ ],
+ "e17_baseline_lookback_vifactcheck": [
+  2,
+  26.1
+ ],
+ "e17_chunk_vifactcheck": [
+  0,
+  60.3
+ ],
+ "e16_vihallu_to_isedsc01_chunk": [
+  0,
+  100.2
+ ],
+ "e16_vihallu_to_isedsc01_lookback": [
+  0,
+  48.5
+ ],
+ "e16_isedsc01_to_vihallu_chunk": [
+  0,
+  906.3
+ ],
+ "e16_isedsc01_to_vihallu_lookback": [
+  0,
+  94.8
+ ],
+ "e18_gop_theo_cau": [
+  0,
+  283.5
+ ],
+ "e19_cat_bo": [
+  0,
+  6.1
+ ],
+ "e11_tu_kiem_tra": [
+  0,
+  1.4
+ ],
+ "kiem_dinh_ghep_cap": [
+  0,
+  13.1
+ ],
+ "hieu_chinh": [
+  0,
+  1179.6
+ ],
+ "bang_chi_phi": [
+  0,
+  0.1
+ ],
+ "phan_tich_loi": [
+  0,
+  76.1
+ ],
+ "so_lieu_hinh": [
+  0,
+  25.4
+ ]
+}

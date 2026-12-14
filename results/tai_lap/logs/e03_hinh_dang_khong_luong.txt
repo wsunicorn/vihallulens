@@ -1,0 +1,72 @@
+$ python scripts/run_chunk_aware.py --config results\tai_lap\cau_hinh\e03_hinh_dang_khong_luong_vihallu.yaml --run-name e03_hinh_dang_khong_luong --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E03_HINH_DANG_KHONG_LUONG — BỘ PHÁT HIỆN CHUNK-AWARE
+================================================================================
+  cấu hình              : results\tai_lap\cau_hinh\e03_hinh_dang_khong_luong_vihallu.yaml  (trích 8c49fc0417f1)
+  chia đoạn             : sentence
+  nhóm đặc trưng        : chunk_aware, stability
+  khối                  : chunk_entropy, chunk_max_share, chunk_gini, top1_top2_gap, chunk_drift
+  train / dev / test    : 5,600 / 700 / 700 mẫu
+  lưới lớp × đầu        : 27 × 28
+  số đoạn mỗi ngữ cảnh  : trung bình 5.3, trung vị 5, tối đa 20
+  ngữ cảnh chỉ 1 đoạn   : 73/5,600 (1.3 %)   ← chunk-aware thoái hóa thành gộp ở đó
+  đặc trưng nếu giữ hết : 3,780
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU CHÚ Ý — chấm trên tập DEV, không đụng tập test
+--------------------------------------------------------------------------------
+  Cách gộp                           số chiều   macro-F1 dev
+  all                                   3,780         0.6455
+  mean_over_heads                         135         0.6497  ← chọn
+  topk_heads k=8                           40         0.5455
+  topk_heads k=16                          80         0.6130
+  topk_heads k=32                         160         0.6341
+  topk_heads k=64                         320         0.6455
+  (309 giây)
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 700 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số             Giá trị     khoảng tin cậy 95 %
+  macro_f1            0.6054   [0.5713, 0.6424]
+  accuracy            0.6071   [0.5729, 0.6443]
+  f1_no               0.6849   [0.6379, 0.7332]
+  f1_intrinsic        0.5055   [0.4505, 0.5616]
+  f1_extrinsic        0.6258   [0.5746, 0.6711]
+  ece                 0.0237
+
+  nhị phân            0.7613   [0.7279, 0.7950]
+    bắt được          0.8413
+    báo đúng          0.8341
+
+  Mười đặc trưng bộ phân loại dựa vào nhiều nhất:
+    chunk_entropy_l4_hmean             3.2439
+    chunk_entropy_l8_hmean             2.2893
+    chunk_entropy_l22_hmean            1.3083
+    chunk_entropy_l26_hmean            1.2545
+    chunk_entropy_l6_hmean             1.1970
+    chunk_entropy_l24_hmean            1.1850
+    chunk_entropy_l7_hmean             1.1151
+    chunk_entropy_l2_hmean             1.0850
+    chunk_gini_l4_hmean                1.0673
+    chunk_drift_l24_hmean              1.0611
+
+  Trọng số chia theo khối đặc trưng:
+    chunk_entropy           36.1 %
+    chunk_gini              17.9 %
+    chunk_max_share         17.3 %
+    chunk_drift             14.7 %
+    top1_top2_gap           14.0 %
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash 5d51901d5bc8
+
+--------------------------------------------------------------------------------
+SO VỚI LOOKBACK GỘP TRÊN CÙNG BỘ DỮ LIỆU — mốc thật của phần đóng góp
+--------------------------------------------------------------------------------
+  e02_lookback_lens                 : 0.7451
+  e03_hinh_dang_khong_luong         : 0.6054   (-0.1397)
+
+  CHƯA VƯỢT. Chia theo đoạn chưa đóng góp được gì trên tập này. Đừng trình bày
+  như một cải tiến — kiểm cách chia đoạn và cách gộp đầu trước, rồi mới kết luận.

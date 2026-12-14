@@ -1,0 +1,44 @@
+$ python scripts/run_extrinsic.py --config configs/e08_extrinsic_viwikifc.yaml --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E08 — BỎ BẰNG CHỨNG ĐI: PHÉP KIỂM CAN THIỆP
+================================================================================
+  cấu hình              : configs\e08_extrinsic_viwikifc.yaml  (trích 16957fb67493)
+  bộ dữ liệu            : viwikifc_e08/dev, 3,672 dòng
+  cặp đủ hai vế         : 1,836/1,836
+  lưới lớp × đầu        : 27 × 28
+  bị cắt ngữ cảnh       : 0
+
+--------------------------------------------------------------------------------
+BỎ BẰNG CHỨNG ĐI THÌ CHÚ Ý CÓ ĐỔI KHÔNG — 1,836 cặp
+--------------------------------------------------------------------------------
+  đặc trưng            có vàng  mất vàng       đổi  % cặp đúng hướng  cỡ ảnh hưởng
+  chunk_entropy         0.7966    0.8176   +0.0156            75.4%      +0.7156  ✓
+  chunk_max_share       0.3597    0.3392   -0.0139            72.4%      -0.6570  ✓
+  chunk_gini            0.5064    0.4860   -0.0158            74.5%      -0.6855  ✓
+  top1_top2_gap         0.1829    0.1611   -0.0129            71.2%      -0.6237  ✓
+  chunk_drift           0.2081    0.2110   +0.0024            63.3%      +0.4009
+
+  Cột 'đổi' là trung vị của hiệu từng cặp — phải đọc CÙNG cột phần trăm.
+  Kiểm định theo cặp đo mức nhất quán của HƯỚNG, không đo độ lớn: một dịch chuyển
+  nhỏ tới mức vô nghĩa vẫn cho 100 % cặp đúng hướng nếu nó đều.
+
+--------------------------------------------------------------------------------
+ĐỊNH VỊ TRÊN NỬA CÓ VÀNG — 1,836 mẫu, 9.8 đoạn mỗi ngữ cảnh
+--------------------------------------------------------------------------------
+  Chỉ số      đầu tốt nhất       sàn   gấp sàn   trung bình mọi đầu
+  hit@1             0.8529    0.1027     8.31x               0.3289   (lớp 19, đầu 20)
+  hit@3             0.9461    0.3081     3.07x               0.5686   (lớp 17, đầu 24)
+  mrr               0.9049    0.2978     3.04x               0.5035   (lớp 19, đầu 20)
+
+  Thứ tự mười câu truy xuất đã được XÁO trước khi ghép. Không xáo thì BM25 để câu
+  vàng ở hạng 0 với 94 % claim, và 'luôn chọn đoạn đầu' sẽ trông như một cơ chế.
+
+================================================================================
+  Bỏ bằng chứng đi làm chú ý TẢN HƠN ở 75.4% số cặp (trung vị +0.0156).
+  Cơ chế phản ứng đúng hướng khi can thiệp — đây là bằng chứng nhân quả, không
+  phải tương quan. Nhưng phải đọc kèm độ lớn ở cột 'đổi'.
+================================================================================
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash e704bf0eff6e

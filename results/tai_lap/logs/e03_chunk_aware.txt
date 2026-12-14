@@ -1,0 +1,76 @@
+$ python scripts/run_chunk_aware.py --config configs/e03_chunk_sentence_vihallu.yaml --run-name e03_chunk_aware --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E03_CHUNK_AWARE — BỘ PHÁT HIỆN CHUNK-AWARE
+================================================================================
+  cấu hình              : configs\e03_chunk_sentence_vihallu.yaml  (trích 8c49fc0417f1)
+  chia đoạn             : sentence
+  nhóm đặc trưng        : basic, chunk_aware, stability
+  khối                  : lookback_total, chunk_entropy, chunk_max_share, chunk_gini, top1_top2_gap, chunk_drift
+  train / dev / test    : 5,600 / 700 / 700 mẫu
+  lưới lớp × đầu        : 27 × 28
+  số đoạn mỗi ngữ cảnh  : trung bình 5.3, trung vị 5, tối đa 20
+  ngữ cảnh chỉ 1 đoạn   : 73/5,600 (1.3 %)   ← chunk-aware thoái hóa thành gộp ở đó
+  đặc trưng nếu giữ hết : 4,536
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU CHÚ Ý — chấm trên tập DEV, không đụng tập test
+--------------------------------------------------------------------------------
+  Cách gộp                           số chiều   macro-F1 dev
+  all                                   4,536         0.7048
+  mean_over_heads                         162         0.7138
+  topk_heads k=8                           48         0.7339
+  topk_heads k=16                          96         0.7492
+  topk_heads k=32                         192         0.7768  ← chọn
+  topk_heads k=64                         384         0.7546
+  mixed_all_basic_topk_rest k=8           796         0.7645
+  mixed_all_basic_topk_rest k=16          836         0.7561
+  mixed_all_basic_topk_rest k=32          916         0.7497
+  mixed_all_basic_topk_rest k=64        1,076         0.7296
+  (90 giây)
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 700 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số             Giá trị     khoảng tin cậy 95 %
+  macro_f1            0.7567   [0.7242, 0.7885]
+  accuracy            0.7586   [0.7271, 0.7914]
+  f1_no               0.8228   [0.7844, 0.8595]
+  f1_intrinsic        0.6858   [0.6318, 0.7325]
+  f1_extrinsic        0.7615   [0.7143, 0.8043]
+  ece                 0.0441
+
+  nhị phân            0.8636   [0.8364, 0.8901]
+    bắt được          0.8935
+    báo đúng          0.9154
+
+  Mười đặc trưng bộ phân loại dựa vào nhiều nhất:
+    chunk_entropy_l25_h14              1.2635
+    chunk_entropy_l8_h22               1.0489
+    lookback_total_l17_h4              1.0260
+    chunk_entropy_l24_h3               0.8992
+    chunk_max_share_l4_h23             0.8308
+    chunk_max_share_l13_h15            0.8248
+    chunk_max_share_l4_h25             0.7553
+    chunk_entropy_l14_h25              0.7282
+    chunk_entropy_l17_h23              0.7174
+    chunk_max_share_l18_h18            0.7059
+
+  Trọng số chia theo khối đặc trưng:
+    chunk_entropy           26.8 %
+    chunk_max_share         22.6 %
+    top1_top2_gap           15.5 %
+    chunk_gini              15.0 %
+    lookback_total          12.9 %
+    chunk_drift              7.2 %
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash 4ec8ba7ae8e8
+
+--------------------------------------------------------------------------------
+SO VỚI LOOKBACK GỘP TRÊN CÙNG BỘ DỮ LIỆU — mốc thật của phần đóng góp
+--------------------------------------------------------------------------------
+  e02_lookback_lens                 : 0.7451
+  e03_chunk_aware                   : 0.7567   (+0.0116)
+
+  Vượt. Muốn nói HƠN HẲN thì phải vượt cận trên khoảng tin cậy của e02_lookback_lens, chứ không chỉ vượt điểm của nó.

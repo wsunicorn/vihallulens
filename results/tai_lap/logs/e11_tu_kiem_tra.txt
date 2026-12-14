@@ -1,0 +1,18 @@
+$ python scripts/measure_self_check.py report --path results/e11_self_check.jsonl --json results\tai_lap/e11_self_check.json
+
+Qwen/Qwen2.5-3B-Instruct · float16 · Tesla T4 · transformers 5.17.0
+100 mẫu, bỏ 0; trung bình 297 token prompt, 94.5 token phản hồi
+  A (sdpa )    6569.8 ms/mẫu · đỉnh 2,088 MB · lượt 2 so lượt 1 -0.3%
+  B (eager)    6414.8 ms/mẫu · đỉnh 2,099 MB · lượt 2 so lượt 1 +0.1%
+  C (eager)    7751.2 ms/mẫu · đỉnh 2,090 MB · lượt 2 so lượt 1 -0.2%
+  R (eager)     239.1 ms/mẫu · đỉnh 2,083 MB · lượt 2 so lượt 1 +0.1%
+  C-B    1336.4 ms [1209.8; 1458.3] = 20.3% thời gian sinh A
+  B-A    -155.0 ms [-172.4; -138.6] = -2.4% thời gian sinh A
+  C-A    1181.3 ms [1065.5; 1290.4] = 18.0% thời gian sinh A
+  R       239.1 ms [230.3; 248.4] = 3.6% thời gian sinh A
+  tỷ lệ token trùng khi phát lại: {'A': 1.0, 'B': 0.9982002964217658, 'C': 0.9982002964217658}
+  |Δ| C–R của lookback_total: từng token 0.00065; sau khi lấy trung bình 0.00022 (lớn nhất 0.00626)
+  dự đoán «C − B dưới 10 % thời gian sinh A»: SAI
+  dự đoán «B − A dương: tắt sdpa làm sinh chậm hơn»: SAI
+  dự đoán «C − A nhỏ hơn R: đọc khi sinh ít tốn hơn đọc lại một lượt»: SAI
+  dự đoán «|Δ| trung bình của lookback_total giữa C và R dưới 0,01»: ĐÚNG

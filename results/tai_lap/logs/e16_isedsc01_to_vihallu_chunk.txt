@@ -1,0 +1,48 @@
+$ python scripts/run_cross_dataset.py --source configs/e07_chunk_aware_isedsc01.yaml --target configs/e03_chunk_sentence_vihallu.yaml --reference-run e07_chunk_aware_isedsc01 --run-name e16_isedsc01_to_vihallu_chunk --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E16_ISEDSC01_TO_VIHALLU_CHUNK — KHÁI QUÁT HÓA CHÉO BỘ
+================================================================================
+  huấn luyện trên       : isedsc01  (configs\e07_chunk_aware_isedsc01.yaml)
+  đánh giá trên         : vihallu  (configs\e03_chunk_sentence_vihallu.yaml)
+  nhóm đặc trưng        : basic, chunk_aware, stability
+  lưới lớp × đầu        : 27 × 28  (trùng nhau ở cả hai shard)
+  isedsc01/train        :  29,077 mẫu, trung bình 23.0 đoạn
+  isedsc01/dev          :   3,646 mẫu, trung bình 22.8 đoạn
+  isedsc01/test         :   3,646 mẫu, trung bình 24.5 đoạn
+  vihallu/test          :     700 mẫu, trung bình 5.3 đoạn
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU — trên DEV của isedsc01, không đụng bộ đích
+--------------------------------------------------------------------------------
+  all                                 4,536     0.7584
+  mean_over_heads                       162     0.6344
+  topk_heads k=8                         48     0.6747
+  topk_heads k=16                        96     0.7064
+  topk_heads k=32                       192     0.7197
+  topk_heads k=64                       384     0.7313
+  mixed_all_basic_topk_rest k=8         796     0.7987
+  mixed_all_basic_topk_rest k=16        836     0.8026
+  mixed_all_basic_topk_rest k=32        916     0.8039  ← chọn
+  mixed_all_basic_topk_rest k=64      1,076     0.7951
+  (814 giây)
+
+--------------------------------------------------------------------------------
+CÙNG MỘT MÔ HÌNH, HAI TẬP TEST
+--------------------------------------------------------------------------------
+                            macro-F1            KTC 95 %  nhị phân       nointrinsicextrinsic     ECE
+  isedsc01/test               0.7919  [0.7791, 0.8054]    0.8536   0.8111   0.7633   0.8011  0.0334
+  vihallu/test                0.5521  [0.5160, 0.5897]    0.7756   0.7246   0.3529   0.5787  0.2966
+  sụt khi đổi bộ             +0.2398
+
+  Đối chiếu điểm cùng bộ : e07_chunk_aware_isedsc01 ghi 0.7919, lượt này 0.7919 → TRÙNG
+
+--------------------------------------------------------------------------------
+ĐỌC THẾ NÀO
+--------------------------------------------------------------------------------
+  Bộ đích có mốc riêng của nó: chạy run_chunk_aware.py trên configs\e03_chunk_sentence_vihallu.yaml cho điểm
+  'huấn luyện và chấm cùng bộ'. Sụt so với mốc ĐÓ mới là giá của việc đổi phân phối;
+  sụt so với điểm nguồn ở trên chỉ nói hai bộ khó khác nhau.
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash 9f83f452c223

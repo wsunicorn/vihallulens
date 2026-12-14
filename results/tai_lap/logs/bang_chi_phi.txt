@@ -1,0 +1,52 @@
+$ python scripts/build_tradeoff.py --out results\tai_lap/tradeoff.csv
+
+
+================================================================================
+E11 — BẢNG ĐÁNH ĐỔI ĐỘ CHÍNH XÁC VÀ CHI PHÍ  (vihallu)
+================================================================================
+  nguồn độ chính xác : results\runs.jsonl
+  nguồn chi phí đọc  : results\feasibility.jsonl
+  số dòng            : 13/13
+
+| Phương pháp | macro-F1 [KTC 95 %] | ms/mẫu | VRAM đỉnh | Tham số huấn luyện | Loại chi phí |
+|---|---|---|---|---|---|
+| Baseline bề mặt (E01) | 0.6562 [0.6200–0.6891] | 0.0 | — | 9 | chỉ CPU |
+| Gemini giám khảo, tiêu chí rút gọn (E10) | 0.6637 [0.6070–0.7191] | 8,194.0 | — | 0 | API ngoài |
+| Gemini giám khảo, tiêu chí đầy đủ (E10) | 0.7525 [0.7019–0.8015] | 8,194.0 | — | 0 | API ngoài |
+| PhoBERT-large tinh chỉnh (E09) | 0.7487 [0.7137–0.7776] | 12.3 | 9,002 MB | 369,166,339 | GPU cục bộ, bộ mã hóa |
+| XLM-R-large tinh chỉnh (E09) | 0.7762 [0.7570–0.8184] | 25.2 | 11,231 MB | 559,893,507 | GPU cục bộ, bộ mã hóa |
+| Lookback gộp, Qwen2.5-7B (E02) | 0.7451 [0.7111–0.7762] | 437.6 | 8,328 MB | 2,271 | GPU cục bộ, lượt đọc |
+| Chunk-aware, Qwen2.5-7B (E03) | 0.7567 [0.7242–0.7885] | 437.6 | 8,328 MB | 579 | GPU cục bộ, lượt đọc |
+| Lookback gộp, Qwen2.5-3B (E14) | 0.7345 [0.6994–0.7671] | 222.7 | 3,710 MB | 195 | GPU cục bộ, lượt đọc |
+| Chunk-aware, Qwen2.5-3B (E14) | 0.7217 [0.6877–0.7544] | 222.7 | 3,710 MB | 1,851 | GPU cục bộ, lượt đọc |
+| Lookback gộp, Qwen2.5-1.5B (E14) | 0.7232 [0.6895–0.7558] | 608.1 | 2,718 MB | 1,011 | GPU cục bộ, lượt đọc |
+| Chunk-aware, Qwen2.5-1.5B (E14) | 0.7345 [0.6999–0.7661] | 608.1 | 2,718 MB | 1,131 | GPU cục bộ, lượt đọc |
+| Lookback gộp, Sailor2-8B (E13) | 0.7377 [0.7051–0.7695] | chưa đo | chưa đo | 195 | GPU cục bộ, lượt đọc |
+| Chunk-aware, Sailor2-8B (E13) | 0.7120 [0.6780–0.7452] | chưa đo | chưa đo | 1,155 | GPU cục bộ, lượt đọc |
+
+  Chưa đo chi phí, để trống thay vì mượn số của mô hình khác:
+    - Lookback gộp, Sailor2-8B (E13)
+    - Chunk-aware, Sailor2-8B (E13)
+
+--------------------------------------------------------------------------------
+HAI CỘT CHI PHÍ, VÀ CỘT THỨ HAI LÀ LẬP LUẬN CHỨ KHÔNG PHẢI PHÉP ĐO
+--------------------------------------------------------------------------------
+  Cột ms/mẫu ở trên là chi phí TUYỆT ĐỐI: chạy lượt đọc từ đầu chỉ để chấm.
+  Đề tài lập luận rằng trong một hệ RAG thật, lượt đọc ấy dù sao cũng phải chạy,
+  nên chi phí BIÊN của các đặc trưng này gần bằng 0 — chỉ thêm phần cộng dồn
+  trong hook và một hồi quy logistic vài trăm chiều.
+
+  Phương pháp                            tuyệt đối      biên   (ms mỗi mẫu)
+  Lookback gộp, Qwen2.5-7B (E02)             437.6     0.010
+  Chunk-aware, Qwen2.5-7B (E03)              437.6     0.003
+  Lookback gộp, Qwen2.5-3B (E14)             222.7     0.002
+  Chunk-aware, Qwen2.5-3B (E14)              222.7     0.008
+  Lookback gộp, Qwen2.5-1.5B (E14)           608.1     0.005
+  Chunk-aware, Qwen2.5-1.5B (E14)            608.1     0.006
+  Lookback gộp, Sailor2-8B (E13)           chưa đo     0.001
+  Chunk-aware, Sailor2-8B (E13)            chưa đo     0.006
+
+  KHÔNG thí nghiệm nào ở đây đo được cột biên — nó đòi một hệ RAG đầu cuối, và
+  T40 mới dựng cái đó. Trình bày thì phải nói rõ, đừng gộp hai cột làm một.
+
+  Đã ghi results\tai_lap\tradeoff.csv — 13 dòng

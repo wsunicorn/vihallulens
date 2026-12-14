@@ -1,0 +1,68 @@
+$ python scripts/run_chunk_aware.py --config configs/e02_lookback_vihallu.yaml --run-name e02_lookback_topk --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E02_LOOKBACK_TOPK — BỘ PHÁT HIỆN CHUNK-AWARE
+================================================================================
+  cấu hình              : configs\e02_lookback_vihallu.yaml  (trích 8c49fc0417f1)
+  chia đoạn             : sentence
+  nhóm đặc trưng        : basic
+  khối                  : lookback_total
+  train / dev / test    : 5,600 / 700 / 700 mẫu
+  lưới lớp × đầu        : 27 × 28
+  số đoạn mỗi ngữ cảnh  : trung bình 5.3, trung vị 5, tối đa 20
+  ngữ cảnh chỉ 1 đoạn   : 73/5,600 (1.3 %)   ← chunk-aware thoái hóa thành gộp ở đó
+  đặc trưng nếu giữ hết : 756
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU CHÚ Ý — chấm trên tập DEV, không đụng tập test
+--------------------------------------------------------------------------------
+  Cách gộp                           số chiều   macro-F1 dev
+  all                                     756         0.7607  ← chọn
+  mean_over_heads                          27         0.6634
+  topk_heads k=8                            8         0.7129
+  topk_heads k=16                          16         0.7496
+  topk_heads k=32                          32         0.7479
+  topk_heads k=64                          64         0.7502
+  (5 giây)
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 700 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số             Giá trị     khoảng tin cậy 95 %
+  macro_f1            0.7451   [0.7111, 0.7762]
+  accuracy            0.7457   [0.7129, 0.7771]
+  f1_no               0.7925   [0.7527, 0.8292]
+  f1_intrinsic        0.7308   [0.6840, 0.7746]
+  f1_extrinsic        0.7121   [0.6633, 0.7574]
+  ece                 0.1090
+
+  nhị phân            0.8426   [0.8137, 0.8699]
+    bắt được          0.8957
+    báo đúng          0.8898
+
+  Mười đặc trưng bộ phân loại dựa vào nhiều nhất:
+    lookback_total_l5_h7               0.9646
+    lookback_total_l17_h4              0.9012
+    lookback_total_l24_h3              0.7273
+    lookback_total_l20_h13             0.7183
+    lookback_total_l2_h18              0.6483
+    lookback_total_l2_h13              0.6033
+    lookback_total_l9_h25              0.6007
+    lookback_total_l0_h13              0.5713
+    lookback_total_l2_h9               0.5495
+    lookback_total_l1_h0               0.5408
+
+  Trọng số chia theo khối đặc trưng:
+    lookback_total         100.0 %
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash c3624d91de1e
+
+--------------------------------------------------------------------------------
+SO VỚI LOOKBACK GỘP TRÊN CÙNG BỘ DỮ LIỆU — mốc thật của phần đóng góp
+--------------------------------------------------------------------------------
+  e02_lookback_lens                 : 0.7451
+  e02_lookback_topk                 : 0.7451   (+0.0000)
+
+  CHƯA VƯỢT. Chia theo đoạn chưa đóng góp được gì trên tập này. Đừng trình bày
+  như một cải tiến — kiểm cách chia đoạn và cách gộp đầu trước, rồi mới kết luận.

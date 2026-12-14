@@ -1,0 +1,58 @@
+$ python scripts/run_sentence_pooling.py --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E18 — GỘP THEO TỪNG CÂU PHẢN HỒI
+================================================================================
+  train : 5,600 mẫu  (vihallu_train_8d0bb26a198b.jsonl)
+  dev   : 700 mẫu  (vihallu_dev_8d0bb26a198b.jsonl)
+  test  : 700 mẫu  (vihallu_test_8d0bb26a198b.jsonl)
+
+--------------------------------------------------------------------------------
+KIỂM TÁI LẬP — trường cũ trong shard mới so với shard E03 (8c49fc0417f1)
+--------------------------------------------------------------------------------
+  train : 5,600/5,600 mẫu chung, lệch lớn nhất 0.00e+00  — TRÙNG
+  dev   : 700/700 mẫu chung, lệch lớn nhất 0.00e+00  — TRÙNG
+  test  : 700/700 mẫu chung, lệch lớn nhất 0.00e+00  — TRÙNG
+
+  phản hồi ≥ 2 câu train :  28.4 %  (trung bình 1.30 câu)
+  phản hồi ≥ 2 câu dev   :  26.7 %  (trung bình 1.28 câu)
+  phản hồi ≥ 2 câu test  :  28.7 %  (trung bình 1.31 câu)
+  Ở phần còn lại cả bốn nhánh cho cùng một véc-tơ.
+  nhánh whole  chọn topk_heads k=32                  (60 giây)
+  nhánh mean   chọn topk_heads k=32                  (58 giây)
+  nhánh max    chọn topk_heads k=32                  (58 giây)
+  nhánh min    chọn topk_heads k=64                  (60 giây)
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 700 mẫu, trong đó 201 phản hồi ≥ 2 câu
+--------------------------------------------------------------------------------
+  nhánh    macro-F1            KTC 95 %  F1 extr.  F1 intr.   F1 no  ảo giác→no  macro ≥2 câu
+  whole      0.7567    [0.7242, 0.7885]    0.7615    0.6858  0.8228          49        0.6709
+  mean       0.7490    [0.7162, 0.7817]    0.7345    0.6968  0.8157          46        0.6711
+  max        0.7337    [0.7005, 0.7661]    0.7104    0.6848  0.8058          46        0.6395
+  min        0.7199    [0.6863, 0.7519]    0.7048    0.6793  0.7754          49        0.5870
+
+  Ma trận nhầm lẫn (hàng = nhãn thật, cột = dự đoán; no / intrinsic / extrinsic):
+    whole   202   27   11    33  155   46    16   36  174
+    mean    197   28   15    27  162   45    19   41  166
+    max     193   32   15    26  164   44    20   49  157
+    min     183   33   24    29  161   44    20   46  160
+
+  Hiệu so với nhánh whole, khoảng tin cậy bootstrap ghép cặp 2,000 lượt:
+    mean  macro_f1      -0.0077  [-0.0309, +0.0163]
+    mean  f1_extrinsic  -0.0270  [-0.0578, +0.0034]
+    max   macro_f1      -0.0230  [-0.0529, +0.0054]
+    max   f1_extrinsic  -0.0511  [-0.0956, -0.0095]
+    min   macro_f1      -0.0368  [-0.0667, -0.0046]
+    min   f1_extrinsic  -0.0566  [-0.0967, -0.0142]
+
+--------------------------------------------------------------------------------
+DỰ ĐOÁN GHI TRƯỚC KHI CHẠY (max so với whole)
+--------------------------------------------------------------------------------
+  max_raises_extrinsic_f1            dự đoán True  thực tế False  ✗
+  max_reduces_hallucinated_as_no     dự đoán True  thực tế True  ✓
+  Ghi đúng như dữ liệu nói, kể cả khi dự đoán sai.
+  Đã ghi results\tai_lap\runs.jsonl — e18_sentence_mean_vihallu (38c7e2b8036e)
+  Đã ghi results\tai_lap\runs.jsonl — e18_sentence_max_vihallu (433f306a55be)
+  Đã ghi results\tai_lap\runs.jsonl — e18_sentence_min_vihallu (c01cd5d385d4)

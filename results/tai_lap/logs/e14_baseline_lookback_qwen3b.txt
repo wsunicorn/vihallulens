@@ -1,0 +1,68 @@
+$ python scripts/run_chunk_aware.py --config configs/e14_baseline_lookback_qwen3b.yaml --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E14_BASELINE_LOOKBACK_QWEN3B — BỘ PHÁT HIỆN CHUNK-AWARE
+================================================================================
+  cấu hình              : configs\e14_baseline_lookback_qwen3b.yaml  (trích 8f77142aa220)
+  chia đoạn             : sentence
+  nhóm đặc trưng        : basic
+  khối                  : lookback_total
+  train / dev / test    : 5,600 / 700 / 700 mẫu
+  lưới lớp × đầu        : 36 × 16
+  số đoạn mỗi ngữ cảnh  : trung bình 5.3, trung vị 5, tối đa 20
+  ngữ cảnh chỉ 1 đoạn   : 73/5,600 (1.3 %)   ← chunk-aware thoái hóa thành gộp ở đó
+  đặc trưng nếu giữ hết : 576
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU CHÚ Ý — chấm trên tập DEV, không đụng tập test
+--------------------------------------------------------------------------------
+  Cách gộp                           số chiều   macro-F1 dev
+  all                                     576         0.7409
+  mean_over_heads                          36         0.6744
+  topk_heads k=8                            8         0.6428
+  topk_heads k=16                          16         0.6651
+  topk_heads k=32                          32         0.7069
+  topk_heads k=64                          64         0.7510  ← chọn
+  (4 giây)
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 700 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số             Giá trị     khoảng tin cậy 95 %
+  macro_f1            0.7345   [0.6994, 0.7671]
+  accuracy            0.7343   [0.7000, 0.7671]
+  f1_no               0.7866   [0.7453, 0.8266]
+  f1_intrinsic        0.6653   [0.6127, 0.7122]
+  f1_extrinsic        0.7517   [0.7027, 0.7955]
+  ece                 0.0608
+
+  nhị phân            0.8380   [0.8090, 0.8678]
+    bắt được          0.8913
+    báo đúng          0.8874
+
+  Mười đặc trưng bộ phân loại dựa vào nhiều nhất:
+    lookback_total_l1_h3               0.7804
+    lookback_total_l24_h1              0.7543
+    lookback_total_l24_h6              0.6317
+    lookback_total_l20_h10             0.5113
+    lookback_total_l7_h15              0.4824
+    lookback_total_l2_h8               0.4062
+    lookback_total_l10_h14             0.4021
+    lookback_total_l21_h14             0.3950
+    lookback_total_l7_h10              0.3814
+    lookback_total_l22_h4              0.3574
+
+  Trọng số chia theo khối đặc trưng:
+    lookback_total         100.0 %
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash 767b06f1ffc5
+
+--------------------------------------------------------------------------------
+SO VỚI LOOKBACK GỘP TRÊN CÙNG BỘ DỮ LIỆU — mốc thật của phần đóng góp
+--------------------------------------------------------------------------------
+  e14_baseline_lookback_qwen3b      : 0.7345
+  e14_baseline_lookback_qwen3b      : 0.7345   (+0.0000)
+
+  CHƯA VƯỢT. Chia theo đoạn chưa đóng góp được gì trên tập này. Đừng trình bày
+  như một cải tiến — kiểm cách chia đoạn và cách gộp đầu trước, rồi mới kết luận.
