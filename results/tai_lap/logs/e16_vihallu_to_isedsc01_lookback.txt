@@ -1,0 +1,44 @@
+$ python scripts/run_cross_dataset.py --source configs/e02_lookback_vihallu.yaml --target configs/e07_baseline_lookback_isedsc01.yaml --reference-run e02_lookback_lens --run-name e16_vihallu_to_isedsc01_lookback --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E16_VIHALLU_TO_ISEDSC01_LOOKBACK — KHÁI QUÁT HÓA CHÉO BỘ
+================================================================================
+  huấn luyện trên       : vihallu  (configs\e02_lookback_vihallu.yaml)
+  đánh giá trên         : isedsc01  (configs\e07_baseline_lookback_isedsc01.yaml)
+  nhóm đặc trưng        : basic
+  lưới lớp × đầu        : 27 × 28  (trùng nhau ở cả hai shard)
+  vihallu/train         :   5,600 mẫu, trung bình 5.3 đoạn
+  vihallu/dev           :     700 mẫu, trung bình 5.3 đoạn
+  vihallu/test          :     700 mẫu, trung bình 5.3 đoạn
+  isedsc01/test         :   3,646 mẫu, trung bình 24.5 đoạn
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU — trên DEV của vihallu, không đụng bộ đích
+--------------------------------------------------------------------------------
+  all                                   756     0.7607  ← chọn
+  mean_over_heads                        27     0.6634
+  topk_heads k=8                          8     0.7129
+  topk_heads k=16                        16     0.7496
+  topk_heads k=32                        32     0.7479
+  topk_heads k=64                        64     0.7502
+  (5 giây)
+
+--------------------------------------------------------------------------------
+CÙNG MỘT MÔ HÌNH, HAI TẬP TEST
+--------------------------------------------------------------------------------
+                            macro-F1            KTC 95 %  nhị phân       nointrinsicextrinsic     ECE
+  vihallu/test                0.7451  [0.7111, 0.7762]    0.8426   0.7925   0.7308   0.7121  0.1090
+  isedsc01/test               0.4301  [0.4146, 0.4456]    0.6309   0.5601   0.3251   0.4052  0.3717
+  sụt khi đổi bộ             +0.3150
+
+  Đối chiếu điểm cùng bộ : e02_lookback_lens ghi 0.7451, lượt này 0.7451 → TRÙNG
+
+--------------------------------------------------------------------------------
+ĐỌC THẾ NÀO
+--------------------------------------------------------------------------------
+  Bộ đích có mốc riêng của nó: chạy run_chunk_aware.py trên configs\e07_baseline_lookback_isedsc01.yaml cho điểm
+  'huấn luyện và chấm cùng bộ'. Sụt so với mốc ĐÓ mới là giá của việc đổi phân phối;
+  sụt so với điểm nguồn ở trên chỉ nói hai bộ khó khác nhau.
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash ee0bf815becc

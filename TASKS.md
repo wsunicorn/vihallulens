@@ -5312,6 +5312,31 @@ Không thí nghiệm nào ở đây được đổi mẫu prompt ở mục 8 c�
       (lệch dưới 1,5 %); đặt Hình 6.1 mới cạnh bản cũ thì cùng số liệu, chỉ khác màu chữ. Xem lại tám trang có hình trong PDF: không
       tràn chữ, hình vẫn đứng ngay sau đoạn nhắc tới nó. Bộ slide và trang web không dùng các ảnh này
       nên không phải dựng lại.
+  - **Lưu sẵn bằng chứng tái lập số liệu — 14/12/2026.**
+    - **Vấn đề.** Lịch phản biện (19 giờ 15/12) yêu cầu các nhóm chuẩn bị code để kiểm chứng số liệu
+      trong báo cáo. Số đã nằm sẵn trong `results/`, nhưng repo chưa có gì cho thấy chạy lại thì ra
+      đúng các số đó, cũng chưa ghi đặc trưng trên máy là đầu ra Kaggle nào. Đặc trưng chú ý (7 GB)
+      là đầu vào của mọi bước chấm điểm, không đưa được vào Git, bản gốc vẫn ở phần Output của từng
+      notebook trên Kaggle.
+    - **Đã làm.** `scripts/features_manifest.py` ghi danh mục 33 tệp đặc trưng của 13 lượt trích vào
+      `results/dac_trung_kaggle/MANIFEST.md`: số mẫu, mã băm SHA-256 và notebook Kaggle đã sinh ra
+      từng tệp; lệnh `verify` kiểm một bản sao bất kỳ có đúng là đầu ra đã dùng không.
+      `scripts/reproduce_results.py` chạy lại toàn bộ phần chấm điểm trên CPU (45 bước, từ E01 tới
+      các tệp tổng hợp) vào `results/tai_lap/`, không ghi đè tệp nào trong `results/`, giữ nhật ký
+      từng bước ở `tai_lap/logs/`, rồi lập `tai_lap/DOI_CHIEU.md` so số lưu sẵn với số chạy lại;
+      cờ `--tiep-tuc` chạy nốt lượt bị dừng. `results/README.md` thêm mục "Kiểm chứng số liệu".
+    - **Kết quả.** 41/43 bản ghi trong `results/runs.jsonl` khớp: mọi chỉ số, mọi số trong `extra`
+      lệch không quá 10⁻⁹ và từng dự đoán test đều trùng (700/700 ở ViHallu, 3.646/3.646 ở
+      ISE-DSC01). Tám tệp tổng hợp (kiểm định ghép cặp, ECE, bảng chi phí, phân tích lỗi, số liệu
+      ba hình) trùng từng số; tám tệp dữ liệu gốc khớp mã băm ở Phụ lục C. Hai bản ghi không chạy lại
+      trên CPU là PhoBERT và XLM-R (tinh chỉnh trên GPU, đầu ra ở notebook t18). Ba lượt Gemini chấm
+      lại từ bộ nhớ đệm, không gọi API; script gốc cố ý không ghi bản ghi khi chấm từ bộ nhớ đệm nên
+      số được đối chiếu ở bốn chữ số in trong nhật ký. Bốn bản ghi E12 khác mã cấu hình chỉ vì trường
+      `extractor.response_sentences` thêm vào lược đồ sau đó cho E18, giữ giá trị mặc định.
+    - **Thời gian.** Cả lượt khoảng 4 giờ 20 phút trên laptop 16 nhân; riêng E07 chunk-aware (29.077 mẫu
+      huấn luyện) mất 2 giờ 4 phút, E12 trên ISE-DSC01 40 phút, ECE 20 phút; các bước trên ViHallu
+      phần lớn dưới 2 phút, lâu nhất 5,5 phút.
+    - **Kiểm.** `ruff` sạch, `pytest` 876 ca đạt (thêm 10 ca cho phần so khớp).
   - **Riêng tư, bớt chữ, chỉ bấm khi cần — 15/11/2026.**
     - Bộ slide giữ riêng như quyển: git chỉ còn nguồn dựng (`nguon/`); `slide_hoi_dong.html`, `.pdf` và
       đầu vào `slide_goc_32.html` vào `.gitignore`; `dung_lai.py` chép bản cuối sang

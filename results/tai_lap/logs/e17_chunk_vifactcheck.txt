@@ -1,0 +1,76 @@
+$ python scripts/run_chunk_aware.py --config configs/e17_chunk_vifactcheck.yaml --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E17_CHUNK_VIFACTCHECK — BỘ PHÁT HIỆN CHUNK-AWARE
+================================================================================
+  cấu hình              : configs\e17_chunk_vifactcheck.yaml  (trích cdffb5c66735)
+  chia đoạn             : sentence
+  nhóm đặc trưng        : basic, chunk_aware, stability
+  khối                  : lookback_total, chunk_entropy, chunk_max_share, chunk_gini, top1_top2_gap, chunk_drift
+  train / dev / test    : 5,062 / 723 / 1,447 mẫu
+  lưới lớp × đầu        : 27 × 28
+  số đoạn mỗi ngữ cảnh  : trung bình 19.4, trung vị 16, tối đa 86
+  ngữ cảnh chỉ 1 đoạn   : 0/5,062 (0.0 %)   ← chunk-aware thoái hóa thành gộp ở đó
+  đặc trưng nếu giữ hết : 4,536
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU CHÚ Ý — chấm trên tập DEV, không đụng tập test
+--------------------------------------------------------------------------------
+  Cách gộp                           số chiều   macro-F1 dev
+  all                                   4,536         0.6767
+  mean_over_heads                         162         0.5771
+  topk_heads k=8                           48         0.6304
+  topk_heads k=16                          96         0.6535
+  topk_heads k=32                         192         0.6786
+  topk_heads k=64                         384         0.6965
+  mixed_all_basic_topk_rest k=8           796         0.6874
+  mixed_all_basic_topk_rest k=16          836         0.6986  ← chọn
+  mixed_all_basic_topk_rest k=32          916         0.6806
+  mixed_all_basic_topk_rest k=64        1,076         0.6646
+  (36 giây)
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 1,447 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số             Giá trị     khoảng tin cậy 95 %
+  macro_f1            0.7258   [0.7021, 0.7485]
+  accuracy            0.7284   [0.7049, 0.7519]
+  f1_no               0.7996   [0.7712, 0.8265]
+  f1_intrinsic        0.6566   [0.6222, 0.6901]
+  f1_extrinsic        0.7211   [0.6894, 0.7531]
+  ece                 0.1531
+
+  nhị phân            0.8446   [0.8243, 0.8642]
+    bắt được          0.8839
+    báo đúng          0.8954
+
+  Mười đặc trưng bộ phân loại dựa vào nhiều nhất:
+    lookback_total_l17_h4              3.0861
+    lookback_total_l18_h0              1.3272
+    lookback_total_l7_h14              1.3046
+    lookback_total_l18_h9              1.2896
+    lookback_total_l24_h1              1.2799
+    lookback_total_l2_h3               1.1186
+    lookback_total_l5_h4               1.1172
+    lookback_total_l17_h9              1.0964
+    lookback_total_l15_h5              1.0783
+    lookback_total_l10_h1              1.0314
+
+  Trọng số chia theo khối đặc trưng:
+    lookback_total          90.5 %
+    chunk_max_share          2.6 %
+    chunk_entropy            2.5 %
+    chunk_gini               1.9 %
+    top1_top2_gap            1.7 %
+    chunk_drift              0.8 %
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash f00693c9a3dd
+
+--------------------------------------------------------------------------------
+SO VỚI LOOKBACK GỘP TRÊN CÙNG BỘ DỮ LIỆU — mốc thật của phần đóng góp
+--------------------------------------------------------------------------------
+  e17_baseline_lookback_vifactcheck : 0.7032
+  e17_chunk_vifactcheck             : 0.7258   (+0.0226)
+
+  Vượt. Muốn nói HƠN HẲN thì phải vượt cận trên khoảng tin cậy của e17_baseline_lookback_vifactcheck, chứ không chỉ vượt điểm của nó.

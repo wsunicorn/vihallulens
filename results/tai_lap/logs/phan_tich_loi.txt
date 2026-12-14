@@ -1,0 +1,45 @@
+$ python scripts/error_analysis.py --config configs/e03_chunk_sentence_vihallu.yaml --reference-run e03_chunk_aware --out results\tai_lap/error_analysis.csv
+
+
+================================================================================
+T35 — PHÂN TÍCH SAI SÓT: e03_chunk_aware
+================================================================================
+  khớp lại mô hình      : topk_heads k=32, 192 chiều (52 giây)
+  đối chiếu y_pred đã lưu: 700/700 trùng
+  tập test              : 700 mẫu, sai 169 (24.1 %)
+
+--------------------------------------------------------------------------------
+CẶP NHẦM — trên toàn bộ mẫu sai của tập test
+--------------------------------------------------------------------------------
+  intrinsic→extrinsic        46   (19.7 % số mẫu intrinsic)
+  extrinsic→intrinsic        36   (15.9 % số mẫu extrinsic)
+  intrinsic→no               33   (14.1 % số mẫu intrinsic)
+  no→intrinsic               27   (11.2 % số mẫu no)
+  extrinsic→no               16   ( 7.1 % số mẫu extrinsic)
+  no→extrinsic               11   ( 4.6 % số mẫu no)
+
+--------------------------------------------------------------------------------
+NHÃN CẤU TRÚC — mỗi mẫu có thể mang nhiều nhãn; cột 'chính' lấy nhãn đầu theo thứ tự
+--------------------------------------------------------------------------------
+  nhãn                có mặt   chính   nghĩa
+  prompt_noisy             5       5   prompt bị bỏ dấu
+  mot_doan                 0       0   ngữ cảnh chỉ một đoạn — chunk-aware thoái hóa
+  chep_lai_ma_sai         23      22   phản hồi chép lại ngữ cảnh mà vẫn bị gán ảo giác
+  dien_dat_lai             0       0   phản hồi trung thực nhưng diễn đạt khác hẳn ngữ cảnh
+  phan_hoi_ngan            0       0   phản hồi dưới 8 từ
+  tu_tin_sai              55      41   sai mà xác suất lớp đoán ≥ 0.70
+  phan_van                34      32   hai lớp cao nhất cách nhau < 0.10
+  khac                    69      69   không rơi vào mẫu nào ở trên
+
+  Đã ghi results\tai_lap\error_analysis.csv — 100 dòng, lấy theo tỷ lệ cặp nhầm, seed 42
+
+--------------------------------------------------------------------------------
+TÁCH THEO meta.prompt_type — yêu cầu ở docs/EXPERIMENTS.md cho mọi thí nghiệm ViHallu
+--------------------------------------------------------------------------------
+  nhóm           n  macro-F1            KTC 95 %     sai  tỷ lệ sai
+  noisy         23    0.7798  [0.5765, 0.9151]       5      21.7 %
+  còn lại      677    0.7558  [0.7235, 0.7866]     164      24.2 %
+  chênh noisy − còn lại : +0.0239
+  Nhóm noisy chỉ có 23 mẫu; khoảng tin cậy rộng là hệ quả trực tiếp, đừng đọc con số điểm mà không nhìn khoảng.
+  Đã ghi results\tai_lap\error_analysis.json
+  Đã vẽ results\tai_lap\error_analysis.png

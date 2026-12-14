@@ -1,0 +1,71 @@
+$ python scripts/run_chunk_aware.py --config configs/e13_baseline_lookback_sailor2.yaml --results-path results\tai_lap\runs.jsonl
+
+  bỏ mẫu có nan train    : 38 (0.68 %) — đặc trưng không hữu hạn, không chấm được
+  bỏ mẫu có nan dev      : 8 (1.14 %) — đặc trưng không hữu hạn, không chấm được
+  bỏ mẫu có nan test     : 3 (0.43 %) — đặc trưng không hữu hạn, không chấm được
+
+================================================================================
+E13_BASELINE_LOOKBACK_SAILOR2 — BỘ PHÁT HIỆN CHUNK-AWARE
+================================================================================
+  cấu hình              : configs\e13_baseline_lookback_sailor2.yaml  (trích f58b3bee5934)
+  chia đoạn             : sentence
+  nhóm đặc trưng        : basic
+  khối                  : lookback_total
+  train / dev / test    : 5,562 / 692 / 697 mẫu
+  lưới lớp × đầu        : 30 × 28
+  số đoạn mỗi ngữ cảnh  : trung bình 5.3, trung vị 5, tối đa 20
+  ngữ cảnh chỉ 1 đoạn   : 73/5,562 (1.3 %)   ← chunk-aware thoái hóa thành gộp ở đó
+  đặc trưng nếu giữ hết : 840
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU CHÚ Ý — chấm trên tập DEV, không đụng tập test
+--------------------------------------------------------------------------------
+  Cách gộp                           số chiều   macro-F1 dev
+  all                                     840         0.7301
+  mean_over_heads                          30         0.6840
+  topk_heads k=8                            8         0.6545
+  topk_heads k=16                          16         0.6836
+  topk_heads k=32                          32         0.7170
+  topk_heads k=64                          64         0.7634  ← chọn
+  (6 giây)
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 697 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số             Giá trị     khoảng tin cậy 95 %
+  macro_f1            0.7377   [0.7051, 0.7695]
+  accuracy            0.7374   [0.7044, 0.7690]
+  f1_no               0.7880   [0.7456, 0.8277]
+  f1_intrinsic        0.6971   [0.6473, 0.7419]
+  f1_extrinsic        0.7281   [0.6819, 0.7718]
+  ece                 0.0484
+
+  nhị phân            0.8406   [0.8106, 0.8683]
+    bắt được          0.9039
+    báo đúng          0.8827
+
+  Mười đặc trưng bộ phân loại dựa vào nhiều nhất:
+    lookback_total_l19_h4              1.1753
+    lookback_total_l20_h27             0.5918
+    lookback_total_l19_h2              0.5568
+    lookback_total_l2_h9               0.5445
+    lookback_total_l5_h7               0.5338
+    lookback_total_l28_h18             0.4852
+    lookback_total_l29_h8              0.4486
+    lookback_total_l0_h1               0.3989
+    lookback_total_l29_h11             0.3923
+    lookback_total_l2_h13              0.3882
+
+  Trọng số chia theo khối đặc trưng:
+    lookback_total         100.0 %
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash b45b10918361
+
+--------------------------------------------------------------------------------
+SO VỚI LOOKBACK GỘP TRÊN CÙNG BỘ DỮ LIỆU — mốc thật của phần đóng góp
+--------------------------------------------------------------------------------
+  e13_baseline_lookback_sailor2     : 0.7377
+  e13_baseline_lookback_sailor2     : 0.7377   (+0.0000)
+
+  CHƯA VƯỢT. Chia theo đoạn chưa đóng góp được gì trên tập này. Đừng trình bày
+  như một cải tiến — kiểm cách chia đoạn và cách gộp đầu trước, rồi mới kết luận.

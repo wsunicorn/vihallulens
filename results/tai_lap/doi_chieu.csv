@@ -1,0 +1,44 @@
+﻿ban_ghi,chi_so,luu_san,chay_lai,ket_qua,ghi_chu
+e01_surface_baseline,macro_f1,0.6562428116984713,0.6562428116984713,khớp,37/37 chỉ số và 4/4 số trong `extra` trùng; 700/700 dự đoán trùng
+e10_gemini_judge,macro_f1,0.6637388843518897,0.6637,khớp,"chấm lại từ bộ nhớ đệm, không gọi API; macro-F1 ba lớp và nhị phân 0,6637, 0,8208 so ở 4 chữ số in trong logs/e10_gemini_v1.txt"
+e09_phobert,macro_f1,0.748663484832481,,không chạy lại trên CPU,"tinh chỉnh trên GPU, 3 seed; đầu ra lưu ở notebooks/t18_baseline_bo_ma_hoa_t4.ipynb"
+e09_xlmr,macro_f1,0.7761832106969129,,không chạy lại trên CPU,"tinh chỉnh trên GPU, 3 seed; đầu ra lưu ở notebooks/t18_baseline_bo_ma_hoa_t4.ipynb"
+e02_lookback_lens,macro_f1,0.7451033243486074,0.7451033243486074,khớp,37/37 chỉ số và 55/55 số trong `extra` trùng; 700/700 dự đoán trùng
+e02_lookback_topk,macro_f1,0.7451033243486074,0.7451033243486074,khớp,37/37 chỉ số và 68/68 số trong `extra` trùng; 700/700 dự đoán trùng
+e03_hinh_dang_khong_luong,macro_f1,0.6054033328899032,0.6054033328899032,khớp,37/37 chỉ số và 72/72 số trong `extra` trùng; 700/700 dự đoán trùng
+e03_chunk_aware,macro_f1,0.7567130878616751,0.7567130878616751,khớp,37/37 chỉ số và 81/81 số trong `extra` trùng; 700/700 dự đoán trùng
+e04_chunk_aware_window64_vihallu,dev_binary_macro_f1,0.890159591652129,0.890159591652129,khớp,5/5 chỉ số và 25/25 số trong `extra` trùng
+e04_chunk_aware_window128_vihallu,dev_binary_macro_f1,0.8864153177057266,0.8864153177057266,khớp,5/5 chỉ số và 25/25 số trong `extra` trùng
+e04_chunk_aware_window256_vihallu,dev_binary_macro_f1,0.866955933209097,0.866955933209097,khớp,5/5 chỉ số và 25/25 số trong `extra` trùng
+e03_chunk_aware_sentence_vihallu,dev_binary_macro_f1,0.8943033630748113,0.8943033630748113,khớp,5/5 chỉ số và 25/25 số trong `extra` trùng
+e05_control_window48_tiling_vihallu,dev_binary_macro_f1,0.8930373958597033,0.8930373958597033,khớp,5/5 chỉ số và 25/25 số trong `extra` trùng
+e06_localization_isedsc01,hit@1,0.8779461279461279,0.8779461279461279,khớp,14/14 chỉ số và 47/47 số trong `extra` trùng
+e07_chunk_aware_isedsc01,macro_f1,0.791857745261237,0.791857745261237,khớp,37/37 chỉ số và 81/81 số trong `extra` trùng; 3646/3646 dự đoán trùng
+e07_chunk_aware_isedsc01_train5600,macro_f1,0.7387612082568048,0.7387612082568048,khớp,37/37 chỉ số và 81/81 số trong `extra` trùng; 3646/3646 dự đoán trùng
+e07_baseline_lookback_isedsc01,macro_f1,0.7850886930667539,0.7850886930667539,khớp,37/37 chỉ số và 68/68 số trong `extra` trùng; 3646/3646 dự đoán trùng
+e07_baseline_lookback_isedsc01_train5600,macro_f1,0.7337406388547701,0.7337406388547701,khớp,37/37 chỉ số và 68/68 số trong `extra` trùng; 3646/3646 dự đoán trùng
+e08_extrinsic_viwikifc,chunk_drift_effect,0.4009129690707711,0.4009129690707711,khớp,55/55 chỉ số và 49/49 số trong `extra` trùng
+e13_sailor2_vihallu,macro_f1,0.7119706095997854,0.7119706095997854,khớp,37/37 chỉ số và 84/84 số trong `extra` trùng; 697/697 dự đoán trùng
+e13_baseline_lookback_sailor2,macro_f1,0.7377312962118631,0.7377312962118631,khớp,37/37 chỉ số và 71/71 số trong `extra` trùng; 697/697 dự đoán trùng
+e14_baseline_lookback_qwen3b,macro_f1,0.7345172963016061,0.7345172963016061,khớp,37/37 chỉ số và 77/77 số trong `extra` trùng; 700/700 dự đoán trùng
+e14_qwen3b_vihallu,macro_f1,0.7216742627216105,0.7216742627216105,khớp,37/37 chỉ số và 90/90 số trong `extra` trùng; 700/700 dự đoán trùng
+e14_baseline_lookback_qwen15b,macro_f1,0.7231918893683599,0.7231918893683599,khớp,37/37 chỉ số và 69/69 số trong `extra` trùng; 700/700 dự đoán trùng
+e14_qwen15b_vihallu,macro_f1,0.7345479581901021,0.7345479581901021,khớp,37/37 chỉ số và 82/82 số trong `extra` trùng; 700/700 dự đoán trùng
+e15_baseline_lookback_viwikifc,macro_f1,0.7066029941681286,0.7066029941681286,khớp,37/37 chỉ số và 68/68 số trong `extra` trùng; 2091/2091 dự đoán trùng
+e15_chunk_viwikifc,macro_f1,0.7053720387824057,0.7053720387824057,khớp,37/37 chỉ số và 81/81 số trong `extra` trùng; 2091/2091 dự đoán trùng
+e16_vihallu_to_isedsc01_chunk,macro_f1,0.35844035273929475,0.35844035273929475,khớp,37/37 chỉ số và 45/45 số trong `extra` trùng; 3646/3646 dự đoán trùng
+e16_vihallu_to_isedsc01_lookback,macro_f1,0.4301178100052756,0.4301178100052756,khớp,37/37 chỉ số và 45/45 số trong `extra` trùng; 3646/3646 dự đoán trùng
+e16_isedsc01_to_vihallu_chunk,macro_f1,0.5520623748224107,0.5520623748224107,khớp,37/37 chỉ số và 45/45 số trong `extra` trùng; 700/700 dự đoán trùng
+e16_isedsc01_to_vihallu_lookback,macro_f1,0.5539552541347873,0.5539552541347873,khớp,37/37 chỉ số và 45/45 số trong `extra` trùng; 700/700 dự đoán trùng
+e12_ablation_vihallu_gopchung,macro_f1,0.7745543930590518,0.7745543930590518,khớp,"3/3 chỉ số và 52/52 số trong `extra` trùng; mã cấu hình khác chỉ vì trường thêm vào lược đồ sau lượt gốc, giữ giá trị mặc định: `extractor.response_sentences`"
+e12_ablation_isedsc01_gopchung,macro_f1,0.7023830833199979,0.7023830833199979,khớp,"3/3 chỉ số và 52/52 số trong `extra` trùng; mã cấu hình khác chỉ vì trường thêm vào lược đồ sau lượt gốc, giữ giá trị mặc định: `extractor.response_sentences`"
+e12_ablation_isedsc01,macro_f1,0.7917573962779084,0.7917573962779084,khớp,"3/3 chỉ số và 52/52 số trong `extra` trùng; mã cấu hình khác chỉ vì trường thêm vào lược đồ sau lượt gốc, giữ giá trị mặc định: `extractor.response_sentences`"
+e12_ablation_vihallu,macro_f1,0.7745543930590518,0.7745543930590518,khớp,"3/3 chỉ số và 52/52 số trong `extra` trùng; mã cấu hình khác chỉ vì trường thêm vào lược đồ sau lượt gốc, giữ giá trị mặc định: `extractor.response_sentences`"
+e19_attribution_viwikifc,ablation_hit@1,0.7333333333333333,0.7333333333333333,khớp,13/13 chỉ số và 43/43 số trong `extra` trùng
+e17_baseline_lookback_vifactcheck,macro_f1,0.7031853258033222,0.7031853258033222,khớp,37/37 chỉ số và 68/68 số trong `extra` trùng; 1447/1447 dự đoán trùng
+e18_sentence_mean_vihallu,macro_f1,0.7490074858442345,0.7490074858442345,khớp,37/37 chỉ số và 73/73 số trong `extra` trùng; 700/700 dự đoán trùng
+e18_sentence_max_vihallu,macro_f1,0.7336708892646508,0.7336708892646508,khớp,37/37 chỉ số và 73/73 số trong `extra` trùng; 700/700 dự đoán trùng
+e18_sentence_min_vihallu,macro_f1,0.7198648127687669,0.7198648127687669,khớp,37/37 chỉ số và 73/73 số trong `extra` trùng; 700/700 dự đoán trùng
+e17_chunk_vifactcheck,macro_f1,0.7257561570123068,0.7257561570123068,khớp,37/37 chỉ số và 81/81 số trong `extra` trùng; 1447/1447 dự đoán trùng
+e10_gemini_judge_full,macro_f1,0.7525322372827192,0.7525,khớp,"chấm lại từ bộ nhớ đệm, không gọi API; macro-F1 ba lớp và nhị phân 0,7525, 0,8560 so ở 4 chữ số in trong logs/e10_gemini_full.txt"
+e10_gemini_judge_v1_rerun,macro_f1,0.7084447478712711,0.7084,khớp,"chấm lại từ bộ nhớ đệm, không gọi API; macro-F1 ba lớp và nhị phân 0,7084, 0,8442 so ở 4 chữ số in trong logs/e10_gemini_v1_chay_lai_thang11.txt"

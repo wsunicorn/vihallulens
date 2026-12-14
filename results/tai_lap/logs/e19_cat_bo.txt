@@ -1,0 +1,22 @@
+$ python scripts/run_attribution.py report --out results/e19_attribution.jsonl --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E19 — CẮT BỎ NGỮ CẢNH SO VỚI CHÚ Ý, 300 mẫu ViWikiFC có vàng
+================================================================================
+  cách định vị                                                     hit@1          KTC 95 %   hit@3     MRR
+  cắt bỏ ngữ cảnh (ARC-JSD)                                        0.733     [0.683–0.783]   0.917   0.830
+  đầu mạnh nhất, chọn trên 1,536 mẫu khác (lớp 19, đầu 20)         0.850     [0.807–0.890]   0.940   0.902
+  đầu E06 chọn trên ISE-DSC01 (lớp 14, đầu 6)                      0.797     [0.750–0.840]   0.900   0.861
+  trung bình 756 đầu                                               0.349     [0.324–0.375]   0.582   0.518
+  chọn bừa một đoạn: hit@1 0.102
+  chi phí cắt bỏ: 10.9 lượt đọc/mẫu (chú ý: 1), 33.4 s/mẫu trên T4
+
+  hiệu hit@1 (đầu − cắt bỏ), bootstrap ghép cặp, cùng 300 mẫu:
+    đầu mạnh nhất, chọn trên 1,536 mẫu khác  +0.117  [+0.077, +0.160]   cả hai đúng 214, chỉ đầu 41, chỉ cắt bỏ 6, cả hai sai 39
+    đầu E06                                  +0.063  [+0.017, +0.110]   cả hai đúng 203, chỉ đầu 36, chỉ cắt bỏ 17, cả hai sai 44
+
+  dự đoán ghi trước — ablation_hit1_above_best_head: SAI
+  dự đoán ghi trước — hit1_ratio_below_forward_ratio: ĐÚNG
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash ba19b2502c2a

@@ -1,0 +1,29 @@
+$ python scripts/run_paired_tests.py --out results\tai_lap/paired_tests.json
+
+Chunk-aware − lookback gộp (H2), bootstrap ghép cặp 10.000 lần
+  ViHallu, Qwen2.5-7B                  n=700   +0.0116 [-0.0233; +0.0453]  p=0.5240  McNemar 81/72 p=0.5179  p Holm=1.0000
+  ViHallu, Qwen2.5-3B                  n=700   -0.0128 [-0.0442; +0.0186]  p=0.4254  McNemar 61/70 p=0.4847  p Holm=1.0000
+  ViHallu, Qwen2.5-1.5B                n=700   +0.0114 [-0.0056; +0.0286]  p=0.1974  McNemar 23/15 p=0.2559  p Holm=0.9870
+  ViHallu, Sailor2-8B                  n=697   -0.0258 [-0.0570; +0.0053]  p=0.1062  McNemar 51/69 p=0.1203  p Holm=0.6688
+  ISE-DSC01, 29.077 mẫu huấn luyện     n=3646  +0.0068 [-0.0010; +0.0144]  p=0.0880  McNemar 117/92 p=0.0967  p Holm=0.6688
+  ISE-DSC01, 5.600 mẫu huấn luyện      n=3646  +0.0050 [-0.0045; +0.0145]  p=0.3034  McNemar 164/145 p=0.3058  p Holm=1.0000
+  ViWikiFC                             n=2091  -0.0012 [-0.0132; +0.0106]  p=0.8464  McNemar 79/82 p=0.8748  p Holm=1.0000
+  ViFactCheck                          n=1447  +0.0226 [-0.0029; +0.0478]  p=0.0836  McNemar 189/158 p=0.1072  p Holm=0.6688
+Các cặp khác trên tập test ViHallu
+  Lookback gộp − đặc trưng bề mặt      n=700   +0.0889 [+0.0488; +0.1290]  p=0.0000  McNemar 136/77 p=0.0001
+  Chunk-aware − đặc trưng bề mặt       n=700   +0.1005 [+0.0633; +0.1368]  p=0.0000  McNemar 119/51 p=0.0000
+  PhoBERT − lookback gộp               n=700   +0.0036 [-0.0287; +0.0354]  p=0.8320
+  PhoBERT − chunk-aware                n=700   -0.0080 [-0.0383; +0.0221]  p=0.6070
+  XLM-R − lookback gộp                 n=700   +0.0311 [+0.0008; +0.0613]  p=0.0446
+  XLM-R − chunk-aware                  n=700   +0.0195 [-0.0102; +0.0497]  p=0.2018
+  Lookback gộp − Gemini (300 mẫu)      n=300   +0.0673 [-0.0015; +0.1343]  p=0.0540  McNemar 66/45 p=0.0572
+  Chunk-aware − Gemini (300 mẫu)       n=300   +0.0736 [+0.0103; +0.1377]  p=0.0234  McNemar 57/34 p=0.0206
+  Gemini tiêu chí đầy đủ − Gemini v1   n=300   +0.0888 [+0.0491; +0.1293]  p=0.0000  McNemar 32/7 p=0.0001
+  Gemini tiêu chí đầy đủ − bề mặt      n=300   +0.0665 [+0.0067; +0.1277]  p=0.0332  McNemar 52/34 p=0.0662
+  Gemini tiêu chí đầy đủ − lookback    n=300   +0.0215 [-0.0377; +0.0814]  p=0.4802  McNemar 45/41 p=0.7465
+  Gemini tiêu chí đầy đủ − chunk-aware n=300   +0.0152 [-0.0430; +0.0731]  p=0.6122  McNemar 41/39 p=0.9111
+  PhoBERT − Gemini tiêu chí đầy đủ     n=300   -0.0060 [-0.0590; +0.0460]  p=0.8182
+  XLM-R − Gemini tiêu chí đầy đủ       n=300   -0.0039 [-0.0568; +0.0477]  p=0.8888
+  Gemini v1 (11/2026) − Gemini v1 (08/2026) n=300   +0.0447 [+0.0098; +0.0814]  p=0.0086  McNemar 20/7 p=0.0192
+  Gemini tiêu chí đầy đủ − Gemini v1 (11/2026) n=300   +0.0441 [+0.0063; +0.0822]  p=0.0226  McNemar 23/11 p=0.0576
+đã ghi results\tai_lap\paired_tests.json

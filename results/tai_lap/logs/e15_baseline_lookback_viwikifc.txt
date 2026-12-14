@@ -1,0 +1,68 @@
+$ python scripts/run_chunk_aware.py --config configs/e15_baseline_lookback_viwikifc.yaml --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E15_BASELINE_LOOKBACK_VIWIKIFC — BỘ PHÁT HIỆN CHUNK-AWARE
+================================================================================
+  cấu hình              : configs\e15_baseline_lookback_viwikifc.yaml  (trích 3c1a9a052afa)
+  chia đoạn             : sentence
+  nhóm đặc trưng        : basic
+  khối                  : lookback_total
+  train / dev / test    : 16,738 / 2,090 / 2,091 mẫu
+  lưới lớp × đầu        : 27 × 28
+  số đoạn mỗi ngữ cảnh  : trung bình 4.7, trung vị 4, tối đa 20
+  ngữ cảnh chỉ 1 đoạn   : 1,023/16,738 (6.1 %)   ← chunk-aware thoái hóa thành gộp ở đó
+  đặc trưng nếu giữ hết : 756
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU CHÚ Ý — chấm trên tập DEV, không đụng tập test
+--------------------------------------------------------------------------------
+  Cách gộp                           số chiều   macro-F1 dev
+  all                                     756         0.7164  ← chọn
+  mean_over_heads                          27         0.5039
+  topk_heads k=8                            8         0.5642
+  topk_heads k=16                          16         0.5771
+  topk_heads k=32                          32         0.6192
+  topk_heads k=64                          64         0.6468
+  (13 giây)
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 2,091 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số             Giá trị     khoảng tin cậy 95 %
+  macro_f1            0.7066   [0.6872, 0.7255]
+  accuracy            0.7073   [0.6882, 0.7260]
+  f1_no               0.7351   [0.7087, 0.7589]
+  f1_intrinsic        0.6886   [0.6599, 0.7146]
+  f1_extrinsic        0.6962   [0.6672, 0.7243]
+  ece                 0.0503
+
+  nhị phân            0.7956   [0.7775, 0.8126]
+    bắt được          0.8388
+    báo đúng          0.8742
+
+  Mười đặc trưng bộ phân loại dựa vào nhiều nhất:
+    lookback_total_l17_h4              0.8723
+    lookback_total_l15_h5              0.7164
+    lookback_total_l16_h2              0.5200
+    lookback_total_l15_h17             0.4977
+    lookback_total_l18_h8              0.4937
+    lookback_total_l18_h0              0.4780
+    lookback_total_l18_h1              0.4507
+    lookback_total_l16_h24             0.4504
+    lookback_total_l18_h9              0.4181
+    lookback_total_l16_h7              0.4044
+
+  Trọng số chia theo khối đặc trưng:
+    lookback_total         100.0 %
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash 63d3f6b145f6
+
+--------------------------------------------------------------------------------
+SO VỚI LOOKBACK GỘP TRÊN CÙNG BỘ DỮ LIỆU — mốc thật của phần đóng góp
+--------------------------------------------------------------------------------
+  e15_baseline_lookback_viwikifc    : 0.7066
+  e15_baseline_lookback_viwikifc    : 0.7066   (+0.0000)
+
+  CHƯA VƯỢT. Chia theo đoạn chưa đóng góp được gì trên tập này. Đừng trình bày
+  như một cải tiến — kiểm cách chia đoạn và cách gộp đầu trước, rồi mới kết luận.

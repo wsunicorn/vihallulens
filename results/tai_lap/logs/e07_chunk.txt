@@ -1,0 +1,76 @@
+$ python scripts/run_chunk_aware.py --config configs/e07_chunk_aware_isedsc01.yaml --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E07_CHUNK_AWARE_ISEDSC01 — BỘ PHÁT HIỆN CHUNK-AWARE
+================================================================================
+  cấu hình              : configs\e07_chunk_aware_isedsc01.yaml  (trích 15ef31521fd6)
+  chia đoạn             : sentence
+  nhóm đặc trưng        : basic, chunk_aware, stability
+  khối                  : lookback_total, chunk_entropy, chunk_max_share, chunk_gini, top1_top2_gap, chunk_drift
+  train / dev / test    : 29,077 / 3,646 / 3,646 mẫu
+  lưới lớp × đầu        : 27 × 28
+  số đoạn mỗi ngữ cảnh  : trung bình 23.0, trung vị 20, tối đa 90
+  ngữ cảnh chỉ 1 đoạn   : 0/29,077 (0.0 %)   ← chunk-aware thoái hóa thành gộp ở đó
+  đặc trưng nếu giữ hết : 4,536
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU CHÚ Ý — chấm trên tập DEV, không đụng tập test
+--------------------------------------------------------------------------------
+  Cách gộp                           số chiều   macro-F1 dev
+  all                                   4,536         0.7584
+  mean_over_heads                         162         0.6344
+  topk_heads k=8                           48         0.6747
+  topk_heads k=16                          96         0.7064
+  topk_heads k=32                         192         0.7197
+  topk_heads k=64                         384         0.7313
+  mixed_all_basic_topk_rest k=8           796         0.7987
+  mixed_all_basic_topk_rest k=16          836         0.8026
+  mixed_all_basic_topk_rest k=32          916         0.8039  ← chọn
+  mixed_all_basic_topk_rest k=64        1,076         0.7951
+  (6824 giây)
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 3,646 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số             Giá trị     khoảng tin cậy 95 %
+  macro_f1            0.7919   [0.7791, 0.8054]
+  accuracy            0.7932   [0.7806, 0.8069]
+  f1_no               0.8111   [0.7938, 0.8281]
+  f1_intrinsic        0.7633   [0.7432, 0.7833]
+  f1_extrinsic        0.8011   [0.7842, 0.8190]
+  ece                 0.0334
+
+  nhị phân            0.8536   [0.8411, 0.8657]
+    bắt được          0.8989
+    báo đúng          0.8932
+
+  Mười đặc trưng bộ phân loại dựa vào nhiều nhất:
+    lookback_total_l17_h4              1.3078
+    chunk_max_share_l25_h16            0.8867
+    chunk_entropy_l22_h4               0.8601
+    chunk_max_share_l19_h20            0.7600
+    chunk_max_share_l3_h18             0.7258
+    chunk_max_share_l22_h4             0.6966
+    chunk_gini_l25_h14                 0.6866
+    chunk_max_share_l10_h17            0.6387
+    chunk_max_share_l7_h19             0.6131
+    chunk_entropy_l19_h15              0.5680
+
+  Trọng số chia theo khối đặc trưng:
+    lookback_total          72.8 %
+    chunk_max_share          8.7 %
+    chunk_entropy            7.2 %
+    chunk_gini               5.6 %
+    top1_top2_gap            4.4 %
+    chunk_drift              1.3 %
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash 3fb7e4971054
+
+--------------------------------------------------------------------------------
+SO VỚI LOOKBACK GỘP TRÊN CÙNG BỘ DỮ LIỆU — mốc thật của phần đóng góp
+--------------------------------------------------------------------------------
+  e07_baseline_lookback_isedsc01    : 0.7851
+  e07_chunk_aware_isedsc01          : 0.7919   (+0.0068)
+
+  Vượt. Muốn nói HƠN HẲN thì phải vượt cận trên khoảng tin cậy của e07_baseline_lookback_isedsc01, chứ không chỉ vượt điểm của nó.

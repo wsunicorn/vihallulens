@@ -1,0 +1,43 @@
+$ python scripts/run_localization.py --config configs/e06_localization_isedsc01.yaml --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E06 — ĐỊNH VỊ CHÚ Ý TRÊN NGỮ CẢNH DÀI
+================================================================================
+  cấu hình              : configs\e06_localization_isedsc01.yaml  (trích 15ef31521fd6)
+  bộ dữ liệu            : isedsc01/dev, 3,646 mẫu
+  chia đoạn             : sentence
+  lưới lớp × đầu        : 27 × 28
+  có bằng chứng định vị được : 2,376
+  nhãn không bằng chứng      : 1,269
+  bị cắt ngữ cảnh            : 6/3,646
+  không định vị được bằng chứng : 1  ← loại khỏi phần định vị
+
+--------------------------------------------------------------------------------
+ĐỊNH VỊ CHÚ Ý — 2,376 mẫu có bằng chứng, trung bình 22.6 đoạn mỗi ngữ cảnh
+--------------------------------------------------------------------------------
+  Chỉ số      đầu tốt nhất  sàn ngẫu nhiên   gấp sàn    trung bình mọi đầu
+  hit@1             0.8779          0.0614    14.29x                0.3320   (lớp 14, đầu 6)
+  hit@3             0.9562          0.1843     5.19x                0.5177   (lớp 16, đầu 7)
+  mrr               0.9200          0.1987     4.63x                0.4709   (lớp 16, đầu 7)
+
+  'đầu tốt nhất' chọn trên chính dữ liệu này nên lạc quan theo thiết kế — đọc là
+  'đầu mạnh nhất tìm được', không phải một con số trên tập giữ riêng.
+
+--------------------------------------------------------------------------------
+ĐỘ TẢN CỦA CHÚ Ý KHI KHÔNG CÓ BẰNG CHỨNG
+--------------------------------------------------------------------------------
+  entropy trung vị, nhãn không bằng chứng : 0.7975  (1,269 mẫu)
+  entropy trung vị, hai nhãn có bằng chứng: 0.7676  (2,376 mẫu)
+  P(tản hơn)                              : 0.7213
+  cỡ ảnh hưởng (rank-biserial)            : +0.4426  → lớn
+  Mann-Whitney U                          : z = 22.05, p = 1.04e-107
+
+  Với cỡ mẫu này p gần như chắc chắn rất nhỏ, nên **cỡ ảnh hưởng mới là con số**
+  phải đọc. p chỉ nói khác biệt không do ngẫu nhiên, không nói nó có đáng kể không.
+
+================================================================================
+  hit@1 vượt sàn ngẫu nhiên 14.29 lần — cơ chế có tín hiệu.
+================================================================================
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash 3b1f8b84d93f

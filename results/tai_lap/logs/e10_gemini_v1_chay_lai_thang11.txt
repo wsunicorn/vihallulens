@@ -1,0 +1,48 @@
+$ python scripts/run_judge_baseline.py --dry-run --cache-path results/judge_cache_v1_rerun.jsonl
+
+
+================================================================================
+T19 / E10 — BASELINE LLM GIÁM KHẢO
+================================================================================
+  mô hình               : gemini-3.1-flash-lite
+  bộ dữ liệu            : vihallu/test
+  cỡ mẫu                : 300 / 700 mẫu test
+  nhịp gọi              : 10 lượt/phút
+  cache                 : results\judge_cache_v1_rerun.jsonl (300 câu trả lời sẵn có)
+  chế độ                : DRY RUN, không gọi API
+        25/300  gọi mới 0  lỗi 0        50/300  gọi mới 0  lỗi 0        75/300  gọi mới 0  lỗi 0       100/300  gọi mới 0  lỗi 0       125/300  gọi mới 0  lỗi 0       150/300  gọi mới 0  lỗi 0       175/300  gọi mới 0  lỗi 0       200/300  gọi mới 0  lỗi 0       225/300  gọi mới 0  lỗi 0       250/300  gọi mới 0  lỗi 0       275/300  gọi mới 0  lỗi 0       300/300  gọi mới 0  lỗi 0
+
+--------------------------------------------------------------------------------
+KẾT QUẢ — trên 300 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số           Giá trị     khoảng tin cậy 95 %
+  macro_f1          0.7084   [0.6567, 0.7602]
+  accuracy          0.7100   [0.6600, 0.7633]
+  f1_no             0.7849   [0.7134, 0.8492]
+  f1_intrinsic      0.6420   [0.5535, 0.7242]
+  f1_extrinsic      0.6984   [0.6329, 0.7608]
+
+  Gọi API mới               : 0  (còn lại lấy từ cache)
+  Thời gian                 : 0.0 phút, 0 ms/mẫu kể cả chờ nhịp
+  Câu trả lời không đọc được: 0 (gán về 'intrinsic')
+  Độ tin cậy tự khai        : trung bình 0.947, ECE 0.2731, 11 câu khai dưới 1/3 đã nâng lên sàn
+  ECE trên KHÔNG so thẳng được với ECE của E01 và E09: đó là xác suất softmax,
+  còn đây là con số mô hình tự khai. Hai đại lượng khác nhau, để riêng.
+
+--------------------------------------------------------------------------------
+CHỈ CÒN HỎI CÓ ẢO GIÁC HAY KHÔNG — gộp nội tại và ngoại lai làm một
+--------------------------------------------------------------------------------
+  macro-F1 nhị phân : 0.8442  (so với 0.7084 khi phải gọi đúng tên loại)
+  bắt được          : 0.9894 số mẫu có ảo giác
+  báo đúng          : 0.8311 số lần báo động là thật
+
+  Neo so sánh trên ĐÚNG 300 mẫu này:
+                   ba lớp   nhị phân   bắt được
+  E01 bề mặt       0.6860     0.8144     0.8889
+  Gemini           0.7084     0.8442     0.9894
+  Các dòng khác của Bảng 1 đo trên cả 700 mẫu test nên không so thẳng được;
+  neo này để biết con số trên hơn hay kém baseline tầm thường trên cùng mẫu.
+
+  Không ghi vào runs.jsonl: lượt này lấy hết từ cache nên không đo được chi phí
+  thật. Bản ghi của lượt gọi API vẫn giữ nguyên, và bảng trên khớp với nó là
+  đúng thứ cần kiểm.

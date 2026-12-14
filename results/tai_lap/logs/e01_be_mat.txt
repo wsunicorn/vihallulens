@@ -1,0 +1,42 @@
+$ python scripts/run_baseline_surface.py --dataset vihallu --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+T17 / E01 — BASELINE TẦM THƯỜNG
+================================================================================
+  bộ dữ liệu            : vihallu
+  đặc trưng             : response_len, lexical_overlap
+  train                 : 5,600 mẫu
+  dev                   : 700 mẫu
+  test                  : 700 mẫu
+
+  Nhãn           Số mẫu   Độ dài TB   Trùng lặp TB
+  no              2,245        32.9          0.827
+  intrinsic       2,448        39.5          0.671
+  extrinsic       2,307        45.9          0.574
+
+  Mục 4 docs/EXPERIMENTS.md ghi 32,9 / 39,5 / 45,9 từ và 0,815 / 0,650 / 0,545.
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 700 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số           Giá trị  ± sai số chuẩn     khoảng tin cậy 95 %
+  macro_f1          0.6562          0.0177   [0.6200, 0.6891]
+  accuracy          0.6614          0.0178   [0.6257, 0.6957]
+  f1_no             0.7418          0.0226   [0.6930, 0.7830]
+  f1_intrinsic      0.5327          0.0293   [0.4736, 0.5852]
+  f1_extrinsic      0.6942          0.0239   [0.6462, 0.7394]
+  ece               0.0613
+
+  nhị phân          0.8018   chỉ hỏi có ảo giác hay không, gộp nội tại và ngoại lai
+    bắt được        0.8543   số mẫu có ảo giác bị phát hiện
+    báo đúng        0.8695   số lần báo động là thật
+
+  Tham số phải huấn luyện : 9
+  Thời gian suy luận      : 0.0009 ms/mẫu
+  Khoảng tin cậy lấy từ 2.000 lần lấy lại mẫu TẬP TEST. Đây mới là biến thiên
+  chi phối: đổi riêng hạt giống bộ phân loại không làm kết quả nhúc nhích, còn
+  lấy lại mẫu tập huấn luyện chỉ cho ±0,004.
+  Muốn nói một phương pháp khác hơn hẳn E01 thì phải vượt 0.689, không phải 0.656.
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash 6eaabe152a32

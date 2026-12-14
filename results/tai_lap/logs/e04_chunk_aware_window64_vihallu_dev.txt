@@ -1,0 +1,40 @@
+$ python scripts/run_chunk_aware.py --config configs/e04_chunk_window64_vihallu.yaml --dev-only --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+E04_CHUNK_AWARE_WINDOW64_VIHALLU — BỘ PHÁT HIỆN CHUNK-AWARE
+================================================================================
+  cấu hình              : configs\e04_chunk_window64_vihallu.yaml  (trích 3d1f6204fc98)
+  chia đoạn             : token_window, cửa sổ 64 bước 32
+  nhóm đặc trưng        : basic, chunk_aware, stability
+  khối                  : lookback_total, chunk_entropy, chunk_max_share, chunk_gini, top1_top2_gap, chunk_drift
+  train / dev           : 5,600 / 700 mẫu
+  chế độ                : --dev-only, KHÔNG chấm tập test
+  lưới lớp × đầu        : 27 × 28
+  số đoạn mỗi ngữ cảnh  : trung bình 7.1, trung vị 6, tối đa 33
+  ngữ cảnh chỉ 1 đoạn   : 0/5,600 (0.0 %)   ← chunk-aware thoái hóa thành gộp ở đó
+  đặc trưng nếu giữ hết : 4,536
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU CHÚ Ý — chấm trên tập DEV, không đụng tập test
+--------------------------------------------------------------------------------
+  Cách gộp                           số chiều   macro-F1 dev
+  all                                   4,536         0.6961
+  mean_over_heads                         162         0.7100
+  topk_heads k=8                           48         0.7261
+  topk_heads k=16                          96         0.7662  ← chọn
+  topk_heads k=32                         192         0.7639
+  topk_heads k=64                         384         0.7580
+  mixed_all_basic_topk_rest k=8           796         0.7578
+  mixed_all_basic_topk_rest k=16          836         0.7494
+  mixed_all_basic_topk_rest k=32          916         0.7548
+  mixed_all_basic_topk_rest k=64        1,076         0.7218
+  (39 giây)
+
+--------------------------------------------------------------------------------
+  chọn                  : topk_heads k=16, 96 chiều
+  macro-F1 trên DEV     : 0.7662
+  nhị phân trên DEV     : 0.8902
+  F1 từng lớp trên DEV  : no 0.8528   intrinsic 0.7158   extrinsic 0.7300
+  Đã ghi results\tai_lap\runs.jsonl — config_hash 0f46ea22de0b
+  Dừng ở đây theo --dev-only. Tập test để dành cho cấu hình thắng ở T24.

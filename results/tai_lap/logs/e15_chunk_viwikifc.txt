@@ -1,0 +1,95 @@
+$ python scripts/run_chunk_aware.py --config configs/e15_chunk_viwikifc.yaml --results-path results\tai_lap\runs.jsonl
+
+d:\StudyDocument\KLTN\vihallulens\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 2000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=2000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+d:\StudyDocument\KLTN\vihallulens\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 2000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=2000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+
+================================================================================
+E15_CHUNK_VIWIKIFC — BỘ PHÁT HIỆN CHUNK-AWARE
+================================================================================
+  cấu hình              : configs\e15_chunk_viwikifc.yaml  (trích 3c1a9a052afa)
+  chia đoạn             : sentence
+  nhóm đặc trưng        : basic, chunk_aware, stability
+  khối                  : lookback_total, chunk_entropy, chunk_max_share, chunk_gini, top1_top2_gap, chunk_drift
+  train / dev / test    : 16,738 / 2,090 / 2,091 mẫu
+  lưới lớp × đầu        : 27 × 28
+  số đoạn mỗi ngữ cảnh  : trung bình 4.7, trung vị 4, tối đa 20
+  ngữ cảnh chỉ 1 đoạn   : 1,023/16,738 (6.1 %)   ← chunk-aware thoái hóa thành gộp ở đó
+  đặc trưng nếu giữ hết : 4,536
+
+--------------------------------------------------------------------------------
+CHỌN CÁCH GỘP ĐẦU CHÚ Ý — chấm trên tập DEV, không đụng tập test
+--------------------------------------------------------------------------------
+  Cách gộp                           số chiều   macro-F1 dev
+  all                                   4,536         0.6438
+  mean_over_heads                         162         0.5376
+  topk_heads k=8                           48         0.4802
+  topk_heads k=16                          96         0.5586
+  topk_heads k=32                         192         0.5886
+  topk_heads k=64                         384         0.6235
+  mixed_all_basic_topk_rest k=8           796         0.7116
+  mixed_all_basic_topk_rest k=16          836         0.7098
+  mixed_all_basic_topk_rest k=32          916         0.7137  ← chọn
+  mixed_all_basic_topk_rest k=64        1,076         0.7044
+  (441 giây)
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 2,091 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số             Giá trị     khoảng tin cậy 95 %
+  macro_f1            0.7054   [0.6857, 0.7248]
+  accuracy            0.7059   [0.6868, 0.7255]
+  f1_no               0.7234   [0.6971, 0.7483]
+  f1_intrinsic        0.7001   [0.6716, 0.7273]
+  f1_extrinsic        0.6925   [0.6636, 0.7191]
+  ece                 0.0617
+
+  nhị phân            0.7869   [0.7686, 0.8042]
+    bắt được          0.8344
+    báo đúng          0.8670
+
+  Mười đặc trưng bộ phân loại dựa vào nhiều nhất:
+    chunk_entropy_l19_h18              1.0804
+    lookback_total_l17_h4              0.9492
+    chunk_entropy_l4_h2                0.9011
+    chunk_entropy_l10_h4               0.8903
+    chunk_max_share_l11_h0             0.8279
+    chunk_max_share_l17_h1             0.8116
+    chunk_entropy_l15_h14              0.8008
+    top1_top2_gap_l6_h22               0.7558
+    lookback_total_l15_h5              0.7267
+    chunk_max_share_l19_h18            0.7229
+
+  Trọng số chia theo khối đặc trưng:
+    lookback_total          65.3 %
+    chunk_entropy           10.4 %
+    chunk_max_share          9.4 %
+    chunk_gini               6.9 %
+    top1_top2_gap            6.2 %
+    chunk_drift              1.8 %
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash 8e75f416b490
+
+--------------------------------------------------------------------------------
+SO VỚI LOOKBACK GỘP TRÊN CÙNG BỘ DỮ LIỆU — mốc thật của phần đóng góp
+--------------------------------------------------------------------------------
+  e15_baseline_lookback_viwikifc    : 0.7066
+  e15_chunk_viwikifc                : 0.7054   (-0.0012)
+
+  CHƯA VƯỢT. Chia theo đoạn chưa đóng góp được gì trên tập này. Đừng trình bày
+  như một cải tiến — kiểm cách chia đoạn và cách gộp đầu trước, rồi mới kết luận.

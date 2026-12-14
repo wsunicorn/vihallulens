@@ -1,0 +1,56 @@
+$ python scripts/run_lookback_baseline.py --config configs/e02_lookback_vihallu.yaml --results-path results\tai_lap\runs.jsonl
+
+
+================================================================================
+T20 / E02 — TÁI LẬP LOOKBACK LENS GỐC
+================================================================================
+  cấu hình              : configs\e02_lookback_vihallu.yaml  (hash 8c49fc0417f1)
+  mẫu số                : lookback_total  ← đúng công thức bài gốc
+  train / test          : 5,600 / 700 mẫu
+  đặc trưng             : 756 = 27 lớp × 28 đầu
+  bị cắt ngữ cảnh       : 0/6,300 (0.0 %)
+  có lớp tràn số        : 0/6,300
+
+--------------------------------------------------------------------------------
+KIỂM TRA ĐẶC TRƯNG TRƯỚC KHI TIN CON SỐ
+--------------------------------------------------------------------------------
+  hữu hạn               : 100.0000 %
+  nằm trong [0, 1]      : 100.0000 %   ← tỷ lệ nên nằm trong khoảng này theo định nghĩa
+  trung bình / lệch chuẩn: 0.3567 / 0.2651
+  đặc trưng không đổi   : 0/756   ← nhiều thì có lớp hoặc đầu bị chết
+
+--------------------------------------------------------------------------------
+KẾT QUẢ TRÊN TẬP TEST — 700 mẫu
+--------------------------------------------------------------------------------
+  Chỉ số             Giá trị     khoảng tin cậy 95 %
+  macro_f1            0.7451   [0.7111, 0.7762]
+  accuracy            0.7457   [0.7129, 0.7771]
+  f1_no               0.7925   [0.7527, 0.8292]
+  f1_intrinsic        0.7308   [0.6840, 0.7746]
+  f1_extrinsic        0.7121   [0.6633, 0.7574]
+  ece                 0.1090
+
+  nhị phân            0.8426   [0.8137, 0.8699]
+    bắt được          0.8957
+    báo đúng          0.8898
+
+  Mười đầu chú ý bộ phân loại dựa vào nhiều nhất:
+    lookback_total_l5_h7               0.9646
+    lookback_total_l17_h4              0.9012
+    lookback_total_l24_h3              0.7273
+    lookback_total_l20_h13             0.7183
+    lookback_total_l2_h18              0.6483
+    lookback_total_l2_h13              0.6033
+    lookback_total_l9_h25              0.6007
+    lookback_total_l0_h13              0.5713
+    lookback_total_l2_h9               0.5495
+    lookback_total_l1_h0               0.5408
+  Bài gốc thấy tín hiệu dồn vào một số ít đầu. Trọng số trải đều khắp 756 đặc
+  trưng là dấu hiệu đã tái lập nhiễu chứ không phải tín hiệu.
+
+  Đã ghi results\tai_lap\runs.jsonl — config_hash 1fb3587b7fe5
+
+--------------------------------------------------------------------------------
+TIÊU CHÍ HOÀN THÀNH CỦA T20
+--------------------------------------------------------------------------------
+  ĐẠT: 0.7451 > 0.6562 của baseline tầm thường E01.

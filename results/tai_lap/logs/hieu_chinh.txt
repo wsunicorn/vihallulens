@@ -1,0 +1,121 @@
+$ python scripts/run_calibration.py --out results\tai_lap/calibration.json
+
+
+ViHallu, Qwen2.5-7B — 5,600 huấn luyện, 700 test
+  lookback_small     579 tham số  macro-F1 dev 0.7795 test 0.7887  ECE 0.0381 → 0.0532 (T=1.22)  NLL 0.596 → 0.587
+  lookback_full    2,271 tham số  macro-F1 dev 0.7607 test 0.7451  ECE 0.1090 → 0.0429 (T=1.97)  NLL 0.778 → 0.642
+  chunk_small        579 tham số  macro-F1 dev 0.7768 test 0.7567  ECE 0.0441 → 0.0586 (T=1.06)  NLL 0.611 → 0.610
+  chunk_full       2,271 tham số  macro-F1 dev 0.7236 test 0.7508  ECE 0.0769 → 0.0505 (T=1.83)  NLL 0.676 → 0.627
+    cùng cỡ nhỏ: chunk − lookback              +0.0060 [-0.0296; +0.0323]   sau T: +0.0054 [-0.0293; +0.0357]   F1 -0.0320 [-0.0629; -0.0012]
+    cùng cỡ đủ: chunk − lookback               -0.0321 [-0.0667; -0.0025]   sau T: +0.0076 [-0.0352; +0.0350]   F1 +0.0057 [-0.0293; +0.0404]
+    lookback: nhỏ − đủ                         -0.0709 [-0.0984; -0.0331]   sau T: +0.0103 [-0.0281; +0.0378]   F1 +0.0436 [+0.0168; +0.0701]
+    chunk: nhỏ − đủ                            -0.0328 [-0.0668; +0.0067]   sau T: +0.0081 [-0.0253; +0.0421]   F1 +0.0060 [-0.0259; +0.0378]
+    như đã công bố: chunk nhỏ − lookback đủ    -0.0649 [-0.1024; -0.0283]   sau T: +0.0157 [-0.0264; +0.0441]   F1 +0.0116 [-0.0233; +0.0453]
+    (37 giây)
+
+ViHallu, Qwen2.5-3B — 5,600 huấn luyện, 700 test
+  lookback_small     579 tham số  macro-F1 dev 0.7520 test 0.7246  ECE 0.0519 → 0.0414 (T=1.28)  NLL 0.679 → 0.663
+  lookback_full    1,731 tham số  macro-F1 dev 0.7409 test 0.7201  ECE 0.0856 → 0.0273 (T=1.55)  NLL 0.746 → 0.682
+  chunk_small        579 tham số  macro-F1 dev 0.7226 test 0.7176  ECE 0.0414 → 0.0463 (T=1.04)  NLL 0.724 → 0.722
+  chunk_full       1,731 tham số  macro-F1 dev 0.7402 test 0.7074  ECE 0.0783 → 0.0516 (T=1.44)  NLL 0.795 → 0.739
+    cùng cỡ nhỏ: chunk − lookback              -0.0105 [-0.0392; +0.0268]   sau T: +0.0049 [-0.0271; +0.0418]   F1 -0.0070 [-0.0395; +0.0260]
+    cùng cỡ đủ: chunk − lookback               -0.0072 [-0.0365; +0.0295]   sau T: +0.0243 [-0.0199; +0.0454]   F1 -0.0127 [-0.0479; +0.0229]
+    lookback: nhỏ − đủ                         -0.0337 [-0.0524; +0.0006]   sau T: +0.0141 [-0.0249; +0.0323]   F1 +0.0045 [-0.0213; +0.0296]
+    chunk: nhỏ − đủ                            -0.0369 [-0.0643; +0.0062]   sau T: -0.0053 [-0.0371; +0.0341]   F1 +0.0102 [-0.0231; +0.0431]
+    như đã công bố: chunk nhỏ − lookback đủ    -0.0442 [-0.0710; +0.0024]   sau T: +0.0190 [-0.0227; +0.0431]   F1 -0.0025 [-0.0391; +0.0345]
+    (38 giây)
+
+ViHallu, Qwen2.5-1.5B — 5,600 huấn luyện, 700 test
+  lookback_small     579 tham số  macro-F1 dev 0.7455 test 0.7226  ECE 0.0383 → 0.0306 (T=1.17)  NLL 0.690 → 0.682
+  lookback_full    1,011 tham số  macro-F1 dev 0.7364 test 0.7232  ECE 0.0498 → 0.0454 (T=1.24)  NLL 0.687 → 0.677
+  chunk_small        579 tham số  macro-F1 dev 0.6724 test 0.7021  ECE 0.0591 → 0.0501 (T=1.16)  NLL 0.743 → 0.740
+  chunk_full       1,011 tham số  macro-F1 dev 0.6843 test 0.7185  ECE 0.0507 → 0.0570 (T=1.34)  NLL 0.731 → 0.721
+    cùng cỡ nhỏ: chunk − lookback              +0.0208 [-0.0240; +0.0479]   sau T: +0.0194 [-0.0180; +0.0508]   F1 -0.0205 [-0.0551; +0.0139]
+    cùng cỡ đủ: chunk − lookback               +0.0009 [-0.0309; +0.0325]   sau T: +0.0117 [-0.0311; +0.0436]   F1 -0.0047 [-0.0388; +0.0294]
+    lookback: nhỏ − đủ                         -0.0115 [-0.0324; +0.0214]   sau T: -0.0147 [-0.0389; +0.0117]   F1 -0.0006 [-0.0202; +0.0187]
+    chunk: nhỏ − đủ                            +0.0084 [-0.0291; +0.0415]   sau T: -0.0070 [-0.0333; +0.0318]   F1 -0.0164 [-0.0436; +0.0103]
+    như đã công bố: chunk nhỏ − lookback đủ    +0.0093 [-0.0309; +0.0451]   sau T: +0.0047 [-0.0313; +0.0411]   F1 -0.0211 [-0.0546; +0.0129]
+    (29 giây)
+    bỏ 38 mẫu train có đặc trưng không hữu hạn
+    bỏ 8 mẫu dev có đặc trưng không hữu hạn
+    bỏ 3 mẫu test có đặc trưng không hữu hạn
+
+ViHallu, Sailor2-8B — 5,562 huấn luyện, 697 test
+  lookback_small     579 tham số  macro-F1 dev 0.7784 test 0.7554  ECE 0.0519 → 0.0374 (T=1.18)  NLL 0.640 → 0.626
+  lookback_full    2,523 tham số  macro-F1 dev 0.7301 test 0.7309  ECE 0.1250 → 0.0327 (T=1.96)  NLL 0.825 → 0.665
+  chunk_small        579 tham số  macro-F1 dev 0.7362 test 0.7110  ECE 0.0474 → 0.0386 (T=1.17)  NLL 0.706 → 0.697
+  chunk_full       2,523 tham số  macro-F1 dev 0.7459 test 0.7290  ECE 0.1126 → 0.0541 (T=1.91)  NLL 0.837 → 0.696
+    cùng cỡ nhỏ: chunk − lookback              -0.0045 [-0.0293; +0.0288]   sau T: +0.0012 [-0.0314; +0.0317]   F1 -0.0443 [-0.0757; -0.0123]
+    cùng cỡ đủ: chunk − lookback               -0.0124 [-0.0421; +0.0219]   sau T: +0.0214 [-0.0153; +0.0483]   F1 -0.0019 [-0.0352; +0.0312]
+    lookback: nhỏ − đủ                         -0.0731 [-0.0947; -0.0364]   sau T: +0.0047 [-0.0275; +0.0342]   F1 +0.0244 [-0.0031; +0.0517]
+    chunk: nhỏ − đủ                            -0.0653 [-0.0910; -0.0239]   sau T: -0.0155 [-0.0470; +0.0213]   F1 -0.0180 [-0.0502; +0.0138]
+    như đã công bố: chunk nhỏ − lookback đủ    -0.0776 [-0.1002; -0.0340]   sau T: +0.0059 [-0.0290; +0.0346]   F1 -0.0199 [-0.0541; +0.0151]
+    (44 giây)
+d:\StudyDocument\KLTN\vihallulens\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 2000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=2000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+d:\StudyDocument\KLTN\vihallulens\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 2000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=2000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+
+ViWikiFC — 16,738 huấn luyện, 2,091 test
+  lookback_small     579 tham số  macro-F1 dev 0.6885 test 0.6913  ECE 0.0239 → 0.0131 (T=1.18)  NLL 0.717 → 0.713
+  lookback_full    2,271 tham số  macro-F1 dev 0.7164 test 0.7066  ECE 0.0503 → 0.0178 (T=1.30)  NLL 0.706 → 0.690
+  chunk_small        579 tham số  macro-F1 dev 0.5886 test 0.5942  ECE 0.0306 → 0.0209 (T=1.17)  NLL 0.865 → 0.863
+  chunk_full       2,271 tham số  macro-F1 dev 0.6515 test 0.6523  ECE 0.0634 → 0.0132 (T=1.34)  NLL 0.811 → 0.788
+    cùng cỡ nhỏ: chunk − lookback              +0.0067 [-0.0146; +0.0239]   sau T: +0.0078 [-0.0149; +0.0261]   F1 -0.0971 [-0.1211; -0.0738]
+    cùng cỡ đủ: chunk − lookback               +0.0131 [-0.0095; +0.0312]   sau T: -0.0046 [-0.0178; +0.0173]   F1 -0.0543 [-0.0760; -0.0330]
+    lookback: nhỏ − đủ                         -0.0264 [-0.0381; -0.0068]   sau T: -0.0047 [-0.0203; +0.0171]   F1 -0.0153 [-0.0313; +0.0006]
+    chunk: nhỏ − đủ                            -0.0328 [-0.0480; -0.0079]   sau T: +0.0077 [-0.0150; +0.0253]   F1 -0.0581 [-0.0794; -0.0375]
+    như đã công bố: chunk nhỏ − lookback đủ    -0.0198 [-0.0381; +0.0036]   sau T: +0.0031 [-0.0158; +0.0244]   F1 -0.1124 [-0.1363; -0.0891]
+    (335 giây)
+
+ViFactCheck — 5,062 huấn luyện, 1,447 test
+  lookback_small     579 tham số  macro-F1 dev 0.6882 test 0.7333  ECE 0.0507 → 0.0618 (T=1.74)  NLL 0.659 → 0.647
+  lookback_full    2,271 tham số  macro-F1 dev 0.6809 test 0.7163  ECE 0.1510 → 0.0383 (T=2.91)  NLL 0.866 → 0.648
+  chunk_small        579 tham số  macro-F1 dev 0.6786 test 0.7207  ECE 0.0220 → 0.0432 (T=1.36)  NLL 0.673 → 0.671
+  chunk_full       2,271 tham số  macro-F1 dev 0.6739 test 0.6962  ECE 0.1461 → 0.0342 (T=2.61)  NLL 0.911 → 0.707
+    cùng cỡ nhỏ: chunk − lookback              -0.0286 [-0.0441; -0.0037]   sau T: -0.0186 [-0.0404; +0.0052]   F1 -0.0126 [-0.0365; +0.0117]
+    cùng cỡ đủ: chunk − lookback               -0.0049 [-0.0237; +0.0224]   sau T: -0.0041 [-0.0264; +0.0193]   F1 -0.0201 [-0.0452; +0.0051]
+    lookback: nhỏ − đủ                         -0.1003 [-0.1160; -0.0741]   sau T: +0.0235 [-0.0020; +0.0393]   F1 +0.0170 [-0.0046; +0.0389]
+    chunk: nhỏ − đủ                            -0.1240 [-0.1388; -0.0955]   sau T: +0.0090 [-0.0179; +0.0275]   F1 +0.0244 [+0.0011; +0.0481]
+    như đã công bố: chunk nhỏ − lookback đủ    -0.1289 [-0.1415; -0.0967]   sau T: +0.0049 [-0.0213; +0.0224]   F1 +0.0044 [-0.0208; +0.0299]
+    (28 giây)
+
+ISE-DSC01, 5.600 mẫu — 5,600 huấn luyện, 3,646 test
+  lookback_small     579 tham số  macro-F1 dev 0.7500 test 0.7255  ECE 0.0663 → 0.0163 (T=1.43)  NLL 0.683 → 0.648
+  lookback_full    2,271 tham số  macro-F1 dev 0.7519 test 0.7337  ECE 0.1463 → 0.0207 (T=2.54)  NLL 0.881 → 0.632
+  chunk_small        579 tham số  macro-F1 dev 0.7074 test 0.6867  ECE 0.0583 → 0.0136 (T=1.32)  NLL 0.758 → 0.736
+  chunk_full       2,271 tham số  macro-F1 dev 0.6999 test 0.7059  ECE 0.1549 → 0.0153 (T=2.49)  NLL 0.952 → 0.702
+    cùng cỡ nhỏ: chunk − lookback              -0.0081 [-0.0221; +0.0085]   sau T: -0.0026 [-0.0165; +0.0137]   F1 -0.0389 [-0.0548; -0.0228]
+    cùng cỡ đủ: chunk − lookback               +0.0086 [-0.0074; +0.0240]   sau T: -0.0055 [-0.0198; +0.0097]   F1 -0.0278 [-0.0441; -0.0116]
+    lookback: nhỏ − đủ                         -0.0799 [-0.0910; -0.0655]   sau T: -0.0044 [-0.0177; +0.0117]   F1 -0.0082 [-0.0211; +0.0048]
+    chunk: nhỏ − đủ                            -0.0966 [-0.1085; -0.0792]   sau T: -0.0016 [-0.0144; +0.0151]   F1 -0.0193 [-0.0345; -0.0039]
+    như đã công bố: chunk nhỏ − lookback đủ    -0.0880 [-0.1015; -0.0698]   sau T: -0.0071 [-0.0194; +0.0099]   F1 -0.0471 [-0.0638; -0.0306]
+    (51 giây)
+
+ISE-DSC01, 29.077 mẫu — 29,077 huấn luyện, 3,646 test
+  lookback_small     579 tham số  macro-F1 dev 0.7843 test 0.7635  ECE 0.0173 → 0.0159 (T=1.06)  NLL 0.572 → 0.571
+  lookback_full    2,271 tham số  macro-F1 dev 0.7971 test 0.7851  ECE 0.0258 → 0.0120 (T=1.17)  NLL 0.530 → 0.524
+  chunk_small        579 tham số  macro-F1 dev 0.7197 test 0.6982  ECE 0.0166 → 0.0143 (T=1.05)  NLL 0.724 → 0.723
+  chunk_full       2,271 tham số  macro-F1 dev 0.7536 test 0.7406  ECE 0.0346 → 0.0113 (T=1.25)  NLL 0.613 → 0.607
+    cùng cỡ nhỏ: chunk − lookback              -0.0007 [-0.0137; +0.0148]   sau T: -0.0016 [-0.0144; +0.0145]   F1 -0.0653 [-0.0805; -0.0501]
+    cùng cỡ đủ: chunk − lookback               +0.0088 [-0.0048; +0.0201]   sau T: -0.0007 [-0.0116; +0.0139]   F1 -0.0445 [-0.0584; -0.0305]
+    lookback: nhỏ − đủ                         -0.0085 [-0.0167; +0.0036]   sau T: +0.0039 [-0.0104; +0.0163]   F1 -0.0216 [-0.0321; -0.0108]
+    chunk: nhỏ − đủ                            -0.0180 [-0.0291; +0.0012]   sau T: +0.0030 [-0.0118; +0.0150]   F1 -0.0423 [-0.0557; -0.0285]
+    như đã công bố: chunk nhỏ − lookback đủ    -0.0092 [-0.0211; +0.0082]   sau T: +0.0023 [-0.0107; +0.0170]   F1 -0.0869 [-0.1019; -0.0712]
+    (617 giây)
+
+đã ghi results\tai_lap\calibration.json

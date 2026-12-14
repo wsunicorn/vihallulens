@@ -5,6 +5,22 @@ cho biết mỗi tệp trả lời câu hỏi nào, mỗi trường nghĩa là g
 Diễn giải đầy đủ của từng thí nghiệm ở [docs/EXPERIMENTS.md](../docs/EXPERIMENTS.md); bảng nào của
 quyển lấy số từ tệp nào nằm ở Phụ lục D.
 
+## Kiểm chứng số liệu
+
+Các số trong quyển được lưu sẵn ở thư mục này, nên muốn kiểm một con số thì không cần chạy lại gì: tra
+bảng ở mục dưới để biết số nằm ở tệp nào, khóa nào. Phần cần GPU chỉ chạy một lần trên Kaggle; đầu ra của
+nó (đặc trưng chú ý, khoảng 7 GB) vẫn nằm trong phần Output của từng notebook trên Kaggle, và được ghi mã băm ở [`dac_trung_kaggle/MANIFEST.md`](dac_trung_kaggle/MANIFEST.md),
+kèm notebook đã sinh ra từng tệp. Từ các tệp đó, mọi bước còn lại chạy lại được trên CPU bất kỳ lúc nào:
+
+```
+python scripts/features_manifest.py verify  # đặc trưng trên máy có đúng là đầu ra Kaggle đã dùng không
+python scripts/reproduce_results.py         # chạy lại toàn bộ phần chấm điểm, rồi đối chiếu
+```
+
+Lượt chạy lại không ghi đè tệp nào ở đây; nó ghi vào [`tai_lap/`](tai_lap/) và lập bảng đối chiếu
+[`tai_lap/DOI_CHIEU.md`](tai_lap/DOI_CHIEU.md): từng bản ghi, số lưu sẵn, số chạy lại, có trùng không. Nhật ký
+đầy đủ của từng bước nằm ở `tai_lap/logs/`.
+
 ## Muốn biết điều gì thì mở tệp nào
 
 | Câu hỏi | Xem hình, bảng trong quyển | Tệp số liệu |
@@ -124,3 +140,5 @@ bằng `python docs/media/src/result_charts.py`. Script dừng nếu số tính 
 | `nei_mapping_audit*.csv`, `nei_mapping_audit_HUONGDAN.md` | Gán nhãn thủ công nhãn NEI và bản hướng dẫn |
 | `t30b/`, `t30c/` | Đối chiếu kiểu số của Sailor2-8B và Qwen2.5-7B |
 | `t40/` | Kiểm thử thư viện, dịch vụ REST và hệ RAG minh họa trên Kaggle |
+| `dac_trung_kaggle/` | Danh mục và mã băm SHA-256 của đặc trưng chú ý trích trên Kaggle |
+| `tai_lap/` | Lượt chạy lại phần chấm điểm trên CPU và bảng đối chiếu với số đã lưu |
