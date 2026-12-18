@@ -9,7 +9,7 @@ import * as T from "three";
 import { SETS } from "./dai.js";
 
 const W = 1920, H = 1080, q = new URLSearchParams(location.search);
-const k = Number(q.get("k") || 1), set = SETS[q.get("set") || "bia"];
+const k = Number(q.get("k") || 1), set = SETS[q.get("set") || "bia2"];
 const R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 R.setPixelRatio(1);
 R.setSize(Math.round(W * k), Math.round(H * k));

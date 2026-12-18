@@ -235,7 +235,7 @@ os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN")
 | `docs/REFERENCES.md` | Bài báo nền, công thức gốc Lookback Lens và các phương pháp so sánh |
 | `docs/report/` | Bản thảo quyển khóa luận theo chương; cách dựng ra Word và PDF ở `docs/report/README.md` |
 | `docs/media/`, `docs/tools/` | Hình của quyển (mã vẽ ở `docs/media/src/`) và công cụ ghép, đánh số, dựng Word |
-| `docs/slides/` | Nguồn dựng bộ slide bảo vệ (`nguon/`) và cách dùng (`HUONG_DAN.md`); bản HTML, PDF chỉ giữ trên máy như quyển báo cáo |
+| `docs/slides/`, `docs/poster/` | Nguồn dựng bộ slide bảo vệ và poster A0 (`nguon/`), cách dùng ở `docs/slides/HUONG_DAN.md`; bản PPTX, PDF chỉ giữ trên máy như quyển báo cáo |
 | `docs/LICH_SU_PR.md` | 135 pull request của repo gốc (19/08–22/10/2026), ngày thật và link tới commit gộp; số PR trong `TASKS.md` là số ở file này |
 
 ## Dữ liệu

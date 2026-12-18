@@ -1,14 +1,5 @@
 // Ribbon sets of the deck background: control points [x px, y px, width px, twist in turns], then options.
 export const SETS = {
-  // cover and closing page: ribbons sweep around the 3D picture on the right
-  bia: {
-    ribbons: [
-      [[[2060, 150, 230, 0.05], [1690, 70, 250, 0.2], [1290, 230, 225, 0.4], [1150, 520, 240, 0.56], [1430, 770, 255, 0.72],
-        [1880, 840, 235, 0.9], [2100, 720, 200, 1.02]], { hue: 0.1, bend: 0.22, wave: 0.05 }],
-      [[[960, -70, 105, 0.3], [1160, 150, 115, 0.44], [1540, 290, 110, 0.6], [1990, 370, 120, 0.8]], { hue: 0.5, bend: 0.12, gain: 0.75 }],
-      [[[-110, 905, 165, 0.1], [300, 1005, 185, 0.3], [760, 965, 175, 0.5], [1160, 1130, 165, 0.7]], { hue: 0.72, bend: 0.2, gain: 0.9 }],
-    ],
-  },
   // abstract cover: ribbons stay at the edges, the middle right is left calm for the 3D object
   bia2: {
     glow: 0.8,
