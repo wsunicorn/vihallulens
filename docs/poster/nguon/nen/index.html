@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Glass ribbons behind the poster, drawn in millimetres of the A0 page; driven by dung_nen.py. -->
+<style>body{margin:0;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from "three";
+
+const W = 841, H = 1189, q = new URLSearchParams(location.search);
+const k = Number(q.get("k") || 1.5), tile = Number(q.get("t") || 0), n = Number(q.get("n") || 1);
+const R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const pw = Math.round(W * k), ph = Math.round(H * k), th = Math.ceil(ph / n);
+R.setPixelRatio(1);
+R.setSize(pw, th);
+R.outputColorSpace = T.LinearSRGBColorSpace; // the shaders write display colours
+document.body.append(R.domElement);
+const cam = new T.OrthographicCamera(0, W, 0, -H, -2000, 2000);
+cam.setViewOffset(pw, ph, 0, tile * th, pw, th);
+const S = new T.Scene();
+
+// ---------------------------------------------------------------- pale sky behind the glass
+const sky = `
+vec3 sky(vec2 p){
+  vec2 q=p/vec2(841.,1189.);
+  vec3 c=mix(vec3(.925,.957,.988),vec3(.835,.902,.972),smoothstep(0.,.30,q.y));
+  c=mix(c,vec3(.893,.878,.975),smoothstep(.28,.58,q.y));
+  c=mix(c,vec3(.842,.938,.945),smoothstep(.58,.84,q.y));
+  c=mix(c,vec3(.965,.935,.945),smoothstep(.84,1.02,q.y));
+  float a=exp(-pow(distance(p,vec2(800.,150.))/300.,2.)), b=exp(-pow(distance(p,vec2(40.,620.))/330.,2.)),
+        d=exp(-pow(distance(p,vec2(820.,800.))/300.,2.)), e=exp(-pow(distance(p,vec2(60.,60.))/260.,2.));
+  c=mix(c,vec3(.80,.865,1.),a*.75); c=mix(c,vec3(.78,.93,.965),b*.7);
+  c=mix(c,vec3(.885,.83,.985),d*.65); c=mix(c,vec3(.985,.985,1.),e*.7);
+  return c;
+}`;
+const bg = new T.Mesh(new T.PlaneGeometry(W, H), new T.ShaderMaterial({
+  depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 p;void main(){vec4 w=modelMatrix*vec4(position,1.);p=vec2(w.x,-w.y);gl_Position=projectionMatrix*viewMatrix*w;}",
+  fragmentShader: `varying vec2 p;${sky}void main(){gl_FragColor=vec4(sky(p),1.);}`,
+}));
+bg.position.set(W / 2, -H / 2, -1500); bg.renderOrder = -1; S.add(bg);
+
+// ---------------------------------------------------------------- glass ribbon
+const glass = (o) => new T.ShaderMaterial({
+  side: T.DoubleSide, transparent: true, depthWrite: false, depthTest: false,
+  blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
+  uniforms: { hue: { value: o.hue || 0 }, gain: { value: o.gain || 1 }, rib: { value: o.rib || 0 } },
+  vertexShader: `varying vec3 N;varying vec2 p;varying vec2 s;
+    void main(){s=uv;N=normalize(normalMatrix*normal);p=vec2(position.x,-position.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader: `varying vec3 N;varying vec2 p;varying vec2 s;uniform float hue,gain,rib;${sky}
+    vec3 film(float t){return .5+.5*cos(6.28318*(t+vec3(.02,.34,.62)));}
+    float bar(float x,float c,float w){return exp(-pow((x-c)/w,2.));}
+    void main(){
+      vec3 n=normalize(N); if(n.z<0.)n=-n;
+      float f=1.-n.z, fr=pow(f,2.2);
+      vec2 r=n.xy;                                             // where the mirror direction points
+      float l=dot(r,normalize(vec2(-.45,.9))), m=dot(r,normalize(vec2(.9,.4)));
+      float hi=bar(l,.62,.07)+.75*bar(l,.28,.035)+.55*bar(l,-.45,.05)+.5*bar(m,.72,.05)+.35*bar(m,-.2,.03);
+      float dk=bar(l,.45,.07)*.8+bar(l,-.68,.10)+.6*bar(m,.5,.07);
+      vec3 ir=film(hue+1.15*f+.42*l+.25*m+.22*s.y);
+      vec3 tint=mix(vec3(.62,.80,1.),ir,.62);
+      vec3 back=sky(p+r*170.);                                  // bent view of the sky
+      vec3 c=mix(back,back*mix(vec3(1.),tint,.55),.35+.65*fr);
+      c=mix(c,vec3(.17,.33,.66),clamp(dk*.36*(.35+fr),0.,.6));
+      c+=ir*.16*fr;
+      c=mix(c,vec3(1.),clamp(hi,0.,1.)*.92);
+      float e=min(s.y,1.-s.y);                                  // bright rolled edge
+      float ed=smoothstep(.014,.004,e), ed2=smoothstep(.045,.016,e)*(1.-ed);
+      c=mix(c,vec3(.36,.52,.88),ed2*.38); c=mix(c,vec3(1.),ed*.9);
+      float li=rib>0.?pow(.5+.5*cos(6.28318*s.y*rib),18.):0.;
+      c=mix(c,vec3(1.),li*.35);
+      float a=clamp(.30+.62*fr+.65*hi+.5*dk*fr+ed*.8+ed2*.3+li*.15,0.,.97)*gain;
+      a*=smoothstep(0.,.04,s.x)*smoothstep(1.,.96,s.x);
+      gl_FragColor=vec4(clamp(c,0.,1.)*a,a);
+    }`,
+});
+
+/** pts: [x, y, z, width, twist in turns]; a band swept along the curve. */
+function ribbon(pts, o = {}) {
+  const c = (i) => new T.CatmullRomCurve3(pts.map((p) => i(p)), false, "centripetal");
+  const path = c((p) => new T.Vector3(p[0], -p[1], p[2]));
+  const prof = new T.CatmullRomCurve3(pts.map((p, i) => new T.Vector3(i * 100, p[3], p[4] * 100)), false, "catmullrom", 0.5);
+  const A = 1400, B = 90, pos = [], uv = [], ix = [], m = pts.length - 1;
+  for (let i = 0; i <= A; i++) {
+    const t = i / A, P = path.getPoint(t), D = path.getTangent(t);
+    const g = prof.getPoint(t), w = g.y, a = (g.z / 100) * Math.PI * 2;
+    const U = new T.Vector3(-D.y, D.x, 0).normalize(), V = new T.Vector3().crossVectors(D, U).normalize();
+    for (let j = 0; j <= B; j++) {
+      const v = j / B - 0.5, bend = (o.bend || 0.18) * w * Math.cos(v * 3 + t * 9) , wave = (o.wave || 0) * w * Math.sin(v * 9 + t * m * 3.1);
+      const X = Math.cos(a) * v * w - Math.sin(a) * (bend + wave), Y = Math.sin(a) * v * w + Math.cos(a) * (bend + wave);
+      pos.push(P.x + U.x * X + V.x * Y, P.y + U.y * X + V.y * Y, P.z + U.z * X + V.z * Y); uv.push(t, j / B);
+      if (i < A && j < B) { const q = i * (B + 1) + j; ix.push(q, q + 1, q + B + 1, q + 1, q + B + 2, q + B + 1); }
+    }
+  }
+  const G = new T.BufferGeometry();
+  G.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); G.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+  G.setIndex(ix); G.computeVertexNormals();
+  const M = new T.Mesh(G, glass(o)); M.frustumCulled = false; S.add(M);
+}
+const { RIBBONS } = await import("./dai_lua.js");
+RIBBONS.forEach(([p, o]) => ribbon(p, o));
+R.render(S, cam);
+document.title = "ok";
+</script>
