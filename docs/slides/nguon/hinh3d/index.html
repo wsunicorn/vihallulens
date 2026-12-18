@@ -1,0 +1,124 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Renders one 3D scene of canh.js with a transparent background; driven by dung_hinh.py. -->
+<style>
+@font-face{font-family:BV;font-weight:600;src:url(/docs/poster/nguon/fonts/BeVietnamPro-SemiBold.ttf)}
+@font-face{font-family:BV;font-weight:700;src:url(/docs/poster/nguon/fonts/BeVietnamPro-Bold.ttf)}
+body{margin:0;overflow:hidden;background:transparent}canvas{display:block}
+</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","a/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from "three";
+import { RoundedBoxGeometry as RB } from "a/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment as RE } from "a/environments/RoomEnvironment.js";
+import { SCENES } from "./canh.js";
+
+const q = new URLSearchParams(location.search);
+const name = q.get("s"), only = q.get("g"), k = Number(q.get("k") || 1.5);
+const def = SCENES[name], [W, H] = def.size;
+await Promise.all([600, 700].map((w) => document.fonts.load(`${w} 40px BV`, "ả")));
+
+const R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1);
+R.setSize(Math.round(W * k), Math.round(H * k));
+R.shadowMap.enabled = true;
+R.shadowMap.type = T.PCFShadowMap;
+document.body.append(R.domElement);
+
+const S = new T.Scene();
+S.environment = new T.PMREMGenerator(R).fromScene(new RE(), 0.04).texture;
+S.environmentIntensity = 0.42;
+
+// ------------------------------------------------------------------ helpers given to the scenes
+const groups = [];
+let cur = null, cam = null;
+const anchors = {};
+const grp = (i) => {
+  while (groups.length <= i) { const g = new T.Group(); groups.push(g); S.add(g); }
+  cur = groups[i];
+};
+grp(0);
+const M = (c, o = {}) => new T.MeshPhysicalMaterial({ color: c, roughness: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.3, ...o });
+const mix = (a, b, t) => "#" + new T.Color(a).lerp(new T.Color(b), t).getHexString();
+const put = (m, x, y, z, p) => { m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; (p || cur).add(m); return m; };
+const box = (w, h, d, m, x, y, z, r = 0.08, p) =>
+  put(new T.Mesh(new RB(w, h, d, 5, Math.min(r, w / 2.01, h / 2.01, d / 2.01)), typeof m === "string" ? M(m) : m), x, y, z, p);
+const cyl = (a, b, h, m, x, y, z, p) =>
+  put(new T.Mesh(new T.CylinderGeometry(a, b, h, 48), typeof m === "string" ? M(m) : m), x, y, z, p);
+const tex = (w, h, f) => {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d"));
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 16; return t;
+};
+const decal = (w, h, lines, o, x, y, z, p) => {
+  const u = 340, map = tex(w * u, h * u, (c) => {
+    c.fillStyle = o.c; c.font = `${o.b || 700} ${o.s * u}px "${o.f || "Times New Roman"}"`; c.textBaseline = "middle";
+    lines.forEach((t, i) => c.fillText(t, (o.pad || 0.12) * u, (h * u) / 2 + (i - (lines.length - 1) / 2) * o.s * u * 1.12));
+  });
+  const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ transparent: true, map }));
+  m.position.set(x, y, z); (p || cur).add(m); return m;
+};
+const plane = (o, vertical, at) => {
+  const f = new T.Mesh(new T.PlaneGeometry(300, 300), new T.ShadowMaterial({ opacity: o }));
+  if (vertical) f.position.z = at; else { f.rotation.x = -Math.PI / 2; f.position.y = at || 0; }
+  f.receiveShadow = true; S.add(f);
+};
+const iso = (v, d) => {
+  cam = new T.OrthographicCamera((-v * W) / H, (v * W) / H, v, -v, -200, 400);
+  cam.position.set(...d); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+};
+const FOV = 20, pw = (2 * 30 * Math.tan((FOV * Math.PI) / 360)) / H;
+const per = () => {
+  cam = new T.PerspectiveCamera(FOV, W / H, 0.1, 200); cam.position.set(0, 0, 30); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+};
+const X = (px) => (px - W / 2) * pw, Y = (py) => (H / 2 - py) * pw;
+const at = (px, py, y = 0) => {
+  const n = new T.Vector3((px / W) * 2 - 1, 1 - (py / H) * 2, -1).unproject(cam);
+  const f = new T.Vector3((px / W) * 2 - 1, 1 - (py / H) * 2, 1).unproject(cam).sub(n);
+  return n.addScaledVector(f, (y - n.y) / f.y);
+};
+const G = (px, py, s = 1) => { const g = new T.Group(); g.position.copy(at(px, py)); g.scale.setScalar(s); cur.add(g); return g; };
+const anchor = (key, g, x, y, z) => {
+  g.updateWorldMatrix(true, false);
+  const p = new T.Vector3(x, y, z).applyMatrix4(g.matrixWorld).project(cam);
+  anchors[key] = [((p.x + 1) * W) / 2, ((1 - p.y) * H) / 2];
+};
+def.build({ T, S, W, H, M, mix, box, cyl, decal, plane, iso, per, X, Y, pw, at, G, grp, anchor, put });
+if (only !== null) groups.forEach((g, i) => { g.visible = i === Number(only); });
+
+// ------------------------------------------------------------------ soft light: average of many light positions
+const key = new T.DirectionalLight("#fff", 1.7), dome = new T.DirectionalLight("#fff", 0.75);
+const front = cam.isPerspectiveCamera, ctr = front ? new T.Vector3() : at(W / 2, H * 0.62), ext = def.ext || 14;
+for (const l of [key, dome]) {
+  l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -0.0005; l.shadow.normalBias = 0.02; l.shadow.radius = 2;
+  Object.assign(l.shadow.camera, { left: -ext, right: ext, top: ext * 0.8, bottom: -ext * 0.8, near: 1, far: 90 });
+  l.target.position.copy(ctr); S.add(l, l.target);
+}
+const w = Math.round(W * k), h = Math.round(H * k), NN = 64;
+const rt = new T.WebGLRenderTarget(w, h, { samples: 4, type: T.HalfFloatType });
+const ac = new T.WebGLRenderTarget(w, h, { type: T.FloatType });
+const vs = "varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}";
+const add = new T.ShaderMaterial({
+  uniforms: { t: { value: rt.texture } }, vertexShader: vs,
+  fragmentShader: `varying vec2 u;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,u)/${NN}.;}`,
+  blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendSrcAlpha: T.OneFactor, blendDstAlpha: T.OneFactor,
+  depthTest: false, transparent: true });
+const fin = new T.ShaderMaterial({
+  uniforms: { t: { value: ac.texture } }, vertexShader: vs,
+  fragmentShader: "varying vec2 u;uniform sampler2D t;void main(){vec4 c=texture2D(t,u);vec3 r=c.a>0.?clamp(c.rgb/c.a,0.,1.):vec3(0.);" +
+    "r=mix(r*12.92,1.055*pow(r,vec3(1./2.4))-.055,step(.0031308,r));gl_FragColor=vec4(r*c.a,c.a);}",
+  blending: T.NoBlending, depthTest: false });
+const qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), qm = new T.Mesh(new T.PlaneGeometry(2, 2), add);
+qm.frustumCulled = false; qs.add(qm);
+R.setClearColor(0, 0); R.autoClear = false; R.setRenderTarget(ac); R.clear();
+let seed = 7; const j = () => (seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5;
+for (let i = 0; i < NN; i++) {
+  key.position.copy(ctr).add(front ? new T.Vector3(-5 + j() * 5, 8 + j() * 5, 17) : new T.Vector3(-9 + j() * 6, 17 + j() * 3, 9 + j() * 6));
+  const a = ((i + 0.5) / NN) * 6.283 * 7, e = Math.sqrt((i + 0.5) / NN) * 0.82, d = new T.Vector3(Math.cos(a) * e, Math.sqrt(1 - e * e), Math.sin(a) * e);
+  if (front) [d.y, d.z] = [d.z, d.y];
+  dome.position.copy(ctr).add(d.multiplyScalar(30));
+  R.setRenderTarget(rt); R.clear(); R.render(S, cam); qm.material = add; R.setRenderTarget(ac); R.render(qs, qc);
+}
+qm.material = fin; R.setRenderTarget(null); R.clear(); R.render(qs, qc);
+window.ANCHORS = anchors; window.GROUPS = groups.length;
+document.title = "ok";
+</script>

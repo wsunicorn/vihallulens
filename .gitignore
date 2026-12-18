@@ -12,6 +12,8 @@ reference_papers/
 # Bộ slide riêng tư như quyển báo cáo: bản PPTX, PDF chỉ giữ trên máy
 docs/slides/slide_hoi_dong.pptx
 docs/slides/slide_hoi_dong.pdf
+docs/slides/slide_bao_ve.pptx
+docs/slides/slide_bao_ve.pdf
 
 # --- Kết quả nặng ---
 results/*.npz
